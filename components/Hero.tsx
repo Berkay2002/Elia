@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Button } from "@/components/ui/button";
@@ -92,13 +92,29 @@ export function Hero({ eyebrow, title, body, image, imageAlt }: HeroProps) {
               className="object-cover"
             />
           </div>
-          <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-xl border border-ink-border bg-ink/90 px-4 py-3 backdrop-blur sm:left-6">
-            <ShieldCheck weight="fill" className="size-6 text-ink-foreground" />
-            <div className="text-sm leading-tight">
-              <p className="font-semibold">Över 10 års erfarenhet</p>
-              <p className="text-ink-muted">En kontakt genom hela projektet</p>
-            </div>
-          </div>
+          <a
+            href={company.certificationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-xl border border-ink-border bg-ink/90 px-4 py-3 backdrop-blur transition-colors hover:bg-ink sm:left-6"
+          >
+            <Image
+              src={company.assets.certification}
+              alt="Certifierad Kvalitetspartner 2026"
+              width={140}
+              height={76}
+              className="h-auto w-[84px]"
+            />
+            <span className="flex flex-col text-sm leading-tight">
+              <span className="font-semibold text-ink-foreground">
+                Verifierad Kvalitetspartner
+              </span>
+              <span className="inline-flex items-center gap-1 text-ink-muted">
+                Se certifiering
+                <ArrowUpRight weight="bold" className="size-3" />
+              </span>
+            </span>
+          </a>
         </div>
       </div>
     </section>
