@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.claude/
+out/
+dist/
+*.log
+*.tsbuildinfo
+.env*
+!.env.example
+
+# shadcn CLI scratch cache
+.bun-cache-shadcn/
+
+# scratch / local notes
+html-via-web.txt

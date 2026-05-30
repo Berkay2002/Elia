@@ -1,0 +1,43 @@
+const baseUrl = process.argv[2] ?? "http://127.0.0.1:3000";
+const routes = ["/", "/tjanster", "/tjanster/renovering-ombyggnad", "/tjanster/totalentreprenad", "/om-oss", "/kontakt"];
+
+async function fetchText(path) {
+  const response = await fetch(`${baseUrl}${path}`);
+  if (!response.ok) {
+    throw new Error(`${path} returned ${response.status}`);
+  }
+  return response.text();
+}
+
+for (const route of routes) {
+  const html = await fetchText(route);
+  const h1Count = [...html.matchAll(/<h1[\s>]/g)].length;
+  if (h1Count !== 1) {
+    throw new Error(`${route} expected one h1, found ${h1Count}`);
+  }
+  for (const required of ['<meta name="description"', 'rel="canonical"', "EA Bygg"]) {
+    if (!html.includes(required)) {
+      throw new Error(`${route} missing ${required}`);
+    }
+  }
+}
+
+const robots = await fetchText("/robots.txt");
+if (!robots.includes("Sitemap: https://eabyggdetalj.se/sitemap.xml")) {
+  throw new Error("robots.txt missing sitemap");
+}
+
+const sitemap = await fetchText("/sitemap.xml");
+for (const route of routes) {
+  const url = route === "/" ? "https://eabyggdetalj.se/" : `https://eabyggdetalj.se${route}`;
+  if (!sitemap.includes(url)) {
+    throw new Error(`sitemap.xml missing ${url}`);
+  }
+}
+
+const llms = await fetchText("/llms.txt");
+if (!llms.includes("EA Bygg & Detalj AB")) {
+  throw new Error("llms.txt missing company name");
+}
+
+console.log("Rendered SEO verified.");
