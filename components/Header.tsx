@@ -69,10 +69,7 @@ export function Header() {
             alt={company.displayName}
             width={40}
             height={40}
-            className={cn(
-              "size-9 rounded-md object-contain transition-[filter] duration-300",
-              transparent && "brightness-0 invert",
-            )}
+            className="size-9 rounded-md object-contain"
             priority
           />
           <span className="text-[15px] font-semibold tracking-tight">
