@@ -1,0 +1,58 @@
+import type { Metadata } from "next";
+import { CtaBand } from "@/components/CtaBand";
+import { AreaLinks } from "@/components/AreaLinks";
+import { Faq } from "@/components/Faq";
+import { Hero } from "@/components/Hero";
+import { ProcessStory } from "@/components/ProcessStory";
+import { ServiceShowcase } from "@/components/ServiceShowcase";
+import { TrustBand } from "@/components/TrustBand";
+import { company } from "@/data/company";
+import { routeSeo } from "@/data/routes";
+import { buildMetadata } from "@/lib/seo";
+
+const route = routeSeo.find((item) => item.path === "/")!;
+
+export const metadata: Metadata = buildMetadata(route);
+
+const homeFaq = [
+  {
+    question: "Vilka områden arbetar EA Bygg & Detalj i?",
+    answer:
+      "Vi har vår bas i Vega och arbetar i hela Haninge kommun och Stockholm söderort, inklusive Handen, Jordbro, Brandbergen, Västerhaninge och Tungelsta.",
+  },
+  {
+    question: "Vad kostar en renovering?",
+    answer:
+      "Priset beror på projektets omfattning och materialval. Du får alltid en kostnadsfri offert med fast pris efter ett platsbesök.",
+  },
+  {
+    question: "Hur snabbt återkommer ni med en offert?",
+    answer:
+      "Vi gör oftast ett platsbesök inom några dagar och återkommer därefter med en tydlig offert med fast pris och tidsplan.",
+  },
+  {
+    question: "Arbetar ni enligt branschregler för våtrum?",
+    answer:
+      "Ja, våtrum utförs enligt BBV och GVK och vi lämnar dokumentation och tätskiktsintyg så att arbetet är försäkringsgillt.",
+  },
+];
+
+export default function HomePage() {
+  return (
+    <main>
+      <Hero
+        eyebrow="Bygg och renovering i Haninge"
+        title={route.h1}
+        body="Renovering, ombyggnad och totalentreprenad med fast pris, tydlig tidsplan och hantverk som håller."
+        image={company.assets.hero}
+        imageAlt="Renoverat vardagsrum med ljusa ytor och trädetaljer"
+      />
+      <TrustBand />
+      <ServiceShowcase />
+      <ProcessStory />
+      <AreaLinks />
+      <Faq items={homeFaq} />
+      <CtaBand />
+    </main>
+  );
+}

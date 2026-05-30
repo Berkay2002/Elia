@@ -1,0 +1,33 @@
+import type { MetadataRoute } from "next";
+import { areas } from "@/data/areas";
+import { routeSeo } from "@/data/routes";
+import { buildCanonical } from "@/lib/seo";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+
+  const core: MetadataRoute.Sitemap = routeSeo.map((route) => ({
+    url: buildCanonical(route.path),
+    lastModified,
+    changeFrequency: route.path === "/" ? "monthly" : "yearly",
+    priority: route.path === "/" ? 1 : 0.8,
+  }));
+
+  const areaIndex: MetadataRoute.Sitemap = [
+    {
+      url: buildCanonical("/omraden"),
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+  ];
+
+  const areaPages: MetadataRoute.Sitemap = areas.map((area) => ({
+    url: buildCanonical(`/omraden/${area.slug}`),
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...core, ...areaIndex, ...areaPages];
+}

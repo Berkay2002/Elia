@@ -100,7 +100,7 @@ Track:
 - Create: `app/layout.tsx`
 - Create: `app/page.tsx`
 
-- [ ] **Step 1: Create `package.json` with verified dependencies**
+- [x] **Step 1: Create `package.json` with verified dependencies**
 
 ```json
 {
@@ -142,7 +142,7 @@ Track:
 }
 ```
 
-- [ ] **Step 2: Create config files**
+- [x] **Step 2: Create config files**
 
 `tsconfig.json`:
 
@@ -205,7 +205,7 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 export default [...nextVitals];
 ```
 
-- [ ] **Step 3: Add minimal Tailwind global layer**
+- [x] **Step 3: Add minimal Tailwind global layer**
 
 `app/globals.css`:
 
@@ -248,7 +248,7 @@ img {
 }
 ```
 
-- [ ] **Step 4: Add minimal App Router shell**
+- [x] **Step 4: Add minimal App Router shell**
 
 `app/layout.tsx`:
 
@@ -300,7 +300,7 @@ export default function HomePage() {
 }
 ```
 
-- [ ] **Step 5: Install and verify**
+- [x] **Step 5: Install and verify**
 
 Run:
 
@@ -313,7 +313,7 @@ npm run build
 
 Expected: all commands exit `0`.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```powershell
 git add html-via-web.txt package.json package-lock.json tsconfig.json next.config.ts postcss.config.mjs eslint.config.mjs app
@@ -330,7 +330,7 @@ git commit -m "chore: scaffold Next SEO rebuild"
 - Create: `data/services.ts`
 - Create: `scripts/verify-content.ts`
 
-- [ ] **Step 1: Write failing content verification**
+- [x] **Step 1: Write failing content verification**
 
 `scripts/verify-content.ts`:
 
@@ -369,7 +369,7 @@ for (const service of services) {
 console.log("Content data verified.");
 ```
 
-- [ ] **Step 2: Run failing check**
+- [x] **Step 2: Run failing check**
 
 ```powershell
 npm run test:content
@@ -377,7 +377,7 @@ npm run test:content
 
 Expected: module-not-found failure.
 
-- [ ] **Step 3: Create company data**
+- [x] **Step 3: Create company data**
 
 `data/company.ts`:
 
@@ -411,7 +411,7 @@ export const company = {
 } as const;
 ```
 
-- [ ] **Step 4: Create route SEO data**
+- [x] **Step 4: Create route SEO data**
 
 `data/routes.ts`:
 
@@ -483,7 +483,7 @@ export const routeSeo: RouteSeo[] = [
 ];
 ```
 
-- [ ] **Step 5: Create service data**
+- [x] **Step 5: Create service data**
 
 `data/services.ts`:
 
@@ -545,7 +545,7 @@ export function getService(slug: Service["slug"]) {
 }
 ```
 
-- [ ] **Step 6: Verify and commit**
+- [x] **Step 6: Verify and commit**
 
 ```powershell
 npm run test:content
@@ -562,7 +562,7 @@ git commit -m "feat: add SEO route and service data"
 - Create: `scripts/verify-assets.mjs`
 - Create: `public/images/*`
 
-- [ ] **Step 1: Add asset verifier**
+- [x] **Step 1: Add asset verifier**
 
 `scripts/verify-assets.mjs`:
 
@@ -594,7 +594,7 @@ if (missing.length > 0) {
 console.log(`Verified ${assets.length} image assets.`);
 ```
 
-- [ ] **Step 2: Add download script**
+- [x] **Step 2: Add download script**
 
 `scripts/download-assets.ps1`:
 
@@ -628,7 +628,7 @@ foreach ($asset in $assets) {
 Write-Host "Downloaded $($assets.Count) assets to $imageDir"
 ```
 
-- [ ] **Step 3: Download, verify, commit**
+- [x] **Step 3: Download, verify, commit**
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/download-assets.ps1
@@ -649,7 +649,7 @@ git commit -m "chore: add client image assets"
 - Create: `public/llms.txt`
 - Create: `scripts/verify-seo-data.ts`
 
-- [ ] **Step 1: Add SEO verifier**
+- [x] **Step 1: Add SEO verifier**
 
 `scripts/verify-seo-data.ts`:
 
@@ -675,7 +675,7 @@ if (business["@type"] !== "HomeAndConstructionBusiness") {
 console.log("SEO data verified.");
 ```
 
-- [ ] **Step 2: Create SEO helpers and JSON-LD**
+- [x] **Step 2: Create SEO helpers and JSON-LD**
 
 `lib/seo.ts`:
 
@@ -762,7 +762,7 @@ export function JsonLd({ data }: JsonLdProps) {
 }
 ```
 
-- [ ] **Step 3: Add sitemap and robots**
+- [x] **Step 3: Add sitemap and robots**
 
 `app/sitemap.ts`:
 
@@ -800,7 +800,7 @@ export default function robots(): MetadataRoute.Robots {
 
 Do not add a `Google-Extended` block in first release. The default `User-agent: * Allow: /` avoids accidental blocking. Any training or grounding restriction is a separate client business decision.
 
-- [ ] **Step 4: Add minimal `llms.txt`**
+- [x] **Step 4: Add minimal `llms.txt`**
 
 `public/llms.txt`:
 
@@ -827,7 +827,7 @@ Social profil:
 - Instagram: https://www.instagram.com/eabyggdetalj/
 ```
 
-- [ ] **Step 5: Verify and commit**
+- [x] **Step 5: Verify and commit**
 
 ```powershell
 npm run test:seo-data
@@ -851,7 +851,7 @@ git commit -m "feat: add SEO metadata and crawler files"
 - Create: `components/ContactDetails.tsx`
 - Create: `components/ContactForm.tsx`
 
-- [ ] **Step 1: Wire layout with business JSON-LD**
+- [x] **Step 1: Wire layout with business JSON-LD**
 
 Update `app/layout.tsx` to import `Header`, `Footer`, `JsonLd`, and `buildLocalBusinessJsonLd`. Body must render:
 
@@ -862,7 +862,7 @@ Update `app/layout.tsx` to import `Header`, `Footer`, `JsonLd`, and `buildLocalB
 <Footer />
 ```
 
-- [ ] **Step 2: Build header**
+- [x] **Step 2: Build header**
 
 Header requirements:
 
@@ -874,7 +874,7 @@ Header requirements:
 - Primary CTA text: `Begär offert`.
 - No mobile horizontal scroll.
 
-- [ ] **Step 3: Build hero**
+- [x] **Step 3: Build hero**
 
 Hero requirements:
 
@@ -885,7 +885,7 @@ Hero requirements:
 - CTA row has exactly two CTAs.
 - No pill tags, stamp icons, scroll cues, or hero stats.
 
-- [ ] **Step 4: Build gapless service bento**
+- [x] **Step 4: Build gapless service bento**
 
 `ServiceBento` requirements:
 
@@ -896,7 +896,7 @@ Hero requirements:
 - Cards use `rounded-[var(--radius)]`, one radius system.
 - Clickable cards use hover physics: image wrapper `overflow-hidden`, image `transition-transform duration-700 ease-out group-hover:scale-105`.
 
-- [ ] **Step 5: Build contact components**
+- [x] **Step 5: Build contact components**
 
 Contact requirements:
 
@@ -906,7 +906,7 @@ Contact requirements:
 - Visible note says phone or email is fastest.
 - Labels and inputs have AA contrast and focus ring.
 
-- [ ] **Step 6: Verify and commit**
+- [x] **Step 6: Verify and commit**
 
 ```powershell
 npm run lint
@@ -924,7 +924,7 @@ git commit -m "feat: add premium marketing components"
 - Create: `components/DeferredProcessStory.tsx`
 - Create: `components/HorizontalServices.tsx`
 
-- [ ] **Step 1: Create pinned process story**
+- [x] **Step 1: Create pinned process story**
 
 `ProcessStory.tsx` requirements:
 
@@ -939,7 +939,7 @@ git commit -m "feat: add premium marketing components"
 - Receives only compact primitive props if props are needed. Do not pass full company or service objects through the Server Component to Client Component boundary.
 - Does not add raw `window.addEventListener("scroll")`. Let GSAP ScrollTrigger manage scroll observers and cleanup.
 
-- [ ] **Step 2: Create lazy client wrapper for below-fold motion**
+- [x] **Step 2: Create lazy client wrapper for below-fold motion**
 
 `components/DeferredProcessStory.tsx`:
 
@@ -957,7 +957,7 @@ export const DeferredProcessStory = dynamic(
 );
 ```
 
-- [ ] **Step 3: Create horizontal service accordion**
+- [x] **Step 3: Create horizontal service accordion**
 
 `HorizontalServices.tsx` requirements:
 
@@ -968,7 +968,7 @@ export const DeferredProcessStory = dynamic(
 - Falls back to stacked cards below `md`.
 - If implemented as a Client Component, pass only `slug`, `title`, `summary`, `image`, and `imageAlt` fields.
 
-- [ ] **Step 4: Verify and commit**
+- [x] **Step 4: Verify and commit**
 
 ```powershell
 npm run lint
@@ -989,7 +989,7 @@ git commit -m "feat: add restrained GSAP story sections"
 - Create: `app/om-oss/page.tsx`
 - Create: `app/kontakt/page.tsx`
 
-- [ ] **Step 1: Homepage**
+- [x] **Step 1: Homepage**
 
 Homepage must render:
 
@@ -1002,7 +1002,7 @@ Homepage must render:
 - One `h1`.
 - Internal links to both service pages, about, and contact.
 
-- [ ] **Step 2: Service hub**
+- [x] **Step 2: Service hub**
 
 Service hub must render:
 
@@ -1012,7 +1012,7 @@ Service hub must render:
 - Short answer block explaining which service fits which project.
 - Internal links to service pages and contact.
 
-- [ ] **Step 3: Service pages**
+- [x] **Step 3: Service pages**
 
 Each service page must render:
 
@@ -1023,7 +1023,7 @@ Each service page must render:
 - Cross-link to the other service page and contact page.
 - No claim that FAQ rich results are expected.
 
-- [ ] **Step 4: About page**
+- [x] **Step 4: About page**
 
 About page must render:
 
@@ -1033,7 +1033,7 @@ About page must render:
 - Public listing facts framed as “verify before launch” in content only if client has not confirmed them.
 - Link to contact page.
 
-- [ ] **Step 5: Contact page**
+- [x] **Step 5: Contact page**
 
 Contact page must render:
 
@@ -1044,7 +1044,7 @@ Contact page must render:
 - `tel:` and `mailto:` links.
 - No fake form success state.
 
-- [ ] **Step 6: Verify and commit**
+- [x] **Step 6: Verify and commit**
 
 ```powershell
 npm run lint
@@ -1062,7 +1062,7 @@ git commit -m "feat: add SEO optimized public pages"
 - Create: `scripts/verify-design-preflight.mjs`
 - Create: `scripts/verify-rendered-seo.mjs`
 
-- [ ] **Step 1: Add design preflight script**
+- [x] **Step 1: Add design preflight script**
 
 `scripts/verify-design-preflight.mjs`:
 
@@ -1104,7 +1104,7 @@ for (const file of sourceFiles) {
 console.log("Design preflight verified.");
 ```
 
-- [ ] **Step 2: Add rendered SEO verifier**
+- [x] **Step 2: Add rendered SEO verifier**
 
 `scripts/verify-rendered-seo.mjs`:
 
@@ -1154,7 +1154,7 @@ if (!llms.includes("EA Bygg & Detalj AB")) {
 console.log("Rendered SEO verified.");
 ```
 
-- [ ] **Step 3: Verify and commit**
+- [x] **Step 3: Verify and commit**
 
 ```powershell
 npm run test:design
@@ -1169,7 +1169,7 @@ git commit -m "test: add SEO and design verification"
 **Files:**
 - Modify: `docs/superpowers/plans/2026-05-30-ea-bygg-seo-rebuild-implementation.md`
 
-- [ ] **Step 1: Run local verification**
+- [x] **Step 1: Run local verification**
 
 ```powershell
 npm run verify
@@ -1177,7 +1177,7 @@ npm run verify
 
 Expected: exits `0`.
 
-- [ ] **Step 2: Run rendered verification**
+- [x] **Step 2: Run rendered verification**
 
 Terminal A:
 
@@ -1193,7 +1193,7 @@ npm run test:rendered-seo
 
 Expected: exits `0`.
 
-- [ ] **Step 3: Browser smoke check**
+- [x] **Step 3: Browser smoke check**
 
 Use the in-app Browser at `http://127.0.0.1:3000`.
 
@@ -1207,7 +1207,7 @@ Check:
 - Mobile viewport has no horizontal scroll.
 - No visible cheap meta labels, hero badges, scroll cues, or em-dashes.
 
-- [ ] **Step 4: Request code review**
+- [x] **Step 4: Request code review**
 
 Use `superpowers:requesting-code-review` over the implementation range. Reviewer must check:
 
@@ -1219,7 +1219,7 @@ Use `superpowers:requesting-code-review` over the implementation range. Reviewer
 - Google-Extended not misrepresented as Search ranking control.
 - `robots.txt`, `sitemap.xml`, `llms.txt`, and JSON-LD visible in rendered output.
 
-- [ ] **Step 5: Commit plan progress if updated**
+- [x] **Step 5: Commit plan progress if updated**
 
 ```powershell
 git add docs/superpowers/plans/2026-05-30-ea-bygg-seo-rebuild-implementation.md

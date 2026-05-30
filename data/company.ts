@@ -1,0 +1,27 @@
+export const company = {
+  displayName: "EA Bygg & Detalj",
+  legalName: "EA Bygg & Detalj AB",
+  domain: "https://eabyggdetalj.se",
+  orgNumber: "559542-1792",
+  phone: "073 425 25 75",
+  phoneHref: "tel:+46734252575",
+  email: "info@eabyggdetalj.se",
+  emailHref: "mailto:info@eabyggdetalj.se",
+  address: {
+    street: "Gaffelseglet 44",
+    postalCode: "136 56",
+    locality: "Vega",
+    country: "SE",
+  },
+  serviceAreas: ["Vega", "Haninge", "Stockholm söderort", "södra Stockholm", "Stockholms län"],
+  instagram: "https://www.instagram.com/eabyggdetalj/",
+  assets: {
+    logo: "/images/eabyggdetalj-loggo-transparent.png",
+    smallLogo: "/images/ea-logga-transparant.png",
+    certification: "/images/cert.png",
+    hero: "/images/livingroom.jpg",
+    renovation: "/images/bathroom.jpg",
+    construction: "/images/house-construction.jpg",
+    about: "/images/house.jpg",
+  },
+} as const;

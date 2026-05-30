@@ -1,0 +1,65 @@
+import Link from "next/link";
+import { areas } from "@/data/areas";
+import { company } from "@/data/company";
+import { services } from "@/data/services";
+
+export function Footer() {
+  return (
+    <footer className="bg-ink text-ink-foreground">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-6">
+        <div>
+          <p className="font-display text-xl font-bold">{company.legalName}</p>
+          <p className="mt-4 max-w-xs text-sm leading-6 text-ink-muted">
+            Lokalt byggföretag i Vega för renovering, ombyggnad och
+            totalentreprenad i Haninge och Stockholm söderort.
+          </p>
+          <p className="mt-6 text-sm text-ink-muted">Org.nr {company.orgNumber}</p>
+        </div>
+
+        <div>
+          <p className="text-sm font-semibold">Tjänster</p>
+          <ul className="mt-3 flex flex-col gap-2 text-sm text-ink-muted">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link href={`/tjanster/${service.slug}`} className="hover:text-ink-foreground">
+                  {service.title}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/om-oss" className="hover:text-ink-foreground">Om oss</Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="text-sm font-semibold">Områden</p>
+          <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-ink-muted">
+            {areas.map((area) => (
+              <li key={area.slug}>
+                <Link href={`/omraden/${area.slug}`} className="hover:text-ink-foreground">
+                  {area.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="text-sm font-semibold">Kontakt</p>
+          <ul className="mt-3 flex flex-col gap-2 text-sm text-ink-muted">
+            <li><a href={company.phoneHref} className="hover:text-ink-foreground">{company.phone}</a></li>
+            <li><a href={company.emailHref} className="hover:text-ink-foreground">{company.email}</a></li>
+            <li><a href={company.instagram} className="hover:text-ink-foreground">Instagram</a></li>
+            <li className="pt-1"><Link href="/kontakt" className="font-medium text-ink-foreground">Begär offert</Link></li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-ink-border pb-[env(safe-area-inset-bottom)]">
+        <p className="mx-auto max-w-7xl px-4 py-5 text-xs text-ink-muted md:px-6">
+          {company.address.street}, {company.address.postalCode} {company.address.locality}
+        </p>
+      </div>
+    </footer>
+  );
+}
