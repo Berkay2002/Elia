@@ -81,7 +81,7 @@ export function Hero({ eyebrow, title, body, image, imageAlt }: HeroProps) {
           </div>
         </div>
 
-        <div data-hero-media className="relative">
+        <div data-hero-media className="relative lg:mt-8">
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-ink-border sm:aspect-[5/4] lg:aspect-[4/5]">
             <Image
               src={image}
