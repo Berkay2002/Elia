@@ -1,7 +1,7 @@
 # EA Bygg & Detalj SEO Rebuild Design
 
 Date: 2026-05-30
-Status: Design approved, pending written spec review
+Status: Proceeding to implementation planning per user instruction
 Source capture: `html-via-web.txt`
 
 ## Goal
@@ -44,9 +44,17 @@ Public listings found during discovery support these business details:
 - Address: Gaffelseglet 44, 136 56 Vega.
 - Phone/email match the current page.
 - Activity category: carpentry and building work.
-- Service area assumption for SEO: Vega, Haninge, Stockholm south, and Stockholms län.
+- Service area assumption for SEO: Vega, Haninge, Stockholm söderort, södra Stockholm, and Stockholms län.
 
 These details should be treated as editable content data, not hard-coded throughout components.
+
+Sources used during discovery:
+
+- `https://bygg.se/ea-bygg-detalj-ab/`
+- `https://www.kvalitetspartner.se/certifierad/ea-bygg-detalj/`
+- `https://www.allabolag.se/foretag/ea-bygg-detalj-ab/vega/byggm%C3%A4stare/2KJDB34I5YDDT`
+
+Before launch, verify legal name, organization number, address, phone, email, service area, Google Business Profile, and citation profiles with the client or current public listings. Local SEO depends on exact NAP consistency.
 
 ## Recommended Approach
 
@@ -70,6 +78,19 @@ Create these routes:
   - Trust page for company story, experience, certification, quality, and local presence.
 - `/kontakt`
   - Contact and quote-request page with phone, email, address, and form UI.
+
+## Route SEO Matrix
+
+| Route | Primary query | Secondary queries | H1 | Title target | Meta description target | Schema | FAQ candidates | Internal links |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` | byggföretag Vega | byggfirma Haninge, byggföretag Stockholm söderort | Byggföretag i Vega, Haninge och Stockholm | Byggföretag i Vega och Haninge | EA Bygg & Detalj AB hjälper privatpersoner och företag med renovering, ombyggnad och totalentreprenad i Vega, Haninge och Stockholm. | HomeAndConstructionBusiness | Vad gör företaget, vilka områden täcker ni | Service hub, two service pages, about, contact |
+| `/tjanster` | byggtjänster Haninge | renovering Haninge, totalentreprenad Stockholm | Tjänster inom bygg, renovering och entreprenad | Tjänster inom renovering och totalentreprenad | Se EA Bygg & Detaljs tjänster inom renovering, ombyggnad, snickeri och totalentreprenad i Vega, Haninge och Stockholm. | WebPage plus business JSON-LD inherited | Vilken tjänst passar mitt projekt | Two service pages, contact |
+| `/tjanster/renovering-ombyggnad` | renovering Haninge | ombyggnad Stockholm, snickare Vega, byggfirma Haninge | Renovering och ombyggnad i Haninge och Stockholm | Renovering och ombyggnad i Haninge | EA Bygg & Detalj utför renovering, ombyggnad och snickeriarbeten för privatpersoner och företag i Vega, Haninge och Stockholm. | Service plus visible FAQ markup if used | Utför ni renoveringar i Haninge och Stockholm, kan privatpersoner begära offert | Service hub, totalentreprenad, contact |
+| `/tjanster/totalentreprenad` | totalentreprenad Haninge | totalentreprenad Stockholm, byggprojekt Haninge, projektledning bygg | Totalentreprenad för byggprojekt i Haninge och Stockholm | Totalentreprenad i Haninge och Stockholm | Med totalentreprenad samordnar EA Bygg & Detalj planering, yrkesgrupper, utförande och kvalitetssäkring för byggprojekt. | Service plus visible FAQ markup if used | Vad ingår i totalentreprenad, varför välja totalentreprenör | Service hub, renovering, contact |
+| `/om-oss` | EA Bygg & Detalj AB | byggföretag Vega, certifierad kvalitetspartner | Om EA Bygg & Detalj AB | Om EA Bygg & Detalj AB | Läs om EA Bygg & Detalj AB, ett byggföretag i Vega med fokus på kvalitet, service och trygga byggprojekt i Haninge och Stockholm. | AboutPage plus business JSON-LD inherited | Vilka anlitar EA Bygg & Detalj, vad står företaget för | Homepage, services, contact |
+| `/kontakt` | kontakta byggfirma Haninge | offert renovering Haninge, byggföretag Vega telefon | Kontakta EA Bygg & Detalj | Kontakta EA Bygg & Detalj | Kontakta EA Bygg & Detalj AB för offert, rådgivning, renovering, ombyggnad eller totalentreprenad i Vega, Haninge och Stockholm. | ContactPage plus business JSON-LD inherited | Hur kontaktar man snabbast, kan man begära offert | Homepage, services |
+
+The implementation must avoid title, H1, and FAQ cannibalization across these routes.
 
 ## SEO Model
 
@@ -114,8 +135,9 @@ Global SEO files and data:
 Robots policy:
 
 - Allow standard search crawlers unless launch requirements change.
-- Do not accidentally block AI search/citation bots such as GPTBot, ChatGPT-User, PerplexityBot, ClaudeBot, anthropic-ai, Google-Extended, or Bingbot.
-- If the client later wants to block AI training, make that a separate business decision and avoid blocking search-and-citation crawlers by accident.
+- Do not accidentally block search and citation crawlers such as Googlebot, Bingbot, GPTBot, ChatGPT-User, PerplexityBot, ClaudeBot, or anthropic-ai.
+- Treat `Google-Extended` separately. Google documents it as a product token for Gemini training and grounding controls, not as a Google Search inclusion or ranking control.
+- If the client later wants to block AI training or grounding, make that a separate business decision and avoid blocking ordinary search crawling by accident.
 
 Structured data:
 
@@ -131,6 +153,7 @@ SEO writing guidance:
 - Use local modifiers naturally: Vega, Haninge, Stockholm, Stockholms län.
 - Use service terms naturally: byggföretag, byggfirma, snickare, renovering, ombyggnad, totalentreprenad.
 - Add FAQ content only where it answers real customer questions and supports search intent.
+- Treat FAQ schema as a correctness and extractability layer. Do not expect Google FAQ rich results for this local business site, because Google limits FAQ rich results primarily to authoritative government and health sites and announced FAQ rich result deprecation in 2026.
 - Put the main keyword and local modifier in the first 100 words when natural.
 - Keep titles roughly 50-60 characters and meta descriptions roughly 150-160 characters.
 - Avoid duplicate titles, duplicate descriptions, and cannibalized page targets.
@@ -144,7 +167,7 @@ AI search and answer-engine guidance:
 - Prefer factual, specific claims over generic marketing claims.
 - Cite external sources only when making claims that need evidence; do not fabricate statistics.
 - Keep contact details, service areas, and service definitions visible in crawlable HTML.
-- Consider adding `llms.txt` as a public summary of the company, services, contact details, and key URLs for non-Google AI systems.
+- Add a minimal `llms.txt` as a public summary for non-Google AI systems. It must include only supported facts: company summary, services, service areas, contact details, key URLs, and social profile. It must not include unsupported rankings, guarantees, statistics, or unverifiable claims.
 
 ## Visual Direction
 
@@ -243,10 +266,10 @@ Approved first-version pSEO stance:
 
 - Build the architecture so location pages can be added later.
 - Launch only core pages with strong unique content.
-- Treat Vega, Haninge, Stockholm south, and Stockholms län as service-area signals inside core content.
+- Treat Vega, Haninge, Stockholm söderort, södra Stockholm, and Stockholms län as service-area signals inside core content.
 - If adding location pages later, use subfolders such as `/omraden/haninge` rather than subdomains.
 - Each future location page must include unique local relevance, service details, internal links, and conversion paths.
-- Noindex or skip any location page that cannot provide unique value.
+- Do not generate or publish any location page that cannot provide unique value. Use `noindex` only for user-needed non-SEO pages, exclude those pages from sitemap output, and avoid internal SEO funnels to them.
 
 Future pSEO candidates:
 
@@ -313,6 +336,7 @@ The implementation plan should explicitly apply these three SEO lenses:
 - `seo-audit`: map each route to crawlability, metadata, canonical, sitemap, robots, heading, internal-linking, image, mobile, and Core Web Vitals checks.
 - `ai-seo`: include visible answer blocks, FAQ candidates, llms.txt consideration, AI-bot robots review, and schema validation using rendered output.
 - `programmatic-seo`: avoid thin location pages in the first release, but keep data and routing flexible for future validated service-area pages.
+- `vercel-react-best-practices`: keep pages as Server Components by default, isolate GSAP in client leaves, minimize RSC serialization, avoid barrel-import performance traps, lazy-load heavy below-fold client motion, and keep static data module-level.
 
 ## Out Of Scope For First Implementation
 
@@ -327,7 +351,7 @@ The implementation plan should explicitly apply these three SEO lenses:
 
 The following assumptions are approved for planning and can be adjusted before launch:
 
-- Target geography: Vega, Haninge, Stockholm south, and Stockholms län.
+- Target geography: Vega, Haninge, Stockholm söderort, södra Stockholm, and Stockholms län.
 - Current domain remains `https://eabyggdetalj.se`.
 - Existing logo/certification/photos can be reused if asset files are available.
 - Contact form sending integration is deferred.
