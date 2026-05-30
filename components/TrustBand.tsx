@@ -1,7 +1,7 @@
 import { company } from "@/data/company";
 
 const points = [
-  { value: "Hemmaplan i Vega", label: "Korta restider i Haninge och söderort" },
+  { value: "Verksamma i Stockholm", label: "Renovering och bygg i hela Storstockholm" },
   { value: "Över 10 års erfarenhet", label: "Inom bygg och entreprenad" },
   { value: "En kontakt", label: "Genom hela byggprojektet" },
   { value: "Kostnadsfri offert", label: "Offert och rådgivning utan kostnad" },

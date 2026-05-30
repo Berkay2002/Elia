@@ -17,9 +17,9 @@ export const services: Service[] = [
     imageAlt: "Renoverat badrum med modern inredning",
     faqs: [
       {
-        question: "Utför ni renoveringar i Haninge och Stockholm?",
+        question: "Utför ni renoveringar i Stockholm?",
         answer:
-          "Ja, EA Bygg & Detalj utför renoveringar och ombyggnader i Vega, Haninge, Stockholm söderort och närliggande delar av Stockholms län.",
+          "Ja, EA Bygg & Detalj utför renoveringar och ombyggnader i hela Storstockholm.",
       },
       {
         question: "Kan privatpersoner begära kostnadsfri offert?",

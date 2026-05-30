@@ -12,8 +12,8 @@ export function Footer() {
         <div>
           <p className="font-display text-xl font-bold">{company.legalName}</p>
           <p className="mt-4 max-w-xs text-sm leading-6 text-ink-muted">
-            Lokalt byggföretag i Vega för renovering, ombyggnad och
-            totalentreprenad i Haninge och Stockholm söderort.
+            Byggföretag i Stockholm för renovering, ombyggnad och
+            totalentreprenad i hela Storstockholm.
           </p>
           <p className="mt-6 text-sm text-ink-muted">Org.nr {company.orgNumber}</p>
         </div>

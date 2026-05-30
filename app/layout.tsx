@@ -22,11 +22,11 @@ const display = Bricolage_Grotesque({
 export const metadata: Metadata = {
   metadataBase: new URL("https://eabyggdetalj.se"),
   title: {
-    default: "EA Bygg & Detalj | Byggföretag i Vega och Haninge",
+    default: "EA Bygg & Detalj | Byggföretag i Stockholm",
     template: "%s | EA Bygg & Detalj",
   },
   description:
-    "EA Bygg & Detalj AB hjälper privatpersoner och företag med renovering, ombyggnad och totalentreprenad i Vega, Haninge och Stockholm söderort.",
+    "EA Bygg & Detalj AB hjälper privatpersoner och företag med renovering, ombyggnad och totalentreprenad i hela Storstockholm.",
   applicationName: "EA Bygg & Detalj",
   appleWebApp: {
     capable: true,

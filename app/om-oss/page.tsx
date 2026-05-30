@@ -21,7 +21,7 @@ const values = [
   },
   {
     title: "Lokal närvaro",
-    body: "Med bas i Vega är vi snabbt på plats i Haninge och söderort, både vid planering och under projektet.",
+    body: "Vi är snabbt på plats i hela Storstockholm, både vid planering och under projektet.",
   },
 ];
 
@@ -34,7 +34,7 @@ export default function AboutPage() {
           { name: "Om oss", path: "/om-oss" },
         ]}
         title={route.h1}
-        lead="Ett lokalt byggföretag i Vega med fokus på tydlig dialog, noggrant utförande och trygga projekt."
+        lead="Ett byggföretag i Stockholm med fokus på tydlig dialog, noggrant utförande och trygga projekt."
       />
 
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 md:grid-cols-2 md:px-6">
@@ -45,9 +45,8 @@ export default function AboutPage() {
           <h2 className="font-display text-3xl font-bold tracking-tight">Byggarbete med lokal närvaro</h2>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">
             {company.legalName} hjälper privatpersoner, föreningar och företag med
-            byggprojekt där tillit, tillgänglighet och kvalitet väger tungt. Den
-            lokala basen i Vega gör Haninge och Stockholm söderort till naturliga
-            arbetsområden.
+            byggprojekt där tillit, tillgänglighet och kvalitet väger tungt. Vi
+            är verksamma i hela Stockholm och Storstockholm.
           </p>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">
             Vid totalentreprenad tar vi helhetsansvar från projektering och bygglov
