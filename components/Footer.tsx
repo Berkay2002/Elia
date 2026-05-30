@@ -16,30 +16,6 @@ export function Footer() {
             totalentreprenad i Haninge och Stockholm söderort.
           </p>
           <p className="mt-6 text-sm text-ink-muted">Org.nr {company.orgNumber}</p>
-
-          <a
-            href={company.certificationUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group mt-6 inline-flex items-center gap-3 rounded-xl border border-ink-border bg-white/[0.03] p-3 transition-colors hover:bg-white/[0.07]"
-          >
-            <Image
-              src={company.assets.certification}
-              alt="Certifierad Kvalitetspartner 2026"
-              width={140}
-              height={76}
-              className="h-auto w-[120px]"
-            />
-            <span className="flex flex-col text-xs leading-tight text-ink-muted">
-              <span className="font-medium text-ink-foreground">
-                Verifierad Kvalitetspartner
-              </span>
-              <span className="inline-flex items-center gap-1 group-hover:text-ink-foreground">
-                Se certifiering
-                <ArrowUpRight weight="bold" className="size-3" />
-              </span>
-            </span>
-          </a>
         </div>
 
         <div>
@@ -82,9 +58,29 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-ink-border pb-[env(safe-area-inset-bottom)]">
-        <p className="mx-auto max-w-7xl px-4 py-5 text-xs text-ink-muted md:px-6">
-          {company.address.street}, {company.address.postalCode} {company.address.locality}
-        </p>
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between md:px-6">
+          <p className="text-xs text-ink-muted">
+            {company.address.street}, {company.address.postalCode} {company.address.locality}
+          </p>
+          <a
+            href={company.certificationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2.5 text-ink-muted transition-colors hover:text-ink-foreground"
+          >
+            <Image
+              src={company.assets.certification}
+              alt="Certifierad Kvalitetspartner 2026"
+              width={140}
+              height={76}
+              className="h-auto w-[72px]"
+            />
+            <span className="inline-flex items-center gap-1 text-xs">
+              Verifierad Kvalitetspartner
+              <ArrowUpRight weight="bold" className="size-3" />
+            </span>
+          </a>
+        </div>
       </div>
     </footer>
   );
