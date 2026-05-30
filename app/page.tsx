@@ -41,7 +41,7 @@ export default function HomePage() {
   return (
     <main>
       <Hero
-        eyebrow="Bygg och renovering i Haninge"
+        eyebrow="Bygg och renoveringar i Stockholm"
         title={route.h1}
         body="Renovering, ombyggnad och totalentreprenad med tydlig tidsplan och hantverk som håller."
         image={company.assets.hero}
