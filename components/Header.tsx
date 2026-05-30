@@ -11,6 +11,7 @@ import {
   Sheet,
   SheetClose,
   SheetContent,
+  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { company } from "@/data/company";
@@ -154,9 +155,9 @@ export function Header() {
                   height={36}
                   className="size-8 rounded-md object-contain"
                 />
-                <span className="font-heading text-base font-semibold tracking-tight">
+                <SheetTitle className="font-heading text-base font-semibold tracking-tight">
                   {company.displayName}
-                </span>
+                </SheetTitle>
               </div>
 
               <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-4 py-5">
