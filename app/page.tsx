@@ -23,17 +23,17 @@ const homeFaq = [
   {
     question: "Vad kostar en renovering?",
     answer:
-      "Priset beror på projektets omfattning och materialval. Du får alltid en kostnadsfri offert med fast pris efter ett platsbesök.",
+      "Priset beror på projektets omfattning och materialval. Du får alltid en kostnadsfri offert efter ett platsbesök.",
   },
   {
     question: "Hur snabbt återkommer ni med en offert?",
     answer:
-      "Vi gör oftast ett platsbesök inom några dagar och återkommer därefter med en tydlig offert med fast pris och tidsplan.",
+      "Vi gör oftast ett platsbesök inom några dagar och återkommer därefter med en tydlig offert och tidsplan.",
   },
   {
-    question: "Arbetar ni enligt branschregler för våtrum?",
+    question: "Vad innebär totalentreprenad?",
     answer:
-      "Ja, våtrum utförs enligt BBV och GVK och vi lämnar dokumentation och tätskiktsintyg så att arbetet är försäkringsgillt.",
+      "Vid totalentreprenad har du bara en kontakt genom hela projektet. Vi samordnar yrkesgrupperna och ansvarar för planering, projektering, utförande och kvalitetssäkring från första idé till färdigt resultat.",
   },
 ];
 
@@ -43,7 +43,7 @@ export default function HomePage() {
       <Hero
         eyebrow="Bygg och renovering i Haninge"
         title={route.h1}
-        body="Renovering, ombyggnad och totalentreprenad med fast pris, tydlig tidsplan och hantverk som håller."
+        body="Renovering, ombyggnad och totalentreprenad med tydlig tidsplan och hantverk som håller."
         image={company.assets.hero}
         imageAlt="Renoverat vardagsrum med ljusa ytor och trädetaljer"
       />

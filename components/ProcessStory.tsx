@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const steps = [
   {
     title: "Platsbesök och offert",
-    body: "Vi går igenom projektet på plats, lyssnar på dina behov och återkommer med en tydlig offert med fast pris och tidsplan.",
+    body: "Vi går igenom projektet på plats, lyssnar på dina behov och återkommer med en tydlig offert och tidsplan.",
   },
   {
     title: "Planering och avtal",
@@ -18,11 +18,11 @@ const steps = [
   },
   {
     title: "Utförande",
-    body: "Erfarna hantverkare utför arbetet med löpande dialog, ren arbetsplats och våtrum enligt BBV och GVK.",
+    body: "Erfarna hantverkare utför arbetet med löpande dialog och en ren, organiserad arbetsplats.",
   },
   {
     title: "Slutbesiktning",
-    body: "Vi går igenom resultatet mot avtalet, lämnar dokumentation och intyg, och ser till att du är nöjd innan vi lämnar.",
+    body: "Vi går igenom resultatet mot avtalet, lämnar dokumentation och ser till att du är nöjd innan vi lämnar.",
   },
 ];
 

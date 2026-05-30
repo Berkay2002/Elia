@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 import { areas } from "@/data/areas";
 import { company } from "@/data/company";
 import { services } from "@/data/services";
@@ -14,6 +16,30 @@ export function Footer() {
             totalentreprenad i Haninge och Stockholm söderort.
           </p>
           <p className="mt-6 text-sm text-ink-muted">Org.nr {company.orgNumber}</p>
+
+          <a
+            href={company.certificationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-6 inline-flex items-center gap-3 rounded-xl border border-ink-border bg-white/[0.03] p-3 transition-colors hover:bg-white/[0.07]"
+          >
+            <Image
+              src={company.assets.certification}
+              alt="Certifierad Kvalitetspartner 2026"
+              width={140}
+              height={76}
+              className="h-auto w-[120px]"
+            />
+            <span className="flex flex-col text-xs leading-tight text-ink-muted">
+              <span className="font-medium text-ink-foreground">
+                Verifierad Kvalitetspartner
+              </span>
+              <span className="inline-flex items-center gap-1 group-hover:text-ink-foreground">
+                Se certifiering
+                <ArrowUpRight weight="bold" className="size-3" />
+              </span>
+            </span>
+          </a>
         </div>
 
         <div>

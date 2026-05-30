@@ -54,7 +54,7 @@ export const areas: Area[] = [
       "Köks- och badrumsrenovering i villa och radhus",
     ],
     context:
-      "Haninge har en blandning av efterkrigsvillor, hus från 1970-talet och ny bebyggelse runt Handen och Vega. Äldre fastigheter innebär ofta stambyten och våtrum enligt branschreglerna BBV och GVK, vilket vi arbetar efter.",
+      "Haninge har en blandning av efterkrigsvillor, hus från 1970-talet och ny bebyggelse runt Handen och Vega. Äldre fastigheter innebär ofta stambyten och våtrumsrenovering, vilket vi har god vana av.",
     faqs: [
       {
         question: "Vilka delar av Haninge arbetar ni i?",
@@ -127,17 +127,17 @@ export const areas: Area[] = [
     intro:
       "EA Bygg & Detalj utför renovering, våtrumsarbete och ombyggnad i Jordbro, för privatpersoner, föreningar och fastighetsägare.",
     highlights: [
-      "Badrums- och våtrumsrenovering enligt branschregler",
+      "Badrums- och våtrumsrenovering",
       "Renovering av lägenheter och radhus",
       "Ombyggnad och anpassning av ytor",
     ],
     context:
-      "Jordbro har en stor andel flerbostadshus och radhus från miljonprogrammets era. Här är våtrumsrenovering och invändig modernisering vanligt, och vi arbetar enligt BBV och GVK för fackmässiga och försäkringsgilla resultat.",
+      "Jordbro har en stor andel flerbostadshus och radhus från miljonprogrammets era. Här är våtrumsrenovering och invändig modernisering vanligt, vilket vi har lång erfarenhet av.",
     faqs: [
       {
-        question: "Utför ni våtrum med tätskiktsintyg i Jordbro?",
+        question: "Utför ni badrums- och våtrumsrenovering i Jordbro?",
         answer:
-          "Ja, vi arbetar enligt branschreglerna BBV och GVK och lämnar dokumentation och intyg efter slutfört arbete.",
+          "Ja, vi utför badrums- och våtrumsrenovering och lämnar dokumentation efter slutfört arbete.",
       },
       {
         question: "Renoverar ni hyres- och bostadsrätter?",
@@ -163,7 +163,7 @@ export const areas: Area[] = [
       {
         question: "Hur lång tid tar en badrumsrenovering i Brandbergen?",
         answer:
-          "Ett normalstort badrum tar oftast 3 till 5 veckor beroende på omfattning. Du får en tidsplan med fast pris i offerten.",
+          "Ett normalstort badrum tar oftast 3 till 5 veckor beroende på omfattning. Du får en tydlig tidsplan i offerten.",
       },
       {
         question: "Hjälper ni till med materialval?",
@@ -194,7 +194,7 @@ export const areas: Area[] = [
       {
         question: "Hur får jag en offert?",
         answer:
-          "Kontakta oss för ett kostnadsfritt platsbesök så återkommer vi med en tydlig offert med fast pris och tidsplan.",
+          "Kontakta oss för ett kostnadsfritt platsbesök så återkommer vi med en tydlig offert och tidsplan.",
       },
     ],
   },

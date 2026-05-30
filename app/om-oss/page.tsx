@@ -17,7 +17,7 @@ const values = [
   },
   {
     title: "Trygghet",
-    body: "Fast pris, tydlig tidsplan och dokumentation. Du vet vad som händer och vad det kostar genom hela bygget.",
+    body: "Tydlig tidsplan, löpande dialog och dokumentation. Du vet vad som händer genom hela bygget.",
   },
   {
     title: "Lokal närvaro",
@@ -50,9 +50,8 @@ export default function AboutPage() {
             arbetsområden.
           </p>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">
-            Våtrum utförs enligt branschreglerna BBV och GVK, och vid
-            totalentreprenad tar vi helhetsansvar från projektering och bygglov till
-            slutbesiktning.
+            Vid totalentreprenad tar vi helhetsansvar från projektering och bygglov
+            till slutbesiktning, med bara en kontakt genom hela projektet.
           </p>
         </div>
       </section>
