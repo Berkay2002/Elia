@@ -3,10 +3,10 @@ import { company } from "@/data/company";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${company.displayName} | Byggföretag i Vega och Haninge`,
+    name: `${company.displayName} | Byggföretag i Stockholm`,
     short_name: "EA Bygg",
     description:
-      "EA Bygg & Detalj AB – renovering, ombyggnad och totalentreprenad i Vega, Haninge och Stockholm söderort.",
+      "EA Bygg & Detalj AB – renovering, ombyggnad och totalentreprenad i hela Storstockholm.",
     id: "/",
     start_url: "/?source=pwa",
     scope: "/",

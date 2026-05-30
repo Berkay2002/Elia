@@ -69,7 +69,7 @@ export function ServiceShowcase() {
           className="group flex min-h-[200px] flex-col justify-between rounded-2xl border border-border bg-secondary p-7 text-secondary-foreground transition-colors hover:bg-muted lg:col-span-4"
         >
           <h3 className="font-display text-xl font-bold leading-snug">
-            Lokalt byggföretag i hela Haninge och Stockholm söderort
+            Byggföretag i hela Storstockholm
           </h3>
           <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
             Se alla områden <ArrowUpRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
