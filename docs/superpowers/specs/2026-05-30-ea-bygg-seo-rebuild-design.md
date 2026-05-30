@@ -75,6 +75,14 @@ Create these routes:
 
 Use Next.js 16 App Router with static server-rendered pages.
 
+SEO priorities follow this order:
+
+1. Crawlability and indexation.
+2. Technical foundations and Core Web Vitals.
+3. On-page optimization.
+4. Content quality and trust.
+5. Authority, local profiles, reviews, and links.
+
 Each page should have:
 
 - One unique `h1`.
@@ -85,6 +93,16 @@ Each page should have:
 - Swedish copy with natural local search terms.
 - Descriptive image alt text.
 
+Technical targets:
+
+- LCP under 2.5 seconds.
+- INP under 200 milliseconds.
+- CLS under 0.1.
+- No horizontal scroll on mobile.
+- No important page more than 3 clicks from the homepage.
+- HTTPS canonical URLs only.
+- Lowercase, hyphen-separated URLs.
+
 Global SEO files and data:
 
 - `app/sitemap.ts` for all public routes.
@@ -93,11 +111,19 @@ Global SEO files and data:
 - Swedish document language: `lang="sv"`.
 - JSON-LD rendered as `application/ld+json`.
 
+Robots policy:
+
+- Allow standard search crawlers unless launch requirements change.
+- Do not accidentally block AI search/citation bots such as GPTBot, ChatGPT-User, PerplexityBot, ClaudeBot, anthropic-ai, Google-Extended, or Bingbot.
+- If the client later wants to block AI training, make that a separate business decision and avoid blocking search-and-citation crawlers by accident.
+
 Structured data:
 
 - Use `LocalBusiness` or a construction-focused subtype compatible with Schema.org, such as `HomeAndConstructionBusiness`.
 - Include business name, URL, logo, phone, email, address, area served, sameAs Instagram link, and organization number where appropriate.
 - Keep JSON-LD generated from centralized company data so public details stay consistent.
+- Add FAQPage JSON-LD only on pages with visible FAQ content.
+- Validate schema with a rendered-page method or Rich Results Test, not only curl output.
 
 SEO writing guidance:
 
@@ -105,6 +131,20 @@ SEO writing guidance:
 - Use local modifiers naturally: Vega, Haninge, Stockholm, Stockholms län.
 - Use service terms naturally: byggföretag, byggfirma, snickare, renovering, ombyggnad, totalentreprenad.
 - Add FAQ content only where it answers real customer questions and supports search intent.
+- Put the main keyword and local modifier in the first 100 words when natural.
+- Keep titles roughly 50-60 characters and meta descriptions roughly 150-160 characters.
+- Avoid duplicate titles, duplicate descriptions, and cannibalized page targets.
+
+AI search and answer-engine guidance:
+
+- Write people-first content, then structure it so AI systems can extract accurate answers.
+- Start major sections with direct, self-contained answers when appropriate.
+- Use short answer blocks of roughly 40-60 words for common customer questions.
+- Add dated freshness signals on substantive guide/service content where useful.
+- Prefer factual, specific claims over generic marketing claims.
+- Cite external sources only when making claims that need evidence; do not fabricate statistics.
+- Keep contact details, service areas, and service definitions visible in crawlable HTML.
+- Consider adding `llms.txt` as a public summary of the company, services, contact details, and key URLs for non-Google AI systems.
 
 ## Visual Direction
 
@@ -183,6 +223,38 @@ Secondary keywords may appear in copy when natural:
 - Projektledning.
 - Kvalitetssäkring.
 
+Potential customer questions to cover in visible FAQ sections:
+
+- Vad ingår i en totalentreprenad?
+- Utför ni renoveringar i Haninge och Stockholm?
+- Kan privatpersoner begära kostnadsfri offert?
+- Hjälper ni både privatpersoner och företag?
+- Hur kontaktar man EA Bygg & Detalj snabbast?
+
+These FAQs should be answered plainly on the relevant page and only marked up with FAQPage schema if the same questions and answers are visible to users.
+
+## Programmatic SEO Position
+
+Do not generate many location pages in the first implementation.
+
+Local landing pages can be useful later, but only if each page has unique, useful content and real search demand. Thin city-name swaps would create doorway-page risk and weaken quality.
+
+Approved first-version pSEO stance:
+
+- Build the architecture so location pages can be added later.
+- Launch only core pages with strong unique content.
+- Treat Vega, Haninge, Stockholm south, and Stockholms län as service-area signals inside core content.
+- If adding location pages later, use subfolders such as `/omraden/haninge` rather than subdomains.
+- Each future location page must include unique local relevance, service details, internal links, and conversion paths.
+- Noindex or skip any location page that cannot provide unique value.
+
+Future pSEO candidates:
+
+- `/omraden/haninge`
+- `/omraden/vega`
+- `/omraden/stockholm-soderort`
+- service plus location pages only after keyword validation, for example `/tjanster/renovering-haninge`.
+
 ## Contact Behavior
 
 First implementation should provide:
@@ -216,10 +288,15 @@ Implementation should be verified with:
 - Generated HTML or browser inspection confirming crawlable page content.
 - Check that `sitemap.xml` contains all public routes.
 - Check that `robots.txt` links to the sitemap.
+- Check that robots policy does not accidentally block key search or AI citation bots.
 - Check that each route has unique title and meta description.
 - Check that JSON-LD appears in rendered HTML and contains current company details.
+- Check that FAQ schema appears only where matching FAQ content is visible.
+- Check that heading hierarchy is logical and each page has one `h1`.
+- Check that important pages are reachable from homepage navigation or contextual links.
 - Browser smoke test of homepage, service pages, and contact page.
 - Responsive check for mobile and desktop layouts.
+- Lighthouse or equivalent check for Core Web Vitals risk, especially LCP image, layout shift, and tap targets.
 
 Optional external checks before launch:
 
@@ -227,6 +304,15 @@ Optional external checks before launch:
 - Schema Markup Validator.
 - PageSpeed Insights.
 - Google Search Console sitemap submission.
+- Manual AI visibility baseline for key queries in Google AI Overviews, ChatGPT search, and Perplexity.
+
+## Implementation Plan Requirements
+
+The implementation plan should explicitly apply these three SEO lenses:
+
+- `seo-audit`: map each route to crawlability, metadata, canonical, sitemap, robots, heading, internal-linking, image, mobile, and Core Web Vitals checks.
+- `ai-seo`: include visible answer blocks, FAQ candidates, llms.txt consideration, AI-bot robots review, and schema validation using rendered output.
+- `programmatic-seo`: avoid thin location pages in the first release, but keep data and routing flexible for future validated service-area pages.
 
 ## Out Of Scope For First Implementation
 
