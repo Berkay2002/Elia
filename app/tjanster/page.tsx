@@ -23,7 +23,7 @@ export default function ServicesPage() {
           { name: "Tjänster", path: "/tjanster" },
         ]}
         title={route.h1}
-        lead="Vi hjälper privatpersoner, föreningar och företag i Haninge och Stockholm söderort med renovering, ombyggnad och totalentreprenad. Fast pris, tydlig tidsplan och fackmässigt utförande."
+        lead="Vi hjälper privatpersoner, föreningar och företag i Haninge och Stockholm söderort med renovering, ombyggnad och totalentreprenad. Tydlig tidsplan och fackmässigt utförande."
       />
 
       <Reveal stagger className="mx-auto grid max-w-6xl gap-6 px-4 py-20 md:grid-cols-2 md:px-6">

@@ -15,6 +15,7 @@ export const company = {
   },
   serviceAreas: ["Vega", "Haninge", "Stockholm söderort", "södra Stockholm", "Stockholms län"],
   instagram: "https://www.instagram.com/eabyggdetalj/",
+  certificationUrl: "https://www.kvalitetspartner.se/certifierad/ea-bygg-detalj/",
   assets: {
     logo: "/images/eabyggdetalj-loggo-transparent.png",
     smallLogo: "/images/ea-logga-transparant.png",

@@ -95,8 +95,8 @@ export function Hero({ eyebrow, title, body, image, imageAlt }: HeroProps) {
           <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-xl border border-ink-border bg-ink/90 px-4 py-3 backdrop-blur sm:left-6">
             <ShieldCheck weight="fill" className="size-6 text-ink-foreground" />
             <div className="text-sm leading-tight">
-              <p className="font-semibold">Våtrum enligt BBV och GVK</p>
-              <p className="text-ink-muted">Fast pris och tydlig tidsplan</p>
+              <p className="font-semibold">Över 10 års erfarenhet</p>
+              <p className="text-ink-muted">En kontakt genom hela projektet</p>
             </div>
           </div>
         </div>

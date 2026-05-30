@@ -19,7 +19,7 @@ export const metadata: Metadata = buildMetadata(route);
 
 const scope = [
   "Köks- och badrumsrenovering",
-  "Stambyte och våtrum enligt BBV och GVK",
+  "Stambyte och badrumsrenovering",
   "Ytskikt, golv och målning",
   "Snickeri och inredningsdetaljer",
 ];

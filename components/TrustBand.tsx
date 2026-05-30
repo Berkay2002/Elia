@@ -2,9 +2,9 @@ import { company } from "@/data/company";
 
 const points = [
   { value: "Hemmaplan i Vega", label: "Korta restider i Haninge och söderort" },
-  { value: "F-skatt och försäkrat", label: "Trygg uppgörelse från start" },
-  { value: "BBV och GVK", label: "Våtrum med tätskiktsintyg" },
-  { value: "Fast pris", label: "Offert efter kostnadsfritt platsbesök" },
+  { value: "Över 10 års erfarenhet", label: "Inom bygg och entreprenad" },
+  { value: "En kontakt", label: "Genom hela byggprojektet" },
+  { value: "Kostnadsfri offert", label: "Offert och rådgivning utan kostnad" },
 ];
 
 export function TrustBand() {
