@@ -49,8 +49,8 @@ export function Hero({ eyebrow, title, body, image, imageAlt }: HeroProps) {
             "radial-gradient(60% 55% at 85% 10%, color-mix(in oklab, var(--ink-foreground) 12%, transparent), transparent 70%)",
         }}
       />
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pb-20 pt-20 md:px-6 lg:min-h-[86dvh] lg:grid-cols-[1.05fr_0.95fr] lg:pt-24">
-        <div className="max-w-2xl">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pb-20 pt-20 md:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch lg:gap-16 lg:py-12 lg:[min-height:calc(100dvh-4rem)] lg:[max-height:900px]">
+        <div className="max-w-2xl lg:flex lg:flex-col lg:justify-center">
           {eyebrow ? (
             <p
               data-hero-rise
@@ -81,8 +81,8 @@ export function Hero({ eyebrow, title, body, image, imageAlt }: HeroProps) {
           </div>
         </div>
 
-        <div data-hero-media className="relative lg:mt-8">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-ink-border sm:aspect-[5/4] lg:aspect-[4/5]">
+        <div data-hero-media className="relative lg:h-full">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-ink-border sm:aspect-[5/4] lg:aspect-auto lg:h-full">
             <Image
               src={image}
               alt={imageAlt}

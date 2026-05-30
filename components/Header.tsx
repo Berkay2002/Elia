@@ -4,14 +4,13 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { List } from "@phosphor-icons/react";
+import { EnvelopeSimple, List, Phone } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
+  SheetClose,
   SheetContent,
-  SheetHeader,
-  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { company } from "@/data/company";
@@ -22,6 +21,10 @@ const nav = [
   { href: "/om-oss", label: "Om oss" },
   { href: "/kontakt", label: "Kontakt" },
 ];
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -51,11 +54,15 @@ export function Header() {
         "sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-colors duration-300",
         transparent
           ? "border-b border-transparent bg-transparent text-ink-foreground"
-          : "border-b border-border/70 bg-background/85 text-foreground backdrop-blur-md",
+          : "border-b border-border/70 bg-background/85 text-foreground shadow-sm shadow-black/[0.03] backdrop-blur-md",
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-[max(1rem,env(safe-area-inset-left))] md:px-6">
-        <Link href="/" className="flex items-center gap-2.5" aria-label={`${company.displayName} startsida`}>
+        <Link
+          href="/"
+          className="flex items-center gap-2.5"
+          aria-label={`${company.displayName} startsida`}
+        >
           <Image
             src={company.assets.smallLogo}
             alt={company.displayName}
@@ -67,32 +74,59 @@ export function Header() {
             )}
             priority
           />
-          <span className="text-[15px] font-semibold tracking-tight">{company.displayName}</span>
+          <span className="text-[15px] font-semibold tracking-tight">
+            {company.displayName}
+          </span>
         </Link>
 
         <nav
-          className={cn(
-            "hidden items-center gap-7 text-sm font-medium transition-colors lg:flex",
-            transparent ? "text-ink-foreground/80" : "text-muted-foreground",
-          )}
+          className="hidden items-center gap-1 text-sm font-medium lg:flex"
           aria-label="Huvudnavigation"
         >
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "transition-colors",
-                transparent ? "hover:text-ink-foreground" : "hover:text-foreground",
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {nav.map((item) => {
+            const active = isActive(pathname, item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative px-3 py-2 transition-colors",
+                  // Sliding underline (grows on hover, locked open when active).
+                  "after:absolute after:inset-x-3 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100",
+                  active && "after:scale-x-100",
+                  transparent
+                    ? active
+                      ? "text-ink-foreground"
+                      : "text-ink-foreground/70 hover:text-ink-foreground"
+                    : active
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button asChild variant={transparent ? "secondary" : "default"} className="hidden sm:inline-flex">
+          <Button
+            asChild
+            variant={transparent ? "secondary" : "ghost"}
+            className="hidden md:inline-flex"
+          >
+            <a href={company.phoneHref} aria-label={`Ring ${company.phone}`}>
+              <Phone weight="fill" />
+              <span className="hidden xl:inline">{company.phone}</span>
+            </a>
+          </Button>
+
+          <Button
+            asChild
+            variant={transparent ? "secondary" : "brand"}
+            className="hidden sm:inline-flex"
+          >
             <Link href="/kontakt">Begär offert</Link>
           </Button>
 
@@ -100,34 +134,98 @@ export function Header() {
             <SheetTrigger asChild>
               <Button
                 variant={transparent ? "secondary" : "outline"}
-                size="icon"
-                className="lg:hidden"
+                size="icon-lg"
+                className="rounded-xl lg:hidden"
                 aria-label="Öppna meny"
               >
                 <List weight="bold" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-72">
-              <SheetHeader>
-                <SheetTitle>{company.displayName}</SheetTitle>
-              </SheetHeader>
-              <nav className="mt-2 flex flex-col gap-1 px-4" aria-label="Mobil navigation">
-                {nav.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="rounded-md px-3 py-3 text-base font-medium transition-colors hover:bg-muted"
+            <SheetContent
+              side="right"
+              showCloseButton
+              className="w-[88vw] max-w-sm gap-0 p-0"
+            >
+              <div className="flex items-center gap-2.5 border-b border-border/70 px-6 py-5">
+                <Image
+                  src={company.assets.smallLogo}
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="size-8 rounded-md object-contain"
+                />
+                <span className="font-heading text-base font-semibold tracking-tight">
+                  {company.displayName}
+                </span>
+              </div>
+
+              <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-4 py-5">
+                <nav className="flex flex-col gap-1" aria-label="Mobil navigation">
+                  {nav.map((item, i) => {
+                    const active = isActive(pathname, item.href);
+                    return (
+                      <SheetClose asChild key={item.href}>
+                        <Link
+                          href={item.href}
+                          aria-current={active ? "page" : undefined}
+                          style={{ animationDelay: `${i * 45}ms` }}
+                          className={cn(
+                            "relative rounded-lg px-4 py-3 text-lg font-medium transition-colors",
+                            "duration-300 animate-in fade-in slide-in-from-right-3 fill-mode-both",
+                            "before:absolute before:left-0 before:top-1/2 before:h-5 before:w-1 before:-translate-y-1/2 before:rounded-full before:bg-brand before:transition-opacity",
+                            active
+                              ? "bg-muted text-foreground before:opacity-100"
+                              : "text-muted-foreground before:opacity-0 hover:bg-muted/60 hover:text-foreground",
+                          )}
+                        >
+                          {item.label}
+                        </Link>
+                      </SheetClose>
+                    );
+                  })}
+                </nav>
+
+                <div className="rounded-2xl bg-muted/50 p-4">
+                  <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                    Direktkontakt
+                  </p>
+                  <a
+                    href={company.phoneHref}
+                    className="flex items-center gap-3 rounded-lg py-2.5 transition-colors hover:text-brand"
                   >
-                    {item.label}
-                  </Link>
-                ))}
-                <Button asChild className="mt-4">
-                  <Link href="/kontakt" onClick={() => setOpen(false)}>
-                    Begär offert
-                  </Link>
-                </Button>
-              </nav>
+                    <span className="flex size-9 items-center justify-center rounded-full bg-background text-brand">
+                      <Phone weight="fill" />
+                    </span>
+                    <span className="flex flex-col leading-tight">
+                      <span className="text-xs text-muted-foreground">Ring oss</span>
+                      <span className="font-medium">{company.phone}</span>
+                    </span>
+                  </a>
+                  <a
+                    href={company.emailHref}
+                    className="flex items-center gap-3 rounded-lg py-2.5 transition-colors hover:text-brand"
+                  >
+                    <span className="flex size-9 items-center justify-center rounded-full bg-background text-brand">
+                      <EnvelopeSimple weight="fill" />
+                    </span>
+                    <span className="flex flex-col leading-tight">
+                      <span className="text-xs text-muted-foreground">Maila oss</span>
+                      <span className="font-medium">{company.email}</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-3 border-t border-border/70 p-4">
+                <SheetClose asChild>
+                  <Button asChild variant="brand" size="lg" className="h-12 w-full text-base">
+                    <Link href="/kontakt">Begär kostnadsfri offert</Link>
+                  </Button>
+                </SheetClose>
+                <p className="text-center text-xs text-muted-foreground">
+                  {company.legalName} · Org.nr {company.orgNumber}
+                </p>
+              </div>
             </SheetContent>
           </Sheet>
         </div>
