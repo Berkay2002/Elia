@@ -23,6 +23,12 @@ export function buildMetadata(route: Pick<RouteSeo, "path" | "title" | "descript
       type: "website",
       images: [{ url: company.assets.hero, alt: "EA Bygg & Detalj byggprojekt och inomhusmiljö" }],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: route.title,
+      description: route.description,
+      images: [company.assets.hero],
+    },
   };
 }
 

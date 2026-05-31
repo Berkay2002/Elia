@@ -20,7 +20,7 @@ const display = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://eabyggdetalj.se"),
+  metadataBase: new URL("https://www.eabyggdetalj.se"),
   title: {
     default: "EA Bygg & Detalj | Byggföretag i Stockholm",
     template: "%s | EA Bygg & Detalj",
