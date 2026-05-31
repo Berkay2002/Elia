@@ -12,9 +12,10 @@
     "test:content": "tsx scripts/verify-content.ts",
     "test:seo-data": "tsx scripts/verify-seo-data.ts",
     "test:assets": "node scripts/verify-assets.mjs",
+    "test:contact-mail": "tsx scripts/verify-contact-mail.ts",
     "test:design": "node scripts/verify-design-preflight.mjs",
     "test:rendered-seo": "node scripts/verify-rendered-seo.mjs http://127.0.0.1:3000",
-    "verify": "bun run lint && bun run typecheck && bun run test:content && bun run test:seo-data && bun run test:assets && bun run test:design && bun run build"
+    "verify": "bun run lint && bun run typecheck && bun run test:contact-mail && bun run test:content && bun run test:seo-data && bun run test:assets && bun run test:design && bun run build"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -34,6 +35,7 @@
     "react-day-picker": "^10.0.1",
     "react-dom": "19.2.6",
     "react-resizable-panels": "^4.11.2",
+    "resend": "^6.12.4",
     "shadcn": "^4.8.3",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.6.0",
@@ -47,6 +49,7 @@
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.28.0",
     "eslint-config-next": "16.2.6",
+    "resend-cli": "^2.3.0",
     "tailwindcss": "4.3.0",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3"
