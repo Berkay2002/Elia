@@ -54,7 +54,7 @@ export function Header() {
       className={cn(
         "sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-colors duration-300",
         transparent
-          ? "border-b border-transparent bg-transparent text-ink-foreground"
+          ? "border-b-0 bg-transparent text-ink-foreground"
           : "border-b border-border/70 bg-background/85 text-foreground shadow-sm shadow-black/[0.03] backdrop-blur-md",
       )}
     >
