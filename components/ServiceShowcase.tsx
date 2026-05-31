@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 import { Reveal } from "@/components/Reveal";
+import { ServiceAreaMap } from "@/components/ServiceAreaMap";
 import { services } from "@/data/services";
 
 export function ServiceShowcase() {
@@ -51,6 +52,8 @@ export function ServiceShowcase() {
             src={contractor.image}
             alt={contractor.imageAlt}
             fill
+            loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 1024px) 33vw, 100vw"
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
@@ -66,12 +69,20 @@ export function ServiceShowcase() {
         <Link
           data-reveal-item
           href="/omraden"
-          className="group flex min-h-[200px] flex-col justify-between rounded-2xl border border-border bg-secondary p-7 text-secondary-foreground transition-colors hover:bg-muted lg:col-span-4"
+          className="group relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-2xl border border-border bg-secondary p-7 text-secondary-foreground transition-colors hover:bg-muted lg:col-span-4"
         >
-          <h3 className="font-display text-xl font-bold leading-snug">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 top-16 opacity-95"
+          >
+            <ServiceAreaMap />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-secondary via-secondary/70 to-secondary/20" />
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-secondary to-transparent" />
+          <h3 className="relative max-w-sm font-display text-xl font-bold leading-snug md:text-2xl">
             Byggföretag i hela Storstockholm
           </h3>
-          <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
+          <span className="relative inline-flex items-center gap-1.5 text-sm font-semibold">
             Se alla områden <ArrowUpRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
