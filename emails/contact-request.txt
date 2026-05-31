@@ -1,0 +1,7 @@
+Ny offertförfrågan via eabyggdetalj.se
+
+Namn: {{{CUSTOMER_NAME}}}
+E-post: {{{CUSTOMER_EMAIL}}}
+Telefon: {{{CUSTOMER_PHONE}}}
+
+{{{PROJECT_MESSAGE}}}
