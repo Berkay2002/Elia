@@ -2,9 +2,19 @@ import { routeSeo } from "../data/routes";
 import { buildCanonical, buildLocalBusinessJsonLd, buildMetadata } from "../lib/seo";
 
 for (const route of routeSeo) {
+  const canonical = buildCanonical(route.path);
   const metadata = buildMetadata(route);
-  if (metadata.alternates?.canonical !== buildCanonical(route.path)) {
+  if (!canonical.startsWith("https://www.eabyggdetalj.se/")) {
+    throw new Error(`Canonical must use www domain for ${route.path}`);
+  }
+  if (metadata.alternates?.canonical !== canonical) {
     throw new Error(`Canonical mismatch for ${route.path}`);
+  }
+  if (!metadata.openGraph || String(metadata.openGraph.url) !== canonical) {
+    throw new Error(`Open Graph URL mismatch for ${route.path}`);
+  }
+  if (!metadata.twitter) {
+    throw new Error(`Twitter metadata missing for ${route.path}`);
   }
   if (!metadata.description || metadata.description.length < 120) {
     throw new Error(`Description too short for ${route.path}`);

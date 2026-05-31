@@ -1,7 +1,7 @@
 export const company = {
   displayName: "EA Bygg & Detalj",
   legalName: "EA Bygg & Detalj AB",
-  domain: "https://eabyggdetalj.se",
+  domain: "https://www.eabyggdetalj.se",
   orgNumber: "559542-1792",
   phone: "073 425 25 75",
   phoneHref: "tel:+46734252575",

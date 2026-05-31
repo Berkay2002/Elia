@@ -23,13 +23,13 @@ for (const route of routes) {
 }
 
 const robots = await fetchText("/robots.txt");
-if (!robots.includes("Sitemap: https://eabyggdetalj.se/sitemap.xml")) {
+if (!robots.includes("Sitemap: https://www.eabyggdetalj.se/sitemap.xml")) {
   throw new Error("robots.txt missing sitemap");
 }
 
 const sitemap = await fetchText("/sitemap.xml");
 for (const route of routes) {
-  const url = route === "/" ? "https://eabyggdetalj.se/" : `https://eabyggdetalj.se${route}`;
+  const url = route === "/" ? "https://www.eabyggdetalj.se/" : `https://www.eabyggdetalj.se${route}`;
   if (!sitemap.includes(url)) {
     throw new Error(`sitemap.xml missing ${url}`);
   }
