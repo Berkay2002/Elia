@@ -11,6 +11,7 @@ import {
   Sheet,
   SheetClose,
   SheetContent,
+  SheetDescription,
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
@@ -19,6 +20,7 @@ import { company } from "@/data/company";
 const nav = [
   { href: "/tjanster", label: "Tjänster" },
   { href: "/omraden", label: "Områden" },
+  { href: "/jobb", label: "Jobb" },
   { href: "/om-oss", label: "Om oss" },
   { href: "/kontakt", label: "Kontakt" },
 ];
@@ -155,6 +157,9 @@ export function Header() {
                 <SheetTitle className="font-heading text-base font-semibold tracking-tight">
                   {company.displayName}
                 </SheetTitle>
+                <SheetDescription className="sr-only">
+                  Huvudnavigation och kontaktuppgifter
+                </SheetDescription>
               </div>
 
               <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-4 py-5">

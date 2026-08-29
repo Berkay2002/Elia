@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowLeft,
   ArrowRight,
   EnvelopeSimple,
   MapPin,
@@ -64,34 +65,20 @@ const qualities = [
   },
 ] as const;
 
-function BrandMark() {
-  return (
-    <div className="flex items-center gap-3">
-      <span className="flex size-12 items-center justify-center rounded-xl bg-[#e8f5fc]">
-        <Image
-          src={company.assets.smallLogo}
-          alt=""
-          width={46}
-          height={34}
-          className="h-auto w-10"
-        />
-      </span>
-      <span className="text-sm font-semibold tracking-tight text-[#111719]">
-        {company.displayName}
-      </span>
-    </div>
-  );
-}
-
 export default function CarpenterJobPage() {
   return (
     <main>
       <article className="overflow-hidden bg-[#f2f5f4] text-[#101718]">
-        <header className="mx-auto grid min-h-[760px] max-w-[1440px] lg:grid-cols-[1.02fr_0.98fr]">
-          <div className="flex flex-col justify-between px-5 py-12 sm:px-10 lg:px-16 lg:py-16 xl:px-24">
-            <BrandMark />
-
-            <div className="my-16 max-w-2xl lg:my-24">
+        <header className="grid min-h-[760px] lg:grid-cols-[1.02fr_0.98fr]">
+          <div className="flex flex-col px-5 py-12 sm:px-10 lg:px-16 lg:py-16 xl:px-24">
+            <div className="my-auto max-w-2xl py-14 lg:py-20">
+              <Link
+                href="/jobb"
+                className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-[#526062] transition-colors hover:text-[#0877bd] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0877bd]"
+              >
+                <ArrowLeft weight="bold" />
+                Alla lediga jobb
+              </Link>
               <p className="mb-5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#0877bd]">
                 Snickare sökes i Stockholm
               </p>
