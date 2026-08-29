@@ -16,8 +16,10 @@ export const metadata: Metadata = buildRecruitmentMetadata({
   title,
   description,
   socialTitle: `${title} hos ${company.displayName}`,
-  image: company.assets.construction,
-  imageAlt: `Lediga jobb hos ${company.displayName}`,
+  image: {
+    url: company.assets.construction,
+    alt: `Lediga jobb hos ${company.displayName}`,
+  },
 });
 
 export default function JobsPage() {
