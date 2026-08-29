@@ -5,12 +5,12 @@ import { buildContactEmailPayload, validateContactRequest } from "@/lib/contact-
 
 export const runtime = "nodejs";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(request: Request) {
   if (!process.env.RESEND_API_KEY) {
     return NextResponse.json({ error: "Email service is not configured." }, { status: 500 });
   }
+
+  const resend = new Resend(process.env.RESEND_API_KEY);
 
   let body: unknown;
   try {

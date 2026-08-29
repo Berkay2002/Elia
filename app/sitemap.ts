@@ -29,5 +29,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...core, ...areaIndex, ...areaPages];
+  const recruitment: MetadataRoute.Sitemap = [
+    {
+      url: buildCanonical("/jobb/snickare-stockholm"),
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+  ];
+
+  return [...core, ...areaIndex, ...areaPages, ...recruitment];
 }
