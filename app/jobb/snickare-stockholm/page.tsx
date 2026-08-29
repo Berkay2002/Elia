@@ -19,8 +19,10 @@ export const metadata: Metadata = buildRecruitmentMetadata({
   path,
   title,
   description,
-  image: company.assets.construction,
-  imageAlt: "EA Bygg & Detalj söker snickare till byggprojekt i Storstockholm",
+  image: {
+    url: company.assets.construction,
+    alt: "EA Bygg & Detalj söker snickare till byggprojekt i Storstockholm",
+  },
 });
 
 const applicationHref = `${company.emailHref}?subject=${encodeURIComponent(

@@ -10,13 +10,14 @@ export function buildCanonical(path: string) {
 
 export function buildMetadata(
   route: Pick<RouteSeo, "path" | "title" | "description">,
-  social?: { title?: string; image?: string; imageAlt?: string },
+  social?: { title?: string; image?: { url: string; alt: string } },
 ): Metadata {
   const canonical = buildCanonical(route.path);
   const socialTitle = social?.title ?? route.title;
-  const image = social?.image ?? company.assets.hero;
-  const imageAlt =
-    social?.imageAlt ?? "EA Bygg & Detalj byggprojekt och inomhusmiljö";
+  const image = social?.image ?? {
+    url: company.assets.hero,
+    alt: "EA Bygg & Detalj byggprojekt och inomhusmiljö",
+  };
 
   return {
     title: route.title,
@@ -29,13 +30,13 @@ export function buildMetadata(
       siteName: company.displayName,
       locale: "sv_SE",
       type: "website",
-      images: [{ url: image, alt: imageAlt }],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description: route.description,
-      images: [image],
+      images: [image.url],
     },
   };
 }
@@ -56,13 +57,11 @@ export function buildRecruitmentMetadata(args: {
   title: string;
   description: string;
   socialTitle?: string;
-  image: string;
-  imageAlt: string;
+  image: { url: string; alt: string };
 }): Metadata {
   const metadata = buildMetadata(args, {
     title: args.socialTitle,
     image: args.image,
-    imageAlt: args.imageAlt,
   });
 
   return {
