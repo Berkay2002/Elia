@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { areas } from "@/data/areas";
+import { jobs } from "@/data/jobs";
 import { routeSeo } from "@/data/routes";
 import { buildCanonical } from "@/lib/seo";
 
@@ -29,6 +30,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
+  const jobPages: MetadataRoute.Sitemap = jobs.map((job) => ({
+    url: buildCanonical(`/jobb/${job.slug}`),
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
   const recruitment: MetadataRoute.Sitemap = [
     {
       url: buildCanonical("/jobb"),
@@ -36,12 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
-    {
-      url: buildCanonical("/jobb/snickare-stockholm"),
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
+    ...jobPages,
   ];
 
   return [...core, ...areaIndex, ...areaPages, ...recruitment];

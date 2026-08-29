@@ -31,8 +31,15 @@ if (titles.size !== routeSeo.length) {
   throw new Error("Duplicate route SEO titles detected");
 }
 
-if (!jobs.some((job) => job.slug === "snickare-stockholm")) {
-  throw new Error("Published carpenter role missing from jobs index");
+const jobSlugs = new Set<string>();
+for (const job of jobs) {
+  if (!job.slug || !job.title || !job.location || !job.workType || !job.summary) {
+    throw new Error(`Incomplete job listing: ${job.slug || "missing slug"}`);
+  }
+  if (jobSlugs.has(job.slug)) {
+    throw new Error(`Duplicate job slug: ${job.slug}`);
+  }
+  jobSlugs.add(job.slug);
 }
 
 for (const service of services) {
