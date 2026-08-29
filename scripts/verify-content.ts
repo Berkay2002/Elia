@@ -1,6 +1,7 @@
 import { company } from "../data/company";
 import { routeSeo } from "../data/routes";
 import { services } from "../data/services";
+import { jobs } from "../data/jobs";
 
 const expectedRoutes = [
   "/",
@@ -28,6 +29,10 @@ if (!company.serviceAreas.includes("Stockholm söderort")) {
 const titles = new Set(routeSeo.map((route) => route.title));
 if (titles.size !== routeSeo.length) {
   throw new Error("Duplicate route SEO titles detected");
+}
+
+if (!jobs.some((job) => job.slug === "snickare-stockholm")) {
+  throw new Error("Published carpenter role missing from jobs index");
 }
 
 for (const service of services) {

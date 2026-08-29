@@ -17,7 +17,7 @@ export function Footer() {
           </p>
           <p className="mt-6 text-sm text-ink-muted">Org.nr {company.orgNumber}</p>
           <Link
-            href="/jobb/snickare-stockholm"
+            href="/jobb"
             className="mt-4 inline-flex text-sm font-medium text-ink-foreground hover:underline"
           >
             Jobba hos oss

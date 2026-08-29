@@ -31,6 +31,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const recruitment: MetadataRoute.Sitemap = [
     {
+      url: buildCanonical("/jobb"),
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: buildCanonical("/jobb/snickare-stockholm"),
       lastModified,
       changeFrequency: "monthly",
