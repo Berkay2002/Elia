@@ -8,26 +8,34 @@ export function buildCanonical(path: string) {
   return new URL(normalizedPath, company.domain).toString();
 }
 
-export function buildMetadata(route: Pick<RouteSeo, "path" | "title" | "description">): Metadata {
+export function buildMetadata(
+  route: Pick<RouteSeo, "path" | "title" | "description">,
+  social?: { title?: string; image?: string; imageAlt?: string },
+): Metadata {
   const canonical = buildCanonical(route.path);
+  const socialTitle = social?.title ?? route.title;
+  const image = social?.image ?? company.assets.hero;
+  const imageAlt =
+    social?.imageAlt ?? "EA Bygg & Detalj byggprojekt och inomhusmiljö";
+
   return {
     title: route.title,
     description: route.description,
     alternates: { canonical },
     openGraph: {
-      title: route.title,
+      title: socialTitle,
       description: route.description,
       url: canonical,
       siteName: company.displayName,
       locale: "sv_SE",
       type: "website",
-      images: [{ url: company.assets.hero, alt: "EA Bygg & Detalj byggprojekt och inomhusmiljö" }],
+      images: [{ url: image, alt: imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
-      title: route.title,
+      title: socialTitle,
       description: route.description,
-      images: [company.assets.hero],
+      images: [image],
     },
   };
 }
@@ -51,32 +59,18 @@ export function buildRecruitmentMetadata(args: {
   image: string;
   imageAlt: string;
 }): Metadata {
-  const canonical = buildCanonical(args.path);
-  const socialTitle = args.socialTitle ?? args.title;
+  const metadata = buildMetadata(args, {
+    title: args.socialTitle,
+    image: args.image,
+    imageAlt: args.imageAlt,
+  });
 
   return {
-    title: args.title,
-    description: args.description,
-    alternates: { canonical },
+    ...metadata,
     robots:
       process.env.VERCEL_ENV === "preview"
         ? { index: false, follow: false }
         : { index: true, follow: true },
-    openGraph: {
-      title: socialTitle,
-      description: args.description,
-      url: canonical,
-      siteName: company.displayName,
-      locale: "sv_SE",
-      type: "website",
-      images: [{ url: args.image, alt: args.imageAlt }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: socialTitle,
-      description: args.description,
-      images: [args.image],
-    },
   };
 }
 
