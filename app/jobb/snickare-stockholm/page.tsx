@@ -14,11 +14,15 @@ const path = "/jobb/snickare-stockholm";
 const title = "Snickare sökes i Stockholm";
 const description =
   "EA Bygg & Detalj söker en ansvarsfull och självgående snickare för bygg- och renoveringsprojekt i Storstockholm. Hör av dig och berätta om dig.";
+const isVercelPreview = process.env.VERCEL_ENV === "preview";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: buildCanonical(path) },
+  robots: isVercelPreview
+    ? { index: false, follow: false }
+    : { index: true, follow: true },
   openGraph: {
     title,
     description,

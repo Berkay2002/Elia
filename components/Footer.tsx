@@ -16,6 +16,12 @@ export function Footer() {
             totalentreprenad i hela Storstockholm.
           </p>
           <p className="mt-6 text-sm text-ink-muted">Org.nr {company.orgNumber}</p>
+          <Link
+            href="/jobb/snickare-stockholm"
+            className="mt-4 inline-flex text-sm font-medium text-ink-foreground hover:underline"
+          >
+            Jobba hos oss
+          </Link>
         </div>
 
         <div>
@@ -30,11 +36,6 @@ export function Footer() {
             ))}
             <li>
               <Link href="/om-oss" className="hover:text-ink-foreground">Om oss</Link>
-            </li>
-            <li>
-              <Link href="/jobb/snickare-stockholm" className="hover:text-ink-foreground">
-                Jobba hos oss
-              </Link>
             </li>
           </ul>
         </div>
