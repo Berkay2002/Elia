@@ -31,6 +31,11 @@ export function Footer() {
             <li>
               <Link href="/om-oss" className="hover:text-ink-foreground">Om oss</Link>
             </li>
+            <li>
+              <Link href="/jobb/snickare-stockholm" className="hover:text-ink-foreground">
+                Jobba hos oss
+              </Link>
+            </li>
           </ul>
         </div>
 
