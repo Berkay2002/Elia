@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "@phosphor-icons/react/ssr";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageHeader } from "@/components/PageHeader";
 import { company } from "@/data/company";
 import { jobs } from "@/data/jobs";
 import { buildRecruitmentMetadata } from "@/lib/seo";
@@ -24,42 +24,27 @@ export const metadata: Metadata = buildRecruitmentMetadata({
 
 export default function JobsPage() {
   return (
-    <main className="bg-[#f2f5f4] text-[#101718]">
-      <header className="border-b border-black/10">
-        <div className="mx-auto max-w-7xl px-4 pb-14 pt-8 md:px-6 md:pb-20 md:pt-10">
-          <Breadcrumbs
-            items={[
-              { name: "Hem", path: "/" },
-              { name: "Lediga jobb", path },
-            ]}
-          />
-          <p className="mt-10 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0877bd]">
-            Karriär
-          </p>
-          <h1 className="mt-5 max-w-4xl font-display text-[clamp(3rem,7vw,6.5rem)] font-extrabold leading-[0.9] tracking-[-0.055em]">
-            Lediga jobb hos
-            <br />
-            <span className="text-[#0877bd]">EA Bygg & Detalj.</span>
-          </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-[#506063] sm:text-xl">
-            Här hittar du våra aktuella tjänster. Vi söker människor som tar
-            ansvar, bryr sig om detaljerna och vill göra ett bra jobb
-            tillsammans.
-          </p>
-        </div>
-      </header>
+    <main>
+      <PageHeader
+        crumbs={[
+          { name: "Hem", path: "/" },
+          { name: "Lediga jobb", path },
+        ]}
+        title="Lediga jobb hos EA Bygg & Detalj"
+        lead="Här hittar du våra aktuella tjänster. Vi söker människor som tar ansvar, bryr sig om detaljerna och vill göra ett bra jobb tillsammans."
+      />
 
-      <section aria-labelledby="open-roles-heading" className="mx-auto max-w-7xl px-4 py-16 md:px-6 md:py-24">
+      <section aria-labelledby="open-roles-heading" className="mx-auto max-w-6xl px-4 py-20 md:px-6">
         <div className="mb-8 flex items-end justify-between gap-6">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#0877bd]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
               Just nu
             </p>
             <h2 id="open-roles-heading" className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
               Öppna tjänster
             </h2>
           </div>
-          <p className="font-mono text-xs text-[#6b7778]">
+          <p className="font-mono text-xs text-muted-foreground">
             {jobs.length} {jobs.length === 1 ? "tjänst" : "tjänster"}
           </p>
         </div>
@@ -69,9 +54,9 @@ export default function JobsPage() {
             <Link
               key={job.slug}
               href={`/jobb/${job.slug}`}
-              className="group grid overflow-hidden border border-black/10 bg-white transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0877bd] lg:grid-cols-[0.82fr_1.18fr]"
+              className="group grid overflow-hidden rounded-2xl border border-border bg-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring lg:grid-cols-[0.82fr_1.18fr]"
             >
-              <div className="relative min-h-72 overflow-hidden bg-[#111719] lg:min-h-[440px]">
+              <div className="relative min-h-72 overflow-hidden bg-ink lg:min-h-[420px]">
                 <Image
                   src={company.assets.construction}
                   alt="Fasadrenovering med byggställning i Storstockholm"
@@ -81,28 +66,28 @@ export default function JobsPage() {
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-                <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-black/20 px-4 py-2 text-xs font-medium text-white backdrop-blur sm:left-7 sm:top-7">
+                <span className="absolute left-5 top-5 rounded-xl border border-ink-border bg-ink/80 px-4 py-2 text-xs font-medium text-ink-foreground backdrop-blur sm:left-7 sm:top-7">
                   Vi söker dig
                 </span>
               </div>
 
               <div className="flex flex-col justify-between p-7 sm:p-10 lg:p-14">
                 <div>
-                  <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.15em] text-[#697576]">
+                  <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
                     <span>{job.workType}</span>
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin weight="fill" className="text-[#0877bd]" />
+                      <MapPin weight="fill" className="text-brand" />
                       {job.location}
                     </span>
                   </div>
-                  <h3 className="mt-8 font-display text-5xl font-extrabold tracking-[-0.045em] sm:text-6xl">
+                  <h3 className="mt-8 font-display text-4xl font-bold tracking-tight sm:text-5xl">
                     {job.title}
                   </h3>
-                  <p className="mt-5 max-w-xl text-lg leading-8 text-[#586566]">
+                  <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">
                     {job.summary}
                   </p>
                 </div>
-                <span className="mt-12 inline-flex items-center gap-2 self-start border-b border-[#0877bd] pb-1 font-semibold text-[#0877bd]">
+                <span className="mt-12 inline-flex items-center gap-2 self-start text-sm font-semibold text-brand">
                   Läs om tjänsten
                   <ArrowRight weight="bold" className="transition-transform group-hover:translate-x-1" />
                 </span>

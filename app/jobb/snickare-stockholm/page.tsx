@@ -8,6 +8,7 @@ import {
   MapPin,
   Phone,
 } from "@phosphor-icons/react/ssr";
+import { Button } from "@/components/ui/button";
 import { company } from "@/data/company";
 import { buildRecruitmentMetadata } from "@/lib/seo";
 
@@ -47,108 +48,120 @@ const qualities = [
 export default function CarpenterJobPage() {
   return (
     <main>
-      <article className="overflow-hidden bg-[#f2f5f4] text-[#101718]">
-        <header className="grid min-h-[760px] lg:grid-cols-[1.02fr_0.98fr]">
-          <div className="flex flex-col px-5 py-12 sm:px-10 lg:px-16 lg:py-16 xl:px-24">
-            <div className="my-auto max-w-2xl py-14 lg:py-20">
+      <article>
+        <header className="bg-ink text-ink-foreground">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 md:px-6 lg:min-h-[700px] lg:grid-cols-[1.02fr_0.98fr] lg:items-stretch lg:gap-16 lg:py-12">
+            <div className="flex min-w-0 max-w-2xl flex-col justify-center">
               <Link
                 href="/jobb"
-                className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-[#526062] transition-colors hover:text-[#0877bd] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0877bd]"
+                className="mb-10 inline-flex w-fit items-center gap-2 text-sm font-semibold text-ink-muted transition-colors hover:text-ink-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
               >
                 <ArrowLeft weight="bold" />
                 Alla lediga jobb
               </Link>
-              <p className="mb-5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#0877bd]">
+              <p className="mb-5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">
                 Snickare sökes i Stockholm
               </p>
-              <h1 className="font-display text-[clamp(3.7rem,8vw,7.5rem)] font-extrabold leading-[0.84] tracking-[-0.06em]">
+              <h1 className="font-display text-[clamp(3.25rem,7vw,6rem)] font-bold leading-[0.9] tracking-tight">
                 Bygg
                 <br />
                 framtiden
                 <br />
-                <span className="text-[#0877bd]">med oss.</span>
+                <span className="text-ink-muted">med oss.</span>
               </h1>
-              <p className="mt-8 max-w-xl text-lg leading-8 text-[#425052] sm:text-xl">
+              <p className="mt-8 max-w-xl text-lg leading-8 text-ink-muted sm:text-xl">
                 EA Bygg & Detalj söker en ansvarsfull och självgående snickare
                 som vill skapa hållbara resultat i våra bygg- och
                 renoveringsprojekt i Storstockholm.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href={applicationHref}
-                  className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-[#0877bd] px-7 font-semibold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0877bd]"
+                <Button
+                  asChild
+                  variant="secondary"
+                  size="lg"
+                  className="h-12 rounded-xl px-7 text-base"
                 >
-                  Hör av dig idag
-                  <ArrowRight weight="bold" />
-                </a>
-                <Link
-                  href="/om-oss"
-                  className="inline-flex h-13 items-center justify-center rounded-full border border-[#b9c2c2] px-7 font-semibold transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101718]"
+                  <a href={applicationHref}>
+                    Hör av dig idag
+                    <ArrowRight weight="bold" />
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  className="h-12 rounded-xl border border-ink-border bg-transparent px-7 text-base text-ink-foreground hover:bg-white/10"
                 >
-                  Lär känna oss
-                </Link>
+                  <Link href="/om-oss">Lär känna oss</Link>
+                </Button>
               </div>
-            </div>
 
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7a8585]">
-              Ansvarsfull · Självgående · Kvalitet
-            </p>
-          </div>
-
-          <div className="relative min-h-[620px] overflow-hidden bg-[#111719] lg:min-h-full">
-            <Image
-              src={company.assets.construction}
-              alt="Fasadrenovering med byggställning i Storstockholm"
-              fill
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0d1415]/90 via-[#0d1415]/15 to-transparent" />
-            <div className="absolute left-5 top-5 rounded-full border border-white/30 bg-black/15 px-4 py-2 text-xs font-medium text-white backdrop-blur sm:left-8 sm:top-8">
-              Vi söker dig
-            </div>
-            <div className="absolute inset-x-5 bottom-8 border-t border-white/35 pt-6 text-white sm:inset-x-8 sm:bottom-10">
-              <p className="max-w-md font-display text-3xl font-bold leading-tight sm:text-4xl">
-                Bra hantverk märks. Bra lagarbete känns.
+              <p className="mt-14 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+                Ansvarsfull · Självgående · Kvalitet
               </p>
-              <div className="mt-6 flex items-center gap-2 text-sm text-white/75">
-                <MapPin weight="fill" />
-                Projekt i Storstockholm
+            </div>
+
+            <div className="relative min-w-0 lg:h-full">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-ink-border sm:aspect-[5/4] lg:aspect-auto lg:h-full">
+                <Image
+                  src={company.assets.construction}
+                  alt="Fasadrenovering med byggställning i Storstockholm"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" />
+                <div className="absolute left-5 top-5 rounded-xl border border-ink-border bg-ink/75 px-4 py-2 text-xs font-medium text-ink-foreground backdrop-blur sm:left-8 sm:top-8">
+                  Vi söker dig
+                </div>
+                <div className="absolute inset-x-5 bottom-8 border-t border-white/25 pt-6 text-ink-foreground sm:inset-x-8 sm:bottom-10">
+                  <p className="max-w-md font-display text-3xl font-bold leading-tight sm:text-4xl">
+                    Bra hantverk märks. Bra lagarbete känns.
+                  </p>
+                  <div className="mt-6 flex items-center gap-2 text-sm text-ink-muted">
+                    <MapPin weight="fill" />
+                    Projekt i Storstockholm
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </header>
 
-        <section className="border-y border-black/10 bg-white" aria-labelledby="qualities-heading">
-          <h2 id="qualities-heading" className="sr-only">
-            Egenskaper vi söker hos dig som snickare
-          </h2>
-          <div className="mx-auto grid max-w-7xl md:grid-cols-3">
-            {qualities.map((quality, index) => (
-              <div
-                key={quality.title}
-                className="border-black/10 px-6 py-10 md:border-r md:px-10 last:md:border-r-0"
-              >
-                <span className="font-mono text-xs text-[#0877bd]">0{index + 1}</span>
-                <h3 className="mt-6 font-display text-2xl font-bold">{quality.title}</h3>
-                <p className="mt-3 leading-7 text-[#5e6869]">{quality.body}</p>
-              </div>
-            ))}
+        <section aria-labelledby="qualities-heading">
+          <div className="mx-auto max-w-7xl px-4 py-20 md:px-6 md:py-24">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+              Det här söker vi
+            </p>
+            <h2 id="qualities-heading" className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              Egenskaper som gör skillnad
+            </h2>
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
+              {qualities.map((quality, index) => (
+                <div
+                  key={quality.title}
+                  className="rounded-2xl border border-border bg-card p-6 md:p-7"
+                >
+                  <span className="font-mono text-xs text-muted-foreground">0{index + 1}</span>
+                  <h3 className="mt-5 font-display text-2xl font-bold">{quality.title}</h3>
+                  <p className="mt-3 leading-7 text-muted-foreground">{quality.body}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="bg-[#111719] text-white">
-          <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:px-12 lg:py-24">
+        <section className="bg-ink text-ink-foreground">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 md:px-6 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#35aaf1]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
                 Rollen
               </p>
               <h2 className="mt-5 max-w-xl font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
                 Snickare till bygg- och renoveringsprojekt i Storstockholm
               </h2>
             </div>
-            <div className="max-w-2xl text-lg leading-8 text-white/70">
+            <div className="max-w-2xl text-lg leading-8 text-ink-muted">
               <p>
                 Vi söker dig som trivs med eget ansvar och vill vara med och
                 leverera ett genomtänkt resultat till kunden. Arbetet finns i
@@ -161,18 +174,18 @@ export default function CarpenterJobPage() {
                 behöver kunna arbeta självständigt, men du ska inte behöva lösa
                 allt ensam.
               </p>
-              <dl className="mt-10 grid gap-6 border-t border-white/20 pt-8 sm:grid-cols-2">
-                <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
+              <dl className="mt-10 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-ink-border bg-white/[0.03] p-5">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
                     Projektområde
                   </dt>
-                  <dd className="mt-2 font-semibold text-white">Storstockholm</dd>
+                  <dd className="mt-2 font-semibold text-ink-foreground">Storstockholm</dd>
                 </div>
-                <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
+                <div className="rounded-xl border border-ink-border bg-white/[0.03] p-5">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
                     Inriktning
                   </dt>
-                  <dd className="mt-2 font-semibold text-white">
+                  <dd className="mt-2 font-semibold text-ink-foreground">
                     Bygg och renovering
                   </dd>
                 </div>
@@ -181,36 +194,43 @@ export default function CarpenterJobPage() {
           </div>
         </section>
 
-        <section className="bg-[#e8f5fc]">
-          <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_auto] lg:items-end lg:px-12 lg:py-24">
+        <section className="px-4 py-20 md:px-6">
+          <div className="mx-auto grid max-w-7xl gap-10 rounded-3xl bg-brand px-6 py-14 text-brand-foreground md:px-14 md:py-20 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-3xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#0877bd]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-brand-foreground/60">
                 Så söker du
               </p>
               <h2 className="mt-5 font-display text-4xl font-bold tracking-tight sm:text-5xl">
                 Berätta kort om dig själv.
               </h2>
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-[#506063]">
+              <p className="mt-5 max-w-2xl text-lg leading-8 text-brand-foreground/75">
                 Mejla oss några rader om din erfarenhet och vilka typer av
                 byggprojekt du har arbetat med. Bifoga gärna CV eller exempel
                 på tidigare arbeten om du har det till hands.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <a
-                href={applicationHref}
-                className="inline-flex h-13 items-center justify-center gap-2 bg-[#0877bd] px-7 font-semibold text-white transition-colors hover:bg-[#056397] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0877bd]"
+              <Button
+                asChild
+                variant="secondary"
+                size="lg"
+                className="h-12 rounded-xl px-7 text-base"
               >
-                <EnvelopeSimple weight="fill" />
-                Skicka intresseanmälan
-              </a>
-              <a
-                href={company.phoneHref}
-                className="inline-flex h-13 items-center justify-center gap-2 border border-[#9eb8c5] px-7 font-semibold transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101718]"
+                <a href={applicationHref}>
+                  <EnvelopeSimple weight="fill" />
+                  Skicka intresseanmälan
+                </a>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                className="h-12 rounded-xl border border-brand-foreground/35 bg-transparent px-7 text-base text-brand-foreground hover:bg-brand-foreground/10"
               >
-                <Phone weight="fill" />
-                {company.phone}
-              </a>
+                <a href={company.phoneHref}>
+                  <Phone weight="fill" />
+                  {company.phone}
+                </a>
+              </Button>
             </div>
           </div>
         </section>
