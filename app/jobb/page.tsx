@@ -5,42 +5,20 @@ import { ArrowRight, MapPin } from "@phosphor-icons/react/ssr";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { company } from "@/data/company";
 import { jobs } from "@/data/jobs";
-import { buildCanonical } from "@/lib/seo";
+import { buildRecruitmentMetadata } from "@/lib/seo";
 
 const path = "/jobb";
 const title = "Lediga jobb";
 const description =
   "Se lediga jobb hos EA Bygg & Detalj i Stockholm. Här publicerar vi aktuella tjänster inom bygg, renovering och snickeri i Storstockholm.";
-const isVercelPreview = process.env.VERCEL_ENV === "preview";
-
-export const metadata: Metadata = {
+export const metadata: Metadata = buildRecruitmentMetadata({
+  path,
   title,
   description,
-  alternates: { canonical: buildCanonical(path) },
-  robots: isVercelPreview
-    ? { index: false, follow: false }
-    : { index: true, follow: true },
-  openGraph: {
-    title: `${title} hos ${company.displayName}`,
-    description,
-    url: buildCanonical(path),
-    siteName: company.displayName,
-    locale: "sv_SE",
-    type: "website",
-    images: [
-      {
-        url: company.assets.construction,
-        alt: `Lediga jobb hos ${company.displayName}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${title} hos ${company.displayName}`,
-    description,
-    images: [company.assets.construction],
-  },
-};
+  socialTitle: `${title} hos ${company.displayName}`,
+  image: company.assets.construction,
+  imageAlt: `Lediga jobb hos ${company.displayName}`,
+});
 
 export default function JobsPage() {
   return (
@@ -109,7 +87,7 @@ export default function JobsPage() {
               <div className="flex flex-col justify-between p-7 sm:p-10 lg:p-14">
                 <div>
                   <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.15em] text-[#697576]">
-                    <span>{job.area}</span>
+                    <span>{job.workType}</span>
                     <span className="inline-flex items-center gap-1.5">
                       <MapPin weight="fill" className="text-[#0877bd]" />
                       {job.location}

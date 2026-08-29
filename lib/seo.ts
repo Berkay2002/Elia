@@ -43,6 +43,43 @@ export function buildPageMetadata(args: {
   return args.keywords ? { ...base, keywords: args.keywords } : base;
 }
 
+export function buildRecruitmentMetadata(args: {
+  path: string;
+  title: string;
+  description: string;
+  socialTitle?: string;
+  image: string;
+  imageAlt: string;
+}): Metadata {
+  const canonical = buildCanonical(args.path);
+  const socialTitle = args.socialTitle ?? args.title;
+
+  return {
+    title: args.title,
+    description: args.description,
+    alternates: { canonical },
+    robots:
+      process.env.VERCEL_ENV === "preview"
+        ? { index: false, follow: false }
+        : { index: true, follow: true },
+    openGraph: {
+      title: socialTitle,
+      description: args.description,
+      url: canonical,
+      siteName: company.displayName,
+      locale: "sv_SE",
+      type: "website",
+      images: [{ url: args.image, alt: args.imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: socialTitle,
+      description: args.description,
+      images: [args.image],
+    },
+  };
+}
+
 export function buildLocalBusinessJsonLd() {
   return {
     "@context": "https://schema.org",

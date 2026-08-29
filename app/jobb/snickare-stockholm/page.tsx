@@ -9,42 +9,19 @@ import {
   Phone,
 } from "@phosphor-icons/react/ssr";
 import { company } from "@/data/company";
-import { buildCanonical } from "@/lib/seo";
+import { buildRecruitmentMetadata } from "@/lib/seo";
 
 const path = "/jobb/snickare-stockholm";
 const title = "Snickare sökes i Stockholm";
 const description =
   "EA Bygg & Detalj söker en ansvarsfull och självgående snickare för bygg- och renoveringsprojekt i Storstockholm. Hör av dig och berätta om dig.";
-const isVercelPreview = process.env.VERCEL_ENV === "preview";
-
-export const metadata: Metadata = {
+export const metadata: Metadata = buildRecruitmentMetadata({
+  path,
   title,
   description,
-  alternates: { canonical: buildCanonical(path) },
-  robots: isVercelPreview
-    ? { index: false, follow: false }
-    : { index: true, follow: true },
-  openGraph: {
-    title,
-    description,
-    url: buildCanonical(path),
-    siteName: company.displayName,
-    locale: "sv_SE",
-    type: "website",
-    images: [
-      {
-        url: company.assets.construction,
-        alt: "EA Bygg & Detalj söker snickare till byggprojekt i Storstockholm",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [company.assets.construction],
-  },
-};
+  image: company.assets.construction,
+  imageAlt: "EA Bygg & Detalj söker snickare till byggprojekt i Storstockholm",
+});
 
 const applicationHref = `${company.emailHref}?subject=${encodeURIComponent(
   "Ansökan – snickare",
