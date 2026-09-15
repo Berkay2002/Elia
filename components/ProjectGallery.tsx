@@ -41,7 +41,7 @@ export function ProjectGallery({ images, alt }: ProjectGalleryProps) {
                 src={image}
                 alt={index === 0 ? alt : `${alt}, bild ${index + 1}`}
                 fill
-                sizes="(min-width: 1024px) 66vw, 100vw"
+                sizes="(min-width: 1200px) 616px, (min-width: 768px) 52vw, 100vw"
                 className="object-cover"
               />
             </div>

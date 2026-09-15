@@ -10,9 +10,11 @@ const nextConfig: NextConfig = {
       {
         // Consolidate all ranking signals on the www host (GSC shows both
         // hosts indexed). Localhost dev is unaffected by the host condition.
-        source: "/:path*",
+        // sw.js is excluded: a 308 on the service-worker script would break
+        // SW updates for browsers that registered it on the apex origin.
+        source: "/:path((?!sw\\.js).*)",
         has: [{ type: "host", value: "eabyggdetalj.se" }],
-        destination: "https://www.eabyggdetalj.se/:path*",
+        destination: "https://www.eabyggdetalj.se/:path",
         permanent: true,
       },
     ];
