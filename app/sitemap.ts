@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { areas } from "@/data/areas";
 import { jobs } from "@/data/jobs";
+import { projects } from "@/data/projects";
 import { routeSeo } from "@/data/routes";
 import { buildCanonical } from "@/lib/seo";
 
@@ -47,5 +48,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...jobPages,
   ];
 
-  return [...core, ...areaIndex, ...areaPages, ...recruitment];
+  const projectPages: MetadataRoute.Sitemap = [
+    {
+      url: buildCanonical("/projekt"),
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    ...projects.map((project) => ({
+      url: buildCanonical(`/projekt/${project.slug}`),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  ];
+
+  return [...core, ...areaIndex, ...areaPages, ...recruitment, ...projectPages];
 }

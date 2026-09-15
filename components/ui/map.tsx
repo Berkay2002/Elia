@@ -16,7 +16,7 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { X, Minus, Plus, Locate, Maximize, Loader2 } from "lucide-react";
+import { X, Minus, Plus, Crosshair, CornersOut, CircleNotch } from "@phosphor-icons/react";
 
 import { cn } from "@/lib/utils";
 
@@ -866,9 +866,9 @@ function MapControls({
             disabled={waitingForLocation}
           >
             {waitingForLocation ? (
-              <Loader2 className="size-4 animate-spin" />
+              <CircleNotch className="size-4 animate-spin" />
             ) : (
-              <Locate className="size-4" />
+              <Crosshair className="size-4" />
             )}
           </ControlButton>
         </ControlGroup>
@@ -876,7 +876,7 @@ function MapControls({
       {showFullscreen && (
         <ControlGroup>
           <ControlButton onClick={handleFullscreen} label="Toggle fullscreen">
-            <Maximize className="size-4" />
+            <CornersOut className="size-4" />
           </ControlButton>
         </ControlGroup>
       )}

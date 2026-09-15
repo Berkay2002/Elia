@@ -5,6 +5,7 @@ import { Faq } from "@/components/Faq";
 import { Hero } from "@/components/Hero";
 import { ProcessStory } from "@/components/ProcessStory";
 import { ServiceShowcase } from "@/components/ServiceShowcase";
+import { Testimonials } from "@/components/Testimonials";
 import { TrustBand } from "@/components/TrustBand";
 import { company } from "@/data/company";
 import { routeSeo } from "@/data/routes";
@@ -50,6 +51,7 @@ export default function HomePage() {
       <TrustBand />
       <ServiceShowcase />
       <ProcessStory />
+      <Testimonials />
       <AreaLinks />
       <Faq items={homeFaq} />
       <CtaBand />

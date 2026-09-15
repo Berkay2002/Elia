@@ -19,6 +19,7 @@ import { company } from "@/data/company";
 
 const nav = [
   { href: "/tjanster", label: "Tjänster" },
+  { href: "/projekt", label: "Projekt" },
   { href: "/omraden", label: "Områden" },
   { href: "/jobb", label: "Jobb" },
   { href: "/om-oss", label: "Om oss" },

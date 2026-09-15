@@ -1,5 +1,20 @@
 const baseUrl = process.argv[2] ?? "http://127.0.0.1:3000";
-const routes = ["/", "/tjanster", "/tjanster/renovering-ombyggnad", "/tjanster/totalentreprenad", "/om-oss", "/kontakt"];
+const routes = [
+  "/",
+  "/tjanster",
+  "/tjanster/renovering-ombyggnad",
+  "/tjanster/totalentreprenad",
+  "/tjanster/badrumsrenovering",
+  "/tjanster/koksrenovering",
+  "/tjanster/golvlaggning",
+  "/tjanster/altan-staket-uteplats",
+  "/projekt",
+  "/projekt/lagenhetsrenovering-sickla",
+  "/projekt/takrenovering-lidingo",
+  "/projekt/tillbyggnad-ingaro",
+  "/om-oss",
+  "/kontakt",
+];
 
 async function fetchText(path) {
   const response = await fetch(`${baseUrl}${path}`);
