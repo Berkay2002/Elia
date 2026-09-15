@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle } from "@phosphor-icons/react/ssr";
 import { AreaLinks } from "@/components/AreaLinks";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
+import { ImageCarousel } from "@/components/ImageCarousel";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { RelatedProjects } from "@/components/RelatedProjects";
@@ -70,9 +70,11 @@ export default function KitchenPage() {
             </Button>
           </div>
         </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-          <Image src={service.image} alt={service.imageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-        </div>
+        <ImageCarousel
+          autoPlay
+          label="Köksbilder"
+          images={[{ src: service.image, alt: service.imageAlt }, ...(service.gallery ?? [])]}
+        />
       </section>
 
       <RelatedProjects

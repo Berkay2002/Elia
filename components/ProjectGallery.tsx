@@ -1,13 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
+import { ImageCarousel } from "@/components/ImageCarousel";
 
 type ProjectGalleryProps = {
   images: string[];
@@ -32,24 +26,12 @@ export function ProjectGallery({ images, alt }: ProjectGalleryProps) {
   }
 
   return (
-    <Carousel opts={{ loop: true }} className="w-full">
-      <CarouselContent>
-        {images.map((image, index) => (
-          <CarouselItem key={image}>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-              <Image
-                src={image}
-                alt={index === 0 ? alt : `${alt}, bild ${index + 1}`}
-                fill
-                sizes="(min-width: 1200px) 616px, (min-width: 768px) 52vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      <CarouselPrevious className="left-3 top-1/2 bg-background/85 backdrop-blur" />
-      <CarouselNext className="right-3 top-1/2 bg-background/85 backdrop-blur" />
-    </Carousel>
+    <ImageCarousel
+      label="Projektbilder"
+      images={images.map((image, index) => ({
+        src: image,
+        alt: index === 0 ? alt : `${alt}, bild ${index + 1}`,
+      }))}
+    />
   );
 }
