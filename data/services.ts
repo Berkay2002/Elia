@@ -19,8 +19,8 @@ export const services: Service[] = [
     title: "Renovering och ombyggnad",
     summary:
       "Renovering och ombyggnad förbättrar funktion, känsla och kvalitet i befintliga bostäder och lokaler. EA Bygg & Detalj planerar och utför arbetet med tydlig dialog från start till färdigt resultat.",
-    image: "/images/bathroom.jpg",
-    imageAlt: "Renoverat badrum med modern inredning",
+    image: "/images/projects/lagenhetsrenovering-sickla/01.jpg",
+    imageAlt: "Renoverad lägenhet med nya ytor och golv",
     faqs: [
       {
         question: "Utför ni renoveringar i Stockholm?",
@@ -84,8 +84,9 @@ export const services: Service[] = [
     title: "Köksrenovering",
     summary:
       "Vi hjälper dig med hela köksrenoveringen: nya skåp, bänkskiva, golv och samordnat el- och VVS-arbete, med en kontakt genom hela projektet.",
-    image: "/images/livingroom.jpg",
-    imageAlt: "Renoverat kök med nya skåp och bänkskiva",
+    // TODO(owner): replace with a real kitchen photo when one is available.
+    image: "/images/projects/lagenhetsrenovering-sickla/04.jpg",
+    imageAlt: "Interiör från lägenhetsrenovering med nya ytskikt",
     faqs: [
       {
         question: "Hur lång tid tar en köksrenovering?",

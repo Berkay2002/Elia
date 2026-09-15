@@ -49,7 +49,7 @@ export const routeSeo: RouteSeo[] = [
     primaryQuery: "badrumsrenovering Stockholm",
     title: "Badrumsrenovering i Stockholm",
     description:
-      "EA Bygg & Detalj utför badrumsrenovering i hela Storstockholm med våtrumstätning enligt branschregler, kakel, klinker och inredning. Boka kostnadsfritt platsbesök och få en tydlig offert och tidsplan.",
+      "Badrumsrenovering i Storstockholm med våtrumstätning enligt branschregler, kakel, klinker och inredning. Boka kostnadsfritt platsbesök och få en tydlig offert.",
     h1: "Badrumsrenovering i Stockholm",
     schema: "Service",
   },
@@ -58,7 +58,7 @@ export const routeSeo: RouteSeo[] = [
     primaryQuery: "köksrenovering Stockholm",
     title: "Köksrenovering i Stockholm",
     description:
-      "EA Bygg & Detalj utför köksrenovering i hela Storstockholm med nya skåp, bänkskivor, golv och samordnat el- och VVS-arbete. Boka kostnadsfritt platsbesök och få en tydlig offert och tidsplan.",
+      "Köksrenovering i Storstockholm med nya skåp, bänkskivor och samordnat el- och VVS-arbete. Boka kostnadsfritt platsbesök och få en tydlig offert och tidsplan.",
     h1: "Köksrenovering i Stockholm",
     schema: "Service",
   },
@@ -67,7 +67,7 @@ export const routeSeo: RouteSeo[] = [
     primaryQuery: "golvläggning Stockholm",
     title: "Golvläggning och parkett i Stockholm",
     description:
-      "EA Bygg & Detalj lägger parkett, laminat och klinker i hela Storstockholm, med jämnt underlag, nya golvsocklingar och snygga övergångar till befintliga ytor. Boka kostnadsfritt platsbesök och få en tydlig offert.",
+      "Golvläggning av parkett, laminat och klinker i Storstockholm med jämnt underlag, golvsocklingar och snygga övergångar. Boka kostnadsfritt platsbesök och offert.",
     h1: "Golvläggning och parkett i Stockholm",
     schema: "Service",
   },
@@ -76,7 +76,7 @@ export const routeSeo: RouteSeo[] = [
     primaryQuery: "bygga altan Stockholm",
     title: "Altan, staket och uteplats i Stockholm",
     description:
-      "EA Bygg & Detalj bygger altaner, uteplatser och staket i trä åt villor och radhus i Storstockholm, från underkonstruktion till färdigt trädeck med räcken. Boka kostnadsfritt platsbesök och få en tydlig offert.",
+      "Altaner, uteplatser och staket i trä åt villor och radhus i Storstockholm, från underkonstruktion till trädeck med räcken. Boka kostnadsfritt platsbesök.",
     h1: "Altan, staket och uteplats i Stockholm",
     schema: "Service",
   },

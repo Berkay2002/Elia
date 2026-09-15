@@ -14,9 +14,10 @@ export function MobileCtaBar() {
 
   return (
     <>
-      {/* In-flow spacer so the fixed bar never covers the footer. */}
-      <div aria-hidden="true" className="h-[calc(4.5rem+env(safe-area-inset-bottom))] md:hidden" />
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
+      {/* In-flow spacer so the fixed bar never covers the footer. Hidden at sm
+          and up, where the header CTA takes over (avoids a doubled CTA). */}
+      <div aria-hidden="true" className="h-[calc(4.5rem+env(safe-area-inset-bottom))] sm:hidden" />
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md sm:hidden">
         <div className="grid grid-cols-2 gap-2 p-2">
           <Button asChild variant="outline" className="h-12 rounded-xl text-base">
             <a href={company.phoneHref}>

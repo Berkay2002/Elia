@@ -45,7 +45,20 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const service = project.serviceSlug ? getService(project.serviceSlug) : undefined;
   const area = project.areaSlug ? getArea(project.areaSlug) : undefined;
   const categoryLabel = getProjectCategoryLabel(project.category);
-  const siblings = projects.filter((item) => item.slug !== project.slug).slice(0, 2);
+  // Related first: same category, then shared service or area. Ties keep
+  // data order, so the section stays deterministic.
+  const siblings = projects
+    .filter((item) => item.slug !== project.slug)
+    .map((item) => ({
+      item,
+      score:
+        (item.category === project.category ? 4 : 0) +
+        (item.serviceSlug !== undefined && item.serviceSlug === project.serviceSlug ? 2 : 0) +
+        (item.areaSlug !== undefined && item.areaSlug === project.areaSlug ? 2 : 0),
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 2)
+    .map((entry) => entry.item);
 
   return (
     <main>
