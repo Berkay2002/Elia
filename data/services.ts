@@ -10,6 +10,7 @@ export type Service = {
   summary: string;
   image: string;
   imageAlt: string;
+  gallery?: Array<{ src: string; alt: string }>;
   faqs: Array<{ question: string; answer: string }>;
 };
 
@@ -84,9 +85,18 @@ export const services: Service[] = [
     title: "Köksrenovering",
     summary:
       "Vi hjälper dig med hela köksrenoveringen: nya skåp, bänkskiva, golv och samordnat el- och VVS-arbete, med en kontakt genom hela projektet.",
-    // TODO(owner): replace with a real kitchen photo when one is available.
-    image: "/images/projects/lagenhetsrenovering-sickla/04.jpg",
-    imageAlt: "Interiör från lägenhetsrenovering med nya ytskikt",
+    image: "/images/kitchen/kitchen-2.png",
+    imageAlt: "Ljust renoverat kök med nya skåp och bänkskiva",
+    gallery: [
+      {
+        src: "/images/kitchen/kitchen-1.png",
+        alt: "Mörkt kök med köksö, ugn och nytt trägolv",
+      },
+      {
+        src: "/images/kitchen/kitchen-3.png",
+        alt: "Mörkt kök med bänkskiva, diskho och integrerade vitvaror",
+      },
+    ],
     faqs: [
       {
         question: "Hur lång tid tar en köksrenovering?",
@@ -110,8 +120,8 @@ export const services: Service[] = [
     title: "Golvläggning och parkett",
     summary:
       "Parkett, laminat eller klinker. Vi jämnar underlaget, lägger golvet med raka skarvar och monterar golvsockling och övergångslister på plats.",
-    image: "/images/projects/parkett-och-golvsockling/01.jpg",
-    imageAlt: "Nylagd parkett med golvsockling",
+    image: "/images/projects/nytt-golv/04.jpg",
+    imageAlt: "Nytt trägolv i hela bostaden",
     faqs: [
       {
         question: "Vad är viktigast för ett bra golvresultat?",
