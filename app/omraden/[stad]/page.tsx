@@ -7,7 +7,9 @@ import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
+import { RelatedProjects } from "@/components/RelatedProjects";
 import { areas, getArea } from "@/data/areas";
+import { getProjectsByArea } from "@/data/projects";
 import { services } from "@/data/services";
 import { buildAreaServiceJsonLd, buildPageMetadata } from "@/lib/seo";
 
@@ -92,6 +94,10 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
         </aside>
       </section>
 
+      <RelatedProjects
+        projects={getProjectsByArea(area.slug)}
+        heading={`Projekt vi genomfört i ${area.name}`}
+      />
       <Faq items={area.faqs} heading={`Vanliga frågor om bygg i ${area.name}`} />
       <AreaLinks heading="Vi bygger även i" exclude={area.slug} />
       <CtaBand />

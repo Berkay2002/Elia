@@ -280,6 +280,14 @@ export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
 }
 
+export function getProjectsByService(slug: Service["slug"]) {
+  return projects.filter((project) => project.serviceSlug === slug);
+}
+
+export function getProjectsByArea(slug: string) {
+  return projects.filter((project) => project.areaSlug === slug);
+}
+
 export function getProjectCategoryLabel(category: ProjectCategory) {
   return projectCategories.find((item) => item.value === category)?.label;
 }

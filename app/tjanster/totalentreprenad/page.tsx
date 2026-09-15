@@ -7,7 +7,9 @@ import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
+import { RelatedProjects } from "@/components/RelatedProjects";
 import { Button } from "@/components/ui/button";
+import { getProjectsByService } from "@/data/projects";
 import { getRoute } from "@/data/routes";
 import { getService } from "@/data/services";
 import { buildFaqJsonLd, buildMetadata, buildServiceJsonLd } from "@/lib/seo";
@@ -69,6 +71,10 @@ export default function ContractorPage() {
         </div>
       </section>
 
+      <RelatedProjects
+        projects={getProjectsByService("totalentreprenad")}
+        heading="Byggprojekt vi genomfört"
+      />
       <Faq items={service.faqs} heading="Frågor om totalentreprenad" />
       <AreaLinks heading="Vi bygger i" />
       <CtaBand />
