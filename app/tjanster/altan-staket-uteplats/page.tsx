@@ -7,7 +7,9 @@ import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
+import { RelatedProjects } from "@/components/RelatedProjects";
 import { Testimonials } from "@/components/Testimonials";
+import { getProjectsByService } from "@/data/projects";
 import { Button } from "@/components/ui/button";
 import { getRoute } from "@/data/routes";
 import { getService } from "@/data/services";
@@ -74,6 +76,10 @@ export default function DeckPage() {
         </div>
       </section>
 
+      <RelatedProjects
+        projects={getProjectsByService("altan-staket-uteplats")}
+        heading="Altan och staket vi byggt"
+      />
       <Faq items={service.faqs} heading="Frågor om altan och staket" />
       <Testimonials heading="Vad kunder säger" />
       <AreaLinks heading="Vi bygger i" />
