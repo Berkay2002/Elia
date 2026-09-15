@@ -17,6 +17,10 @@
 ## Tjänster
 - [Renovering och ombyggnad](https://www.eabyggdetalj.se/tjanster/renovering-ombyggnad): Kök, badrum och hela bostäder. Renovering, ombyggnad och stambyte med fackmässigt utförande.
 - [Totalentreprenad](https://www.eabyggdetalj.se/tjanster/totalentreprenad): Helhetsansvar från projektering och bygglov till slutbesiktning. Till- och påbyggnad, nybyggnation, attefallshus.
+- [Badrumsrenovering](https://www.eabyggdetalj.se/tjanster/badrumsrenovering): Våtrumstätning enligt branschregler, kakel, klinker och badrumsinredning i hela Storstockholm.
+- [Köksrenovering](https://www.eabyggdetalj.se/tjanster/koksrenovering): Nya skåp, bänkskivor, golv och samordnat el- och VVS-arbete med en kontakt genom projektet.
+- [Golvläggning och parkett](https://www.eabyggdetalj.se/tjanster/golvlaggning): Parkett, laminat och klinker med jämnt underlag, golvsockling och övergångslister.
+- [Altan, staket och uteplats](https://www.eabyggdetalj.se/tjanster/altan-staket-uteplats): Altaner, trädeck och staket i trä med stabil underkonstruktion för svenska vintrar.
 - [Alla tjänster](https://www.eabyggdetalj.se/tjanster)
 
 ## Områden
@@ -40,6 +44,20 @@
 - [Sollentuna](https://www.eabyggdetalj.se/omraden/sollentuna)
 - [Lidingö](https://www.eabyggdetalj.se/omraden/lidingo)
 - [Järfälla](https://www.eabyggdetalj.se/omraden/jarfalla)
+
+## Projekt
+- [Alla projekt](https://www.eabyggdetalj.se/projekt): Genomförda projekt med bilder från golv, altan, staket, tak, tillbyggnad och renovering.
+- [Nytt golv i hela bostaden](https://www.eabyggdetalj.se/projekt/nytt-golv): Golvbyte med nytt trägolv, från rivning till färdigt resultat.
+- [Ny altan i trä](https://www.eabyggdetalj.se/projekt/altan-arbete): Altan byggd från underkonstruktion till färdigt trädeck.
+- [Parkettläggning och golvsockling](https://www.eabyggdetalj.se/projekt/parkett-och-golvsockling): Parkett lades och golvsockling monterades.
+- [Återställning efter fuktskada](https://www.eabyggdetalj.se/projekt/aterstallning-fuktskada): Skadat material byttes ut och ytskikt återställdes.
+- [Lägenhetsrenovering i Sickla](https://www.eabyggdetalj.se/projekt/lagenhetsrenovering-sickla): Renovering med nya ytskikt, golv och snickeri.
+- [Golvläggning med trägolv](https://www.eabyggdetalj.se/projekt/golvlaggning-tragolv): Trägolv lagt med noggranna skarvar.
+- [Staket i Vaxholm](https://www.eabyggdetalj.se/projekt/staket-vaxholm): Staket i trä för ett enhetligt resultat kring tomten.
+- [Vind till sovrum med inbyggda byråer](https://www.eabyggdetalj.se/projekt/vind-till-sovrum-lidingo): Vind byggdes om till sovrum med snickrade byråer under snedtaken.
+- [Altan och staket i Vaxholm](https://www.eabyggdetalj.se/projekt/altan-och-staket-vaxholm): Altan och staket i samma stil på en tomt i skärgården.
+- [Takrenovering i lertegel på Lidingö](https://www.eabyggdetalj.se/projekt/takrenovering-lidingo): Pannor lyftes, underlag åtgärdades och tegel lades tillbaka.
+- [Tillbyggnad på Ingarö](https://www.eabyggdetalj.se/projekt/tillbyggnad-ingaro): Tillbyggnad från grund och stomme till tak och fasad.
 
 ## Övrigt
 - [Om oss](https://www.eabyggdetalj.se/om-oss): Bakgrund, värderingar och arbetssätt.

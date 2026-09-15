@@ -6,17 +6,18 @@ import { ServiceAreaMap } from "@/components/ServiceAreaMap";
 import { services } from "@/data/services";
 
 export function ServiceShowcase() {
-  const [renovation, contractor] = services;
+  const [renovation, contractor, ...rest] = services;
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-24 md:px-6 md:py-32">
       <div className="max-w-2xl">
         <h2 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-bold leading-tight tracking-tight">
-          Två tydliga vägar för ditt byggprojekt
+          Så hjälper vi dig med ditt projekt
         </h2>
         <p className="mt-4 text-lg text-muted-foreground">
-          Välj renovering när en befintlig miljö ska lyftas. Välj totalentreprenad
-          när projektet kräver samordning och en tydlig ansvarspunkt.
+          Badrum, kök, golv, altan och staket, renovering av hela bostaden
+          eller totalentreprenad med helhetsansvar. Välj vägen som passar
+          ditt projekt.
         </p>
       </div>
 
@@ -87,6 +88,36 @@ export function ServiceShowcase() {
           </span>
         </Link>
       </Reveal>
+
+      {rest.length > 0 ? (
+        <Reveal stagger className="mt-4 grid gap-4 sm:grid-cols-2">
+          {rest.map((service) => (
+            <Link
+              key={service.slug}
+              data-reveal-item
+              href={`/tjanster/${service.slug}`}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-foreground/30 sm:flex-row"
+            >
+              <div className="relative aspect-[16/10] shrink-0 sm:aspect-auto sm:w-[45%]">
+                <Image
+                  src={service.image}
+                  alt={service.imageAlt}
+                  fill
+                  sizes="(min-width: 640px) 22vw, 100vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col justify-center p-6">
+                <h3 className="font-display text-xl font-bold tracking-tight">{service.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{service.summary}</p>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
+                  Läs mer <ArrowUpRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </Reveal>
+      ) : null}
     </section>
   );
 }

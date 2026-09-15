@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ContactDetails } from "@/components/ContactDetails";
 import { ContactForm } from "@/components/ContactForm";
+import { GoogleRatingBadge } from "@/components/Testimonials";
 import { PageHeader } from "@/components/PageHeader";
 import { company } from "@/data/company";
 import { getRoute } from "@/data/routes";
@@ -28,6 +29,9 @@ export default function ContactPage() {
           <p className="mt-4 text-muted-foreground">
             För offert och rådgivning är telefon eller e-post den säkraste vägen.
           </p>
+          <div className="mt-4">
+            <GoogleRatingBadge />
+          </div>
           <div className="mt-8">
             <ContactDetails />
           </div>

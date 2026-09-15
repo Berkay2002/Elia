@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHeader } from "@/components/PageHeader";
+import { Testimonials } from "@/components/Testimonials";
 import { company } from "@/data/company";
 import { getRoute } from "@/data/routes";
 import { buildMetadata } from "@/lib/seo";
@@ -70,6 +71,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <Testimonials />
       <CtaBand />
     </main>
   );
