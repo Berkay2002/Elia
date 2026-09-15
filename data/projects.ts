@@ -43,6 +43,23 @@ export type Project = {
 // eabyggdetalj_posts.zip. Factual claims need client sign-off. See
 // docs/PROJECTS.md.
 export const projects: Project[] = [
+  {
+    slug: "testprojekt-publicering",
+    title: "Testprojekt Publicering",
+    category: "renovering",
+    location: "Haninge",
+    summary: "Detta är ett testprojekt som skapats för att verifiera att publiceringsflödet fungerar korrekt från början till slut. Test.",
+    description: [
+      "Första stycket om arbetet.",
+      "Andra stycket om resultatet.",
+    ],
+    year: "2026",
+    gallery: [
+      "/images/projects/testprojekt-publicering/01.jpg",
+      "/images/projects/testprojekt-publicering/02.jpg",
+    ],
+    imageAlt: "Testbild",
+  },
   
   {
     slug: "nytt-golv",
