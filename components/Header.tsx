@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { EnvelopeSimple, List, Phone } from "@phosphor-icons/react";
+import { EnvelopeSimple, Phone } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,6 +28,16 @@ const nav = [
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function MenuIcon({ open = false }: { open?: boolean }) {
+  return (
+    <span aria-hidden="true" className={cn("menu-icon", open && "is-open")}>
+      <span />
+      <span />
+      <span />
+    </span>
+  );
 }
 
 export function Header() {
@@ -61,7 +71,7 @@ export function Header() {
           : "border-b border-border/70 bg-background/85 text-foreground shadow-sm shadow-black/[0.03] backdrop-blur-md",
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-[max(1rem,env(safe-area-inset-left))] md:px-6">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-2 px-[max(1rem,env(safe-area-inset-left))] sm:gap-6 md:px-6">
         <Link
           href="/"
           className="flex items-center gap-2.5"
@@ -123,31 +133,45 @@ export function Header() {
             </a>
           </Button>
 
+          {/* Inherit the navbar color on both the dark hero and light pages. */}
           <Button
             asChild
-            variant={transparent ? "secondary" : "brand"}
-            className="hidden sm:inline-flex"
+            variant="ghost"
+            className="h-11 bg-transparent px-3 text-inherit hover:bg-transparent hover:text-inherit hover:opacity-70 sm:px-5"
           >
-            <Link href="/kontakt">Begär offert</Link>
+            <Link href="/kontakt">
+              <span className="sm:hidden">Offert</span>
+              <span className="hidden sm:inline">Begär offert</span>
+            </Link>
           </Button>
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button
-                variant={transparent ? "secondary" : "outline"}
+                variant="ghost"
                 size="icon-lg"
-                className="rounded-xl lg:hidden"
+                className="size-11 bg-transparent text-inherit hover:bg-transparent hover:text-inherit hover:opacity-70 aria-expanded:bg-transparent aria-expanded:text-inherit lg:hidden"
                 aria-label="Öppna meny"
               >
-                <List weight="bold" />
+                <MenuIcon open={open} />
               </Button>
             </SheetTrigger>
             <SheetContent
               side="right"
-              showCloseButton
-              className="w-[88vw] max-w-sm gap-0 p-0"
+              showCloseButton={false}
+              className="mobile-nav-sheet max-w-none gap-0 bg-transparent p-0 shadow-none data-[side=right]:w-[92vw] data-[side=right]:border-0 data-[side=right]:sm:max-w-md"
             >
-              <div className="flex items-center gap-2.5 border-b border-border/70 px-6 py-5">
+              <SheetClose asChild>
+                <Button
+                  variant="ghost"
+                  aria-label="Stäng meny"
+                  className="mobile-nav-toggle absolute right-4 top-[calc(0.625rem+env(safe-area-inset-top))] z-10 size-11 bg-transparent text-white mix-blend-difference hover:bg-transparent hover:text-white md:right-6"
+                >
+                  <MenuIcon open />
+                </Button>
+              </SheetClose>
+              <div className="mobile-nav-panel flex h-full min-h-0 flex-col border-l bg-popover shadow-xl">
+              <div className="flex items-center gap-2.5 border-b border-border/70 py-5 pl-6 pr-16">
                 <Image
                   src={company.assets.smallLogo}
                   alt=""
@@ -175,7 +199,7 @@ export function Header() {
                           style={{ animationDelay: `${i * 45}ms` }}
                           className={cn(
                             "relative rounded-lg px-4 py-3 text-lg font-medium transition-colors",
-                            "duration-300 animate-in fade-in slide-in-from-right-3 fill-mode-both",
+                            "duration-300 animate-in fade-in slide-in-from-right-3 fill-mode-both motion-reduce:animate-none",
                             "before:absolute before:left-0 before:top-1/2 before:h-5 before:w-1 before:-translate-y-1/2 before:rounded-full before:bg-brand before:transition-opacity",
                             active
                               ? "bg-muted text-foreground before:opacity-100"
@@ -229,6 +253,7 @@ export function Header() {
                 <p className="text-center text-xs text-muted-foreground">
                   {company.legalName} · Org.nr {company.orgNumber}
                 </p>
+              </div>
               </div>
             </SheetContent>
           </Sheet>

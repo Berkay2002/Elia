@@ -184,7 +184,60 @@ img {
   }
 }
 
+/* Use the full panel width for the mobile drawer's travel. */
+.mobile-nav-sheet[data-state="open"] {
+  animation: mobile-nav-enter 650ms cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+.mobile-nav-sheet[data-state="closed"] {
+  animation: mobile-nav-exit 500ms cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+@keyframes mobile-nav-enter {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes mobile-nav-exit {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+.menu-icon {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.menu-icon > span {
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.menu-icon > span:first-child { transform: translateY(-6px); }
+.menu-icon > span:last-child { transform: translateY(6px); }
+
+.menu-icon > span {
+  transform-origin: center;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
+}
+.menu-icon.is-open > span:first-child { transform: translateY(0) rotate(45deg); }
+.menu-icon.is-open > span:nth-child(2) { transform: scaleX(0); opacity: 0; }
+.menu-icon.is-open > span:last-child { transform: translateY(0) rotate(-45deg); }
+
 @media (prefers-reduced-motion: reduce) {
+  .mobile-nav-sheet[data-state] {
+    animation: none;
+  }
+
+  .menu-icon > span { transition-duration: 1ms; }
+
   html {
     scroll-behavior: auto;
   }

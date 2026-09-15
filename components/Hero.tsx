@@ -49,7 +49,7 @@ export function Hero({ eyebrow, title, body, image, imageAlt }: HeroProps) {
             "radial-gradient(60% 55% at 85% 10%, color-mix(in oklab, var(--ink-foreground) 12%, transparent), transparent 70%)",
         }}
       />
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pb-20 pt-20 md:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch lg:gap-16 lg:py-12 lg:[min-height:calc(100dvh-4rem)] lg:[max-height:900px]">
+      <div className="mx-auto grid min-h-[calc(100dvh-4rem)] w-full max-w-7xl grid-rows-[auto_1fr] items-stretch gap-8 px-4 pb-12 pt-4 sm:min-h-0 sm:grid-rows-none sm:items-center sm:gap-12 sm:pb-20 sm:pt-20 md:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch lg:gap-16 lg:py-12 lg:[min-height:calc(100dvh-4rem)] lg:[max-height:900px]">
         <div className="max-w-2xl lg:flex lg:flex-col lg:justify-center">
           {eyebrow ? (
             <p
@@ -61,14 +61,14 @@ export function Hero({ eyebrow, title, body, image, imageAlt }: HeroProps) {
           ) : null}
           <h1
             data-hero-rise
-            className="mt-4 font-display text-[clamp(2.75rem,6vw,5rem)] font-bold leading-[1.02] tracking-tight"
+            className="mt-3 font-display text-[clamp(2.25rem,9vw,2.75rem)] font-bold leading-[1.02] tracking-tight sm:mt-4 sm:text-[clamp(2.75rem,6vw,5rem)]"
           >
             {title}
           </h1>
-          <p data-hero-rise className="mt-6 max-w-xl text-lg leading-8 text-ink-muted">
+          <p data-hero-rise className="mt-4 max-w-xl text-base leading-6 text-ink-muted sm:mt-6 sm:text-lg sm:leading-8">
             {body}
           </p>
-          <div data-hero-rise className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div data-hero-rise className="mt-5 flex flex-col gap-3 sm:mt-9 sm:flex-row">
             <Button asChild variant="brand" size="lg" className="h-12 rounded-xl px-7 text-base">
               <Link href="/kontakt">
                 Begär kostnadsfri offert
@@ -82,7 +82,7 @@ export function Hero({ eyebrow, title, body, image, imageAlt }: HeroProps) {
         </div>
 
         <div data-hero-media className="relative lg:h-full">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-ink-border sm:aspect-[5/4] lg:aspect-auto lg:h-full">
+          <div className="relative aspect-[5/4] h-full w-full overflow-hidden rounded-2xl border border-ink-border sm:h-auto lg:aspect-auto lg:h-full">
             <Image
               src={image}
               alt={imageAlt}

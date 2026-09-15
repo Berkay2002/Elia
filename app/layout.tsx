@@ -3,7 +3,6 @@ import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
-import { MobileCtaBar } from "@/components/MobileCtaBar";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import {
   buildLocalBusinessJsonLd,
@@ -70,7 +69,6 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
-        <MobileCtaBar />
         <ServiceWorkerRegister />
       </body>
     </html>
