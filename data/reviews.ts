@@ -20,13 +20,6 @@ export const reviews: Review[] = [
     source: "google",
   },
   {
-    author: "Alican Bircan",
-    rating: 5,
-    text: "Vi är supernöjda av den hjälp vi har fått! Effektivt, kunniga och hjälpsamma!",
-    context: "för 6 månader sedan",
-    source: "google",
-  },
-  {
     author: "Matilda",
     rating: 5,
     text: "Stort tack till EA Bygg & Detalj som kunde utföra ett lite \"mindre\" jobb hos oss för vissa, men för oss gjorde det en otroligt stor skillnad! Vi är så nöjda med vårt val och kommer definitivt att anlita EA Bygg & Detalj för fler projekt inom en snar framtid! Vi rekommenderar dem till alla!",
@@ -34,10 +27,17 @@ export const reviews: Review[] = [
     source: "google",
   },
   {
+    author: "Alican Bircan",
+    rating: 5,
+    text: "Vi är supernöjda av den hjälp vi har fått! Effektivt, kunniga och hjälpsamma!",
+    context: "för 6 månader sedan",
+    source: "google",
+  },
+  {
     author: "Alexander Cansu",
     rating: 5,
     text: "Vi anlitade EA bygg & Detalj för lite små fix på vårt kontor och blev super nöjda!\nVi kommer garanterat anlita dem igen när vi även renoverar hemma!",
-    context: "för 9 månader sedan",
+    context: "för 10 månader sedan",
     source: "google",
   },
   {
