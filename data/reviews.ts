@@ -9,21 +9,14 @@ export type Review = {
   source: "google";
 };
 
-export const googleRating = { value: "5,0", count: 12 } as const;
+export const googleRating = { value: "4,7", count: 14 } as const;
 
 export const reviews: Review[] = [
   {
     author: "Sanna",
     rating: 5,
     text: "Blixtsnabba svar på mail & snabb service och toppresultat! Från första kontakt till färdigställd kattsäkring av balkongen utan att borra i fasad, tog det bara tre dagar. Elia och hans kollega var effektiva, noggranna och trevliga. Rekommenderas verkligen! Vi kommer dock att byta ut nätet till stålförstärkt kattnät, men det är en uppgradering vi fixar lätt själva.",
-    context: "för 6 månader sedan",
-    source: "google",
-  },
-  {
-    author: "Matilda",
-    rating: 5,
-    text: "Stort tack till EA Bygg & Detalj som kunde utföra ett lite \"mindre\" jobb hos oss för vissa, men för oss gjorde det en otroligt stor skillnad! Vi är så nöjda med vårt val och kommer definitivt att anlita EA Bygg & Detalj för fler projekt inom en snar framtid! Vi rekommenderar dem till alla!",
-    context: "för 10 månader sedan",
+    context: "för 7 månader sedan",
     source: "google",
   },
   {
@@ -44,6 +37,13 @@ export const reviews: Review[] = [
     author: "Juliette Alonso Mrsic",
     rating: 5,
     text: "Super bra kommunikation med deras snickare. Resultatet blev över förväntan, så rekommenderar verkligen EA Bygg & Detalj om ni är ute efter att få garanterat perfekt resultat.",
+    context: "för 10 månader sedan",
+    source: "google",
+  },
+  {
+    author: "Matilda",
+    rating: 5,
+    text: "Stort tack till EA Bygg & Detalj som kunde utföra ett lite \"mindre\" jobb hos oss för vissa, men för oss gjorde det en otroligt stor skillnad! Vi är så nöjda med vårt val och kommer definitivt att anlita EA Bygg & Detalj för fler projekt inom en snar framtid! Vi rekommenderar dem till alla!",
     context: "för 10 månader sedan",
     source: "google",
   },
