@@ -24,7 +24,7 @@ export default function OmradenPage() {
           { name: "Områden", path: "/omraden" },
         ]}
         title="Områden vi bygger i"
-        lead="Vi är ett lokalt byggföretag med bas i Vega och arbetar i hela Haninge kommun och Stockholm söderort. Välj ditt område för att läsa mer."
+        lead="Vi utgår från Stockholm och arbetar i hela Storstockholm, med fokus på Söderort och Haninge kommun. Välj ditt område för att läsa mer."
       />
 
       <Reveal stagger className="mx-auto grid max-w-6xl gap-4 px-4 py-20 sm:grid-cols-2 md:px-6 lg:grid-cols-3">

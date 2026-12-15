@@ -21,11 +21,11 @@ export const areas: Area[] = [
     name: "Vega",
     tagline: "Byggföretag och renovering i Vega",
     intro:
-      "Vega är vår hemmaplan. EA Bygg & Detalj sitter mitt i området och hjälper både nyinflyttade i radhusen och villaägare med renovering, ombyggnad och totalentreprenad.",
+      "I Vega hjälper vi både nyinflyttade i radhusen och villaägare med renovering, ombyggnad och totalentreprenad.",
     highlights: [
       "Renovering av nyproducerade radhus och bostadsrätter",
       "Inglasning av altan och uteplats",
-      "Köks- och badrumsrenovering med korta restider",
+      "Köks- och badrumsrenovering",
     ],
     context:
       "Vega är ett av Stockholms snabbast växande bostadsområden med mycket nyproduktion. Många hus är fortfarande inom garantitid, vilket ställer krav på dokumenterat och fackmässigt utfört arbete.",
@@ -33,7 +33,7 @@ export const areas: Area[] = [
       {
         question: "Hur snabbt kan ni komma ut till ett projekt i Vega?",
         answer:
-          "Eftersom vi har vår bas i Vega kan vi oftast göra ett platsbesök inom några dagar och vara på plats med kort varsel under projektets gång.",
+          "Vi kan oftast göra ett platsbesök i Vega inom några dagar.",
       },
       {
         question: "Tar ni mindre renoveringsjobb i Vega?",
@@ -47,7 +47,7 @@ export const areas: Area[] = [
     name: "Haninge",
     tagline: "Renovering och totalentreprenad i Haninge kommun",
     intro:
-      "Vi är ett lokalt byggföretag i Haninge kommun och hjälper privatpersoner, bostadsrättsföreningar och företag med renovering, ombyggnad och totalentreprenad i hela kommunen.",
+      "Vi hjälper privatpersoner, bostadsrättsföreningar och företag med renovering, ombyggnad och totalentreprenad i hela Haninge kommun.",
     highlights: [
       "Stambyte och våtrumsrenovering i flerbostadshus",
       "Totalentreprenad för till- och påbyggnad",

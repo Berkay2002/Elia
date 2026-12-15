@@ -8,9 +8,9 @@ export const company = {
   email: "info@eabyggdetalj.se",
   emailHref: "mailto:info@eabyggdetalj.se",
   address: {
-    street: "Gaffelseglet 44",
-    postalCode: "136 56",
-    locality: "Vega",
+    street: "Storgatan 60",
+    postalCode: "115 23",
+    locality: "Stockholm",
     country: "SE",
   },
   serviceAreas: ["Vega", "Haninge", "Stockholm söderort", "södra Stockholm", "Stockholms län"],

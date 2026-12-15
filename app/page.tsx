@@ -19,7 +19,7 @@ const homeFaq = [
   {
     question: "Vilka områden arbetar EA Bygg & Detalj i?",
     answer:
-      "Vi har vår bas i Vega och arbetar i hela Haninge kommun och Stockholm söderort, inklusive Handen, Jordbro, Brandbergen, Västerhaninge och Tungelsta.",
+      "Vi utgår från Stockholm och arbetar i hela Söderort och Haninge kommun, bland annat i Vega, Handen, Jordbro, Brandbergen, Västerhaninge och Tungelsta.",
   },
   {
     question: "Vad kostar en renovering?",

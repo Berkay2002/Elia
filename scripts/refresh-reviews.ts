@@ -15,6 +15,7 @@
 
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { company } from "../data/company";
 
 const PLACES_API = "https://places.googleapis.com/v1";
 
@@ -55,7 +56,7 @@ async function findPlace() {
       "X-Goog-FieldMask": "places.id,places.displayName,places.formattedAddress",
     },
     body: JSON.stringify({
-      textQuery: "EA Bygg & Detalj AB Gaffelseglet Vega Haninge",
+      textQuery: `${company.legalName} ${company.address.street} ${company.address.locality}`,
     }),
   });
   if (!response.ok) {
