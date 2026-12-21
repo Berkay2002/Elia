@@ -16,7 +16,7 @@ export const reviews: Review[] = [
     author: "Johan Shlemoun",
     rating: 5,
     text: "Efter en brand i köket och många om och men valde vi att anlita EA Bygg för att renovera köket. Resultatet höll hög kvalitet, och företaget visade stor professionalism. Vi kände verkligen att de gjorde allt för att renoveringen skulle bli så smidig som möjligt för oss. Wow!\n\nTack så mycket! Vi ser fram emot att anlita er igen.\n\nMed vänliga hälsningar\nGlada bostadsägare",
-    context: "för 3 veckor sedan",
+    context: "för en månad sedan",
     source: "google",
   },
   {
@@ -34,17 +34,17 @@ export const reviews: Review[] = [
     source: "google",
   },
   {
-    author: "Alexander Cansu",
-    rating: 5,
-    text: "Vi anlitade EA bygg & Detalj för lite små fix på vårt kontor och blev super nöjda!\nVi kommer garanterat anlita dem igen när vi även renoverar hemma!",
-    context: "för 11 månader sedan",
-    source: "google",
-  },
-  {
     author: "Juliette Alonso Mrsic",
     rating: 5,
     text: "Super bra kommunikation med deras snickare. Resultatet blev över förväntan, så rekommenderar verkligen EA Bygg & Detalj om ni är ute efter att få garanterat perfekt resultat.",
-    context: "för 11 månader sedan",
+    context: "för 12 månader sedan",
+    source: "google",
+  },
+  {
+    author: "Matilda",
+    rating: 5,
+    text: "Stort tack till EA Bygg & Detalj som kunde utföra ett lite \"mindre\" jobb hos oss för vissa, men för oss gjorde det en otroligt stor skillnad! Vi är så nöjda med vårt val och kommer definitivt att anlita EA Bygg & Detalj för fler projekt inom en snar framtid! Vi rekommenderar dem till alla!",
+    context: "för 12 månader sedan",
     source: "google",
   },
 ];
