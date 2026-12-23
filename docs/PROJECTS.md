@@ -70,7 +70,8 @@ och länk per inlägg.
   Instagram-texten. Byt till riktig ort när den är känd.
 - Omfattning, material och påståenden i beskrivningarna är skrivna utifrån
   bilderna och behöver godkännas av kunden.
-- Omdömet på projektet `aterstallning-fuktskada` är kopplat till Ebbe på
-  Google utifrån att båda handlar om vattenläcka. Bekräfta att matchningen
-  stämmer.
+- Bekräfta att Ebbes Google-omdöme gäller `aterstallning-fuktskada`
+  innan det visas på projektsidan. Den tidigare kopplingen byggde enbart
+  på att omdömet och projektet båda handlade om en skada.
+  ”Ni räddade min dag när ni ryckte in så snabbt och löste renoveringen efter vattenläckan. Tack igen!”
 - Partnernämnandet Asbb AB på `tillbyggnad-ingaro` ska godkännas av kunden.

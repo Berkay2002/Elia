@@ -1,3 +1,4 @@
+import { ArrowLeft } from "@phosphor-icons/react/ssr";
 import { Fragment } from "react";
 import Link from "next/link";
 import {
@@ -12,11 +13,17 @@ import { JsonLd } from "@/components/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export function Breadcrumbs({ items }: { items: Array<{ name: string; path: string }> }) {
+  const parent = items.at(-2);
   return (
     <>
       <JsonLd data={buildBreadcrumbJsonLd(items)} />
-      <Breadcrumb>
-        <BreadcrumbList>
+      {items.length > 2 && parent && (
+        <Link href={parent.path} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-stone-700 sm:hidden">
+          <ArrowLeft size={17} /> {parent.name}
+        </Link>
+      )}
+      <Breadcrumb aria-label="Brödsmulor" className="max-sm:hidden">
+        <BreadcrumbList className="text-stone-600 [&_li]:min-w-0 [&_li]:[overflow-wrap:anywhere]">
           {items.map((item, index) => {
             const last = index === items.length - 1;
             return (

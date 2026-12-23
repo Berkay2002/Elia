@@ -5,6 +5,6 @@ export const jobs = [
     location: "Storstockholm",
     workType: "Bygg och renovering",
     summary:
-      "Vi söker en ansvarsfull och självgående snickare som vill skapa hållbara resultat i våra bygg- och renoveringsprojekt.",
+      "Vi söker en snickare som planerar sitt eget arbete, samarbetar med andra yrkesgrupper och har lätt för att prata med kunder.",
   },
 ] as const;

@@ -52,11 +52,11 @@ export const projects: Project[] = [
     location: "Storstockholm",
     serviceSlug: "golvlaggning",
     summary:
-      "Ett slitet golv byttes ut mot ett nytt trägolv i hela bostaden. Se bilder från rivning av gammalt golv, läggning och det färdiga resultatet.",
+      "Vi bytte det slitna golvet mot ett nytt trägolv i hela bostaden. Bilderna visar hur golvet löper genom rummen och möter köksinredningen.",
     description: [
-      "Befintligt golv hade slitits ner under många år och skulle ersättas med nytt trägolv i hela bostaden. Arbetet inleddes med rivning av det gamla golvet och genomgång av underlaget.",
-      "Det nya golvet lades rumsvis med rak skarvfördelning och anpassning mot dörröppningar och anslutande ytor. Övergångar och lister valdes för att matcha golvet.",
-      "Resultatet är en jämn och lugn yta som lyfter hela bostaden, färdig för möblering direkt efter genomgång.",
+      "Vi tog bort det gamla golvet och gick igenom underlaget i varje rum.",
+      "Sedan lade vi trägolvet rum för rum. Vid dörröppningarna passade vi in brädorna mot golvet på andra sidan tröskeln.",
+      "Till sist monterade vi golvsocklar längs väggarna och lister vid övergångarna mellan rummen.",
     ],
     year: "2026",
     gallery: [
@@ -76,11 +76,11 @@ export const projects: Project[] = [
     location: "Storstockholm",
     serviceSlug: "altan-staket-uteplats",
     summary:
-      "En ny altan byggdes från underkonstruktion till färdigt trädeck. Bilderna visar stomme, golvbräder och resultatet på tomten.",
+      "Vi byggde en altan i flera nivåer och anpassade trappan till tomtens lutning. På bilderna syns hur trappstegen följer trädäckets vinklar.",
     description: [
-      "Projektet började med att underkonstruktionen byggdes upp och nivåanpassades efter tomten, med grunder som ger luft under altanen och lång hållbarhet.",
-      "Därefter lades trädeckets bräder med jämnt spelmått och fästes för att klara utemiljöns växlingar. Kanter och anslutningar mot huset gjordes rena och enhetliga.",
-      "Den färdiga altanen ger en plan och stabil uteplats direkt ansluten till huset, redo för möbler och många säsonger.",
+      "Höjdskillnaden mellan huset och trädgården avgjorde hur vi byggde upp stommen. Vi anpassade stöden efter marken så att trädäcket blev plant.",
+      "Vi lade brädorna med jämna mellanrum och passade in dem mot husväggen.",
+      "Den breda trappan följer altanens vinklar. I hörnen möts brädorna i samma linje från ett steg till nästa.",
     ],
     year: "2026",
     gallery: [
@@ -94,15 +94,15 @@ export const projects: Project[] = [
   },
   {
     slug: "parkett-och-golvsockling",
-    title: "Parkettläggning och golvsockling",
+    title: "Parkett med vita golvsocklar",
     category: "golv",
     location: "Storstockholm",
     serviceSlug: "golvlaggning",
     summary:
-      "Parkett lades och golvsockling monterades i ett svep. Ett jämnt underlag och noggranna skarvar ger ett golv som håller fint i många år.",
+      "Vi lade parkett och monterade vita golvsocklar mot mörka väggar. Här syns hur socklarna möter dörrkarmarna och följer golvet runt rummet.",
     description: [
-      "Arbetet omfattade parkettläggning och montering av golvsockling. Underlaget justerades innan läggningen så att ytan blev jämn över hela rummet.",
-      "Parketten lades med raka skarvar, varefter golvsocklingen monterades tätt mot väggar och karmar för ett avslutat intryck.",
+      "Vi började med att jämna ut underlaget. Därefter lade vi parketten och kontrollerade att skarvarna låg i linje.",
+      "De vita socklarna syns tydligt mot väggen. Vi mätte och kapade varje längd så att den satt tätt mot nästa sockel eller dörrkarm.",
     ],
     year: "2026",
     gallery: [
@@ -110,7 +110,7 @@ export const projects: Project[] = [
       "/images/projects/parkett-och-golvsockling/02.jpg",
       "/images/projects/parkett-och-golvsockling/03.jpg",
     ],
-    imageAlt: "Nylagd parkett med monterad golvsockling",
+    imageAlt: "Nylagd parkett med vita golvsocklar",
   },
   {
     slug: "aterstallning-fuktskada",
@@ -119,20 +119,14 @@ export const projects: Project[] = [
     location: "Storstockholm",
     serviceSlug: "renovering-ombyggnad",
     summary:
-      "Efter en fuktskada byttes skadat material ut och ytskikt återställdes. Bostaden fick tillbaka sin funktion med dokumenterat och fackmässigt arbete.",
+      "Vi återställde ett rum efter en fuktskada. På bilden syns hur golvet och väggen byggs upp på nytt, innan de får sina färdiga ytskikt.",
     description: [
-      "En fuktskada satte stopp i vardagen och krävde snabb åtgärd. Skadat material togs bort och utrymmet torkades ut innan återställningen kunde börja.",
-      "Nya ytskikt, lister och detaljer monterades så att rummet blev helt igen, med samma utseende och funktion som före skadan.",
+      "Här sträcker sig arbetet genom dörröppningen. Golvreglarna fortsätter in i nästa rum och längs ena väggen syns stommen där väggskivorna ska sitta.",
+      "Vid den här typen av arbete går vi igenom med kunden vad som kan vara kvar och vad som behöver bytas. Om omfattningen ändras stämmer vi av kostnaden innan vi fortsätter.",
     ],
     year: "2026",
     gallery: ["/images/projects/aterstallning-fuktskada/01.jpg"],
-    imageAlt: "Återställd yta efter fuktskada",
-    testimonial: {
-      quote:
-        "Ni räddade min dag när ni ryckte in så snabbt och löste renoveringen efter vattenläckan. Tack igen!",
-      author: "Ebbe",
-      context: "Google-omdöme",
-    },
+    imageAlt: "Öppnat golv under arbetet med en fuktskada",
   },
   {
     slug: "lagenhetsrenovering-sickla",
@@ -142,11 +136,11 @@ export const projects: Project[] = [
     areaSlug: "nacka",
     serviceSlug: "renovering-ombyggnad",
     summary:
-      "En lägenhet i Sickla renoverades med nya ytskikt, golv och snickeri. Från rivning till inflyttningsklart resultat med tydlig tidsplan.",
+      "I Sickla i Nacka renoverade vi en hel lägenhet. Se hur rummen förändrades från rivningen till de färdiga golven, de målade väggarna och snickerierna.",
     description: [
-      "Lägenheten i Sickla skulle renoveras genomgående, med nya ytskikt och uppdaterade detaljer i alla rum.",
-      "Arbetet omfattade rivning, nya golv, målning och snickeri, med arbetsplatsen hållen i ordning genom hela projektet.",
-      "Resultatet är en ljus och enhetlig lägenhet med nya ytor genom alla rum.",
+      "Vi började med att ta bort de gamla ytskikten i lägenheten. Bilderna visar hur väggarna såg ut när vi hade frilagt dem.",
+      "Därefter förberedde vi väggarna för målning och lade nya golv i rummen.",
+      "Till sist passade vi in snickerierna där de nya ytorna mötte dörröppningar och väggar.",
     ],
     year: "2025",
     gallery: [
@@ -159,15 +153,15 @@ export const projects: Project[] = [
   },
   {
     slug: "golvlaggning-tragolv",
-    title: "Golvläggning med trägolv",
+    title: "Trägolv med övergångar mellan rum",
     category: "golv",
     location: "Storstockholm",
     serviceSlug: "golvlaggning",
     summary:
-      "Ett nytt trägolv lades med noggranna skarvar och anpassning mot befintliga ytor. Ett hantverksjobb som ger jämn och lugn yta i hela rummet.",
+      "Vi lade ett nytt trägolv och anpassade det till golven som låg kvar i angränsande rum. Här syns hur brädornas skarvar fördelar sig över ytan.",
     description: [
-      "Trägolvet lades efter att underlaget kontrollerats och jämnats ut. Skarvarna fördelades så att golvet får ett lugnt mönster genom rummet.",
-      "Anslutningar mot dörrar och anslutande rum gjordes med lister som binder samman ytorna till en helhet.",
+      "Efter att ha kontrollerat och jämnat ut underlaget lade vi brädorna så att skarvarna fördelades över rummet.",
+      "Vid dörröppningarna mötte det nya trägolvet de befintliga golven. Där monterade vi övergångslister.",
     ],
     year: "2025",
     gallery: [
@@ -183,10 +177,10 @@ export const projects: Project[] = [
     location: "Vaxholm",
     serviceSlug: "altan-staket-uteplats",
     summary:
-      "Ett staket i trä byggdes på en tomt i Vaxholm. Stolpar och bräder monterades för ett väderskyddat och enhetligt resultat kring tomten.",
+      "Vi byggde ett vitt trästaket med grindar vid infarten till en tomt i Vaxholm. På bilderna ser du hur grindarna ser ut från båda sidor.",
     description: [
-      "På tomten i Vaxholm skulle ett nytt staket ge både avgränsning och ett enhetligt intryck. Stolparna placerades ut och riktades i linje längs tomtens sträckning.",
-      "Brädor och detaljer monterades därefter med jämnt mellanrum och fästes för att klara väder och vind i skärgårdsmiljö.",
+      "Först mätte vi ut var stolparna skulle stå så att staketet följde tomten och lämnade en öppning för grinden.",
+      "Sedan monterade vi spjälorna med jämna mellanrum. På insidan av grindarna syns de diagonala stagen som håller ihop ramen.",
     ],
     year: "2025",
     gallery: [
@@ -197,23 +191,23 @@ export const projects: Project[] = [
   },
   {
     slug: "vind-till-sovrum-lidingo",
-    title: "Vind till sovrum med inbyggda byråer",
+    title: "Från vind till sovrum på Lidingö",
     category: "renovering",
     location: "Lidingö",
     areaSlug: "lidingo",
     serviceSlug: "renovering-ombyggnad",
     summary:
-      "En vind på Lidingö byggdes om till ett sovrum med inbyggda byråer. Snickeri och förvaring anpassades efter rummets snedtak och ljusinsläpp.",
+      "På Lidingö gjorde vi om en vind till sovrum. För att få plats med förvaring byggde vi in byråer där snedtaket lämnar minst ståhöjd.",
     description: [
-      "Vinden skulle bli ett riktigt sovrum i stället för förvaring. Ombyggnaden omfattade inredning och ytskikt anpassade efter rummets snedtak.",
-      "De inbyggda byråerna snickrades på plats för att utnyttja utrymmena under snedtaken, med lådfronter som följer rummets linjer.",
+      "Vi utgick från takets lutning när vi planerade rummet. Ytan närmast väggarna passade för förvaring och mitten av rummet kunde användas till sovplats.",
+      "Vi snickrade byråerna på plats och anpassade lådfronterna efter snedtaket.",
     ],
     year: "2025",
     gallery: [
       "/images/projects/vind-till-sovrum-lidingo/01.jpg",
       "/images/projects/vind-till-sovrum-lidingo/02.jpg",
     ],
-    imageAlt: "Vindsovrum med inbyggda byråer",
+    imageAlt: "Vindsrum med synlig trästomme och takfönster",
   },
   {
     slug: "altan-och-staket-vaxholm",
@@ -222,10 +216,10 @@ export const projects: Project[] = [
     location: "Vaxholm",
     serviceSlug: "altan-staket-uteplats",
     summary:
-      "Altan och staket byggdes på en tomt i Vaxholm. Underkonstruktion, trädeck och staket anpassades efter tomtens nivåer och terräng.",
+      "På en tomt i Vaxholm byggde vi en altan med ett staket längs sidan. Vi anpassade stommen efter markens lutning och lät staketet följa trädäcket.",
     description: [
-      "På en tomt i skärgårdsmiljö byggdes altan och staket i samma stil, så att uteplatsen och inhägnaden hänger ihop visuellt.",
-      "Underkonstruktionen anpassades efter tomtens nivåskillnader, och både trädeck och staket fick utförande för ett långsiktigt skydd.",
+      "Vi mätte nivåerna längs huset och anpassade stommen efter höjdskillnaderna så att uteplatsen blev plan.",
+      "Sedan lade vi trallen längs huset och byggde ett vitt staket som avgränsar uteplatsen mot resten av tomten.",
     ],
     year: "2025",
     gallery: [
@@ -241,10 +235,10 @@ export const projects: Project[] = [
     location: "Lidingö",
     areaSlug: "lidingo",
     summary:
-      "Ett tak i lertegel renoverades på Lidingö. Pannor lyftes, underlaget åtgärdades och teglet lades tillbaka för ett tätt och snyggt tak.",
+      "På Lidingö renoverade vi ett tak med lertegel. Här syns hur taket är uppbyggt under pannorna och hur takkuporna bryter av takytan.",
     description: [
-      "Takets lertegel hade börjat åldras och underlaget behövde ses över. Tegelpannorna lyftes av och sorterades inför återläggning.",
-      "När underlaget var åtgärdat lades pannorna tillbaka enligt ursprungligt mönster, med detaljer runt nock och rännor utbytta där det behövdes.",
+      "För att komma åt underlaget lyfte vi av teglet. På närbilden av takkupan syns bärläkten som takpannorna vilar på.",
+      "Runt takfönstren bryts de långa raderna av pannor. Där behöver varje rad passa mot både fönstrets kanter och teglet på resten av taket.",
     ],
     year: "2025",
     gallery: [
@@ -261,10 +255,10 @@ export const projects: Project[] = [
     location: "Ingarö, Värmdö",
     serviceSlug: "totalentreprenad",
     summary:
-      "En tillbyggnad uppfördes på Ingarö i samarbete med Asbb AB. Se bilder från grund och stomme till fasad och tak under projektets gång.",
+      "På Ingarö byggde vi till ett hus tillsammans med Asbb AB. Bilderna visar hur trästommen växte fram intill den befintliga fasaden.",
     description: [
-      "På Ingarö uppfördes en tillbyggnad som ger bostaden nya kvadratmeter. Projektet genomfördes i samarbete med Asbb AB.",
-      "Bygget omfattar allt från grund och stomme till tak, fasad och anslutning mot den befintliga byggnaden, med löpande kvalitetskontroller längs vägen.",
+      "Vi började med grunden och reste trästommen intill det befintliga huset. På bilderna syns hur den nya delen ansluter till den gamla fasaden.",
+      "När stommen var på plats fortsatte vi med tak och fasad. Under arbetet kontrollerade vi särskilt anslutningarna mellan tillbyggnaden och huset.",
     ],
     year: "2025",
     gallery: [

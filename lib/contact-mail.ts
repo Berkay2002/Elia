@@ -14,18 +14,36 @@ type ValidationResult =
   | { ok: true; value: ContactRequest }
   | { ok: false; error: string };
 
-type ContactEmailConfig = {
-  from: string;
-  to: string;
-  templateId?: string;
-};
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// This becomes a delivery address, so accept only one plain mailbox.
+const EMAIL_PATTERN = /^[\p{L}\p{N}.!#$%&'*+/=?^_`{|}~-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+$/u;
 const MAX_NAME_LENGTH = 120;
 const MAX_EMAIL_LENGTH = 254;
 const MAX_PHONE_LENGTH = 60;
-const MIN_MESSAGE_LENGTH = 10;
-const MAX_MESSAGE_LENGTH = 2000;
+export const MIN_MESSAGE_LENGTH = 10;
+export const MAX_MESSAGE_LENGTH = 2000;
+
+export function getContactErrors(fields: ContactRequest, maxMessage = MAX_MESSAGE_LENGTH) {
+  const errors: Partial<Record<"message" | "name" | "email" | "phone", string>> = {};
+  const message = normalizeMultiline(fields.message);
+  if (message.length < MIN_MESSAGE_LENGTH) {
+    errors.message = `Beskriv projektet med minst ${MIN_MESSAGE_LENGTH} tecken.`;
+  } else if (message.length > maxMessage) {
+    errors.message = `Korta ner beskrivningen till högst ${maxMessage} tecken.`;
+  }
+
+  if (!fields.name.trim()) {
+    errors.name = "Ange ditt namn.";
+  } else if (fields.name.length > MAX_NAME_LENGTH) {
+    errors.name = `Ange ett namn med högst ${MAX_NAME_LENGTH} tecken.`;
+  }
+  if (!EMAIL_PATTERN.test(fields.email.trim()) || fields.email.length > MAX_EMAIL_LENGTH) {
+    errors.email = "Ange en giltig e-postadress, till exempel namn@exempel.se.";
+  }
+  if (fields.phone.length > MAX_PHONE_LENGTH) {
+    errors.phone = `Ange ett telefonnummer med högst ${MAX_PHONE_LENGTH} tecken.`;
+  }
+  return errors;
+}
 
 export function validateContactRequest(input: unknown): ValidationResult {
   if (!input || typeof input !== "object") {
@@ -44,21 +62,9 @@ export function validateContactRequest(input: unknown): ValidationResult {
   const message = normalizeMultiline(raw.message);
   const submissionId = normalize(raw.submissionId);
 
-  if (!name || name.length > MAX_NAME_LENGTH) {
-    return { ok: false, error: "Enter your name." };
-  }
-
-  if (!EMAIL_PATTERN.test(email) || email.length > MAX_EMAIL_LENGTH) {
-    return { ok: false, error: "Enter a valid email address." };
-  }
-
-  if (phone.length > MAX_PHONE_LENGTH) {
-    return { ok: false, error: "Enter a shorter phone number." };
-  }
-
-  if (message.length < MIN_MESSAGE_LENGTH || message.length > MAX_MESSAGE_LENGTH) {
-    return { ok: false, error: "Describe the project in 10-4000 characters." };
-  }
+  const errors = getContactErrors({ name, email, phone, message });
+  const firstError = Object.values(errors)[0];
+  if (firstError) return { ok: false, error: firstError };
 
   return {
     ok: true,
@@ -69,28 +75,6 @@ export function validateContactRequest(input: unknown): ValidationResult {
       message,
       ...(submissionId ? { submissionId } : {}),
     },
-  };
-}
-
-export function buildContactEmailPayload(request: ContactRequest, config: ContactEmailConfig) {
-  const subject = `Ny offertförfrågan från ${request.name}`;
-  const phone = request.phone || "Ej angivet";
-
-  return {
-    from: config.from,
-    to: [config.to],
-    subject,
-    replyTo: request.email,
-    template: {
-      id: config.templateId || "ea-bygg-contact-request",
-      variables: {
-        CUSTOMER_NAME: request.name,
-        CUSTOMER_EMAIL: request.email,
-        CUSTOMER_PHONE: phone,
-        PROJECT_MESSAGE: request.message,
-      },
-    },
-    tags: [{ name: "source", value: "contact_form" }],
   };
 }
 

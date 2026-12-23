@@ -12,6 +12,9 @@ const routes = [
   "/projekt/lagenhetsrenovering-sickla",
   "/projekt/takrenovering-lidingo",
   "/projekt/tillbyggnad-ingaro",
+  "/omraden",
+  "/jobb",
+  "/jobb/snickare-stockholm",
   "/om-oss",
   "/kontakt",
 ];
@@ -24,7 +27,12 @@ async function fetchText(path) {
   return response.text();
 }
 
-for (const route of routes) {
+const sitemap = await fetchText("/sitemap.xml");
+const pages = new Set(routes);
+for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  pages.add(new URL(url).pathname);
+}
+for (const route of pages) {
   const html = await fetchText(route);
   const h1Count = [...html.matchAll(/<h1[\s>]/g)].length;
   if (h1Count !== 1) {
@@ -42,7 +50,6 @@ if (!robots.includes("Sitemap: https://www.eabyggdetalj.se/sitemap.xml")) {
   throw new Error("robots.txt missing sitemap");
 }
 
-const sitemap = await fetchText("/sitemap.xml");
 for (const route of routes) {
   const url = route === "/" ? "https://www.eabyggdetalj.se/" : `https://www.eabyggdetalj.se${route}`;
   if (!sitemap.includes(url)) {
@@ -55,4 +62,4 @@ if (!llms.includes("EA Bygg & Detalj AB")) {
   throw new Error("llms.txt missing company name");
 }
 
-console.log("Rendered SEO verified.");
+console.log(`Rendered SEO verified on ${pages.size} pages.`);

@@ -1,7 +1,10 @@
-Ny offertförfrågan via eabyggdetalj.se
+EA Bygg & Detalj
+{{SUBJECT}}
 
-Namn: {{{CUSTOMER_NAME}}}
-E-post: {{{CUSTOMER_EMAIL}}}
-Telefon: {{{CUSTOMER_PHONE}}}
+{{NAME}}
+{{EMAIL}}{{PHONE}}
 
-{{{PROJECT_MESSAGE}}}
+Kundens meddelande
+{{MESSAGE}}{{PHOTOS}}
+
+Skickat via https://www.eabyggdetalj.se/kontakt

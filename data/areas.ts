@@ -13,32 +13,31 @@ export type Area = {
   faqs: Array<{ question: string; answer: string }>;
 };
 
-// NOTE: Copy is written for a local Haninge builder. Verify factual claims
-// (response times, scope, prices) with the client before launch.
+// Local examples describe possible jobs. Only refer to completed work from the portfolio.
 export const areas: Area[] = [
   {
     slug: "vega",
     name: "Vega",
     tagline: "Byggföretag och renovering i Vega",
     intro:
-      "I Vega hjälper vi både nyinflyttade i radhusen och villaägare med renovering, ombyggnad och totalentreprenad.",
+      "I Vega hjälper vi dig att anpassa lägenheten eller radhuset efter hur du bor. Vi bygger bland annat om kök, ordnar förvaring och bygger altaner.",
     highlights: [
-      "Renovering av nyproducerade radhus och bostadsrätter",
-      "Inglasning av altan och uteplats",
+      "Platsbyggd förvaring i hall och kök",
+      "Altaner och uteplatser",
       "Köks- och badrumsrenovering",
     ],
     context:
-      "Vega är ett av Stockholms snabbast växande bostadsområden med mycket nyproduktion. Många hus är fortfarande inom garantitid, vilket ställer krav på dokumenterat och fackmässigt utfört arbete.",
+      "Även i en ny bostad kan hallen bli trång eller köket sakna arbetsyta. Visa oss var det tar stopp i vardagen. Vi mäter på plats och går igenom vad som går att ändra med befintliga väggar och skåp kvar.",
     faqs: [
       {
-        question: "Hur snabbt kan ni komma ut till ett projekt i Vega?",
+        question: "Kan ni anpassa ett nybyggt radhus?",
         answer:
-          "Vi kan oftast göra ett platsbesök i Vega inom några dagar.",
+          "Ja. Visa gärna planritningen och peka ut vad du vill ändra. Vi tittar på hur nya snickerier och golv kan möta de befintliga.",
       },
       {
-        question: "Tar ni mindre renoveringsjobb i Vega?",
+        question: "Tar ni även små snickerijobb?",
         answer:
-          "Ja. Vi tar allt från ett enskilt badrum eller kök till kompletta ombyggnader och totalentreprenader.",
+          "Ja. Det kan räcka med att passa in ett skåp, sätta nya lister eller byta en bänkskiva. Skicka gärna en bild och ungefärliga mått.",
       },
     ],
   },
@@ -47,50 +46,50 @@ export const areas: Area[] = [
     name: "Haninge",
     tagline: "Renovering och totalentreprenad i Haninge kommun",
     intro:
-      "Vi hjälper privatpersoner, bostadsrättsföreningar och företag med renovering, ombyggnad och totalentreprenad i hela Haninge kommun.",
+      "I Haninge renoverar vi bostäder, bygger till villor och anpassar lokaler. Vid större arbeten kan vi samordna hela bygget som totalentreprenör.",
     highlights: [
       "Stambyte och våtrumsrenovering i flerbostadshus",
       "Totalentreprenad för till- och påbyggnad",
       "Köks- och badrumsrenovering i villa och radhus",
     ],
     context:
-      "Haninge har en blandning av efterkrigsvillor, hus från 1970-talet och ny bebyggelse runt Handen och Vega. Äldre fastigheter innebär ofta stambyten och våtrumsrenovering, vilket vi har god vana av.",
+      "En förening som ska renovera flera trapphus behöver ett annat underlag än den som vill bygga om ett kök. Vi går igenom vilka ytor som berörs, när de kan vara tillgängliga och vilka beslut som behövs inför byggstart.",
     faqs: [
       {
-        question: "Vilka delar av Haninge arbetar ni i?",
+        question: "Var i Haninge arbetar ni?",
         answer:
-          "Vi arbetar i hela Haninge kommun, inklusive Handen, Vega, Jordbro, Brandbergen, Västerhaninge och Tungelsta.",
+          "Vi arbetar i hela kommunen, bland annat i Handen, Vega, Jordbro, Brandbergen, Västerhaninge och Tungelsta.",
       },
       {
-        question: "Hjälper ni bostadsrättsföreningar i Haninge?",
+        question: "Vad behöver ni för att lämna offert till en BRF?",
         answer:
-          "Ja, vi utför stambyten, fasad- och våtrumsprojekt åt föreningar och fastighetsägare med tydlig projektledning och tidsplan.",
+          "Beskriv vilka utrymmen det gäller och när styrelsen ska fatta beslut. Ange gärna hur många lägenheter som berörs så att vi kan planera tillträde och etapper.",
       },
     ],
   },
   {
     slug: "stockholm",
     name: "Stockholm",
-    tagline: "Byggföretag för renovering och ombyggnad i Stockholm söderort",
+    tagline: "Byggföretag för renovering och ombyggnad i Stockholms söderort",
     intro:
-      "EA Bygg & Detalj utför renovering, ombyggnad och totalentreprenad i Stockholm med fokus på söderort. Vi kombinerar hantverk med tydlig projektledning från offert till slutbesiktning.",
+      "Vi renoverar lägenheter, bygger om kontor och tar oss an större entreprenader i Stockholm. Många av våra uppdrag finns i Söderort.",
     highlights: [
-      "Lägenhets- och villarenovering i söderort",
-      "Totalentreprenad med ansvar för hela projektet",
-      "Snickeri och detaljarbete med hög finish",
+      "Lägenhetsrenovering i Söderort",
+      "Anpassning av kontor och lokaler",
+      "Totalentreprenad vid ombyggnad",
     ],
     context:
-      "Stockholm söderort spänner från sekelskifteslägenheter till moderna bostadsrätter. Renovering i bebodda fastigheter kräver god planering, dammskydd och respekt för grannar, och vi arbetar metodiskt och håller arbetsplatsen ren.",
+      "När huset är i bruk planerar vi in leveranser och rivning med hänsyn till boende och verksamheter. Vi går igenom vilka tider som fungerar och vilka ytor som måste vara tillgängliga under arbetet.",
     faqs: [
       {
-        question: "Åtar ni er projekt i centrala Stockholm?",
+        question: "Tar ni uppdrag i innerstan?",
         answer:
-          "Vi fokuserar på Stockholm söderort och Haninge, men tar projekt i hela Storstockholm efter överenskommelse.",
+          "Ja, vi tar även uppdrag i centrala Stockholm. Ange adress och våningsplan och berätta gärna om det finns hiss och var vi kan lasta av material.",
       },
       {
-        question: "Kan ni hantera bygglov och projektering i Stockholm?",
+        question: "Vem söker bygglov vid totalentreprenad?",
         answer:
-          "Ja, vid totalentreprenad tar vi ansvar för projektering, bygglovsansökan och kontakt med kommunen.",
+          "Du ordnar bygglov om det behövs. Vi ansvarar för projektering och samordnar arbetet enligt avtalet.",
       },
     ],
   },
@@ -99,24 +98,24 @@ export const areas: Area[] = [
     name: "Västerhaninge",
     tagline: "Renovering och byggservice i Västerhaninge",
     intro:
-      "Vi hjälper villa- och radhusägare i Västerhaninge med renovering, tillbyggnad och totalentreprenad, med hantverkare som kan området och korta restider.",
+      "Behöver ni ett rum till eller bättre kontakt med trädgården? I Västerhaninge bygger vi till villor och radhus och hjälper till med altaner och uterum.",
     highlights: [
       "Tillbyggnad och attefallshus",
       "Köks- och badrumsrenovering",
       "Uterum, altan och fasadarbete",
     ],
     context:
-      "Västerhaninge består till stor del av friliggande villor och radhus där tillbyggnad, attefallshus och uterum är vanliga projekt. Vi hjälper dig hela vägen från idé och bygglov till färdig byggnation.",
+      "Vid en tillbyggnad börjar vi med övergången mellan huset och den nya delen. Var ska öppningen sitta? Hur ska golven mötas? De svaren hjälper oss att planera arbetet innan vi börjar bygga.",
     faqs: [
       {
-        question: "Bygger ni attefallshus i Västerhaninge?",
+        question: "Kan ni ta hand om hela tillbyggnaden?",
         answer:
-          "Ja, vi projekterar och uppför attefallshus och tillbyggnader, inklusive anmälan till kommunen.",
+          "Ja. Vi går igenom ritningarna, planerar arbetet och samordnar hantverkarna. På byggmötena stämmer vi av hur långt vi har kommit.",
       },
       {
-        question: "Kan ni hjälpa till med bygglov?",
+        question: "Vem söker bygglov i Västerhaninge?",
         answer:
-          "Ja, vid totalentreprenad sköter vi bygglovsritningar och kontakten med Haninge kommun.",
+          "Om tillbyggnaden kräver bygglov ansöker du själv hos Haninge kommun. Det gäller även när du anlitar oss för totalentreprenad.",
       },
     ],
   },
@@ -125,24 +124,24 @@ export const areas: Area[] = [
     name: "Jordbro",
     tagline: "Byggföretag för renovering i Jordbro",
     intro:
-      "EA Bygg & Detalj utför renovering, våtrumsarbete och ombyggnad i Jordbro, för privatpersoner, föreningar och fastighetsägare.",
+      "I Jordbro renoverar vi lägenheter och radhus åt boende, föreningar och fastighetsägare. Vi hjälper till med ett enskilt rum eller tar hand om hela ombyggnaden.",
     highlights: [
-      "Badrums- och våtrumsrenovering",
-      "Renovering av lägenheter och radhus",
-      "Ombyggnad och anpassning av ytor",
+      "Badrum och våtrum",
+      "Köksrenovering i lägenheter och radhus",
+      "Ändrad planlösning",
     ],
     context:
-      "Jordbro har en stor andel flerbostadshus och radhus från miljonprogrammets era. Här är våtrumsrenovering och invändig modernisering vanligt, vilket vi har lång erfarenhet av.",
+      "Om kök och badrum ska renoveras samtidigt behöver vi veta när bostaden ska användas. Vi planerar i vilken ordning rummen ska bli klara och går igenom när vatten och el behöver stängas av.",
     faqs: [
       {
-        question: "Utför ni badrums- och våtrumsrenovering i Jordbro?",
+        question: "Kan ni renovera badrummet i min lägenhet?",
         answer:
-          "Ja, vi utför badrums- och våtrumsrenovering och lämnar dokumentation efter slutfört arbete.",
+          "Ja. Vi går igenom planlösning, tätskikt och inredning med dig. Vi stämmer också av vilken dokumentation du behöver efteråt.",
       },
       {
-        question: "Renoverar ni hyres- och bostadsrätter?",
+        question: "Vad behöver jag ordna om jag hyr bostaden?",
         answer:
-          "Ja, vi utför renovering åt både privatpersoner, föreningar och fastighetsägare i Jordbro.",
+          "Stäm av dina planer med fastighetsägaren. Du ansvarar för att ha de godkännanden som behövs innan vi börjar.",
       },
     ],
   },
@@ -151,24 +150,24 @@ export const areas: Area[] = [
     name: "Brandbergen",
     tagline: "Renovering och ombyggnad i Brandbergen",
     intro:
-      "Vi hjälper boende i Brandbergen med renovering, badrum, kök och ombyggnad, med lokal närvaro och tydlig kommunikation genom hela projektet.",
+      "I Brandbergen renoverar vi kök och badrum och bygger om lägenheter. Vi börjar med att se vad du vill behålla och vad du vill ha mer plats för.",
     highlights: [
       "Köks- och badrumsrenovering",
       "Renovering av bostadsrätter",
       "Snickeri och inredningsdetaljer",
     ],
     context:
-      "Brandbergen domineras av flerbostadshus och radhus från 1970-talet. Många kök och badrum är mogna för uppdatering, och vi hjälper dig modernisera med hållbara material och fackmässigt utförande.",
+      "I ett mindre kök kan en flyttad skåprad ge mer arbetsyta utan att väggarna behöver flyttas. Vi tittar på hur dörrar och lådor öppnas och var det behövs fri passage när flera använder köket.",
     faqs: [
       {
-        question: "Hur lång tid tar en badrumsrenovering i Brandbergen?",
+        question: "Hur länge behöver jag vara utan badrum?",
         answer:
-          "Ett normalstort badrum tar oftast 3 till 5 veckor beroende på omfattning. Du får en tydlig tidsplan i offerten.",
+          "Det beror på vad som ska rivas och vilka installationer som ska flyttas. Vi går igenom tidsplanen med dig innan arbetet börjar.",
       },
       {
-        question: "Hjälper ni till med materialval?",
+        question: "Kan ni hjälpa mig att välja material?",
         answer:
-          "Ja, vi guidar dig kring kakel, inredning och ytskikt så att resultatet håller både i stil och funktion.",
+          "Ja. Vi jämför till exempel hur olika bänkskivor passar med dina skåp, hur de sköts och vad de kostar.",
       },
     ],
   },
@@ -177,24 +176,24 @@ export const areas: Area[] = [
     name: "Tungelsta",
     tagline: "Byggföretag och tillbyggnad i Tungelsta",
     intro:
-      "I Tungelsta hjälper vi villaägare med renovering, tillbyggnad och totalentreprenad, med hantverkare som tar helhetsansvar från start till mål.",
+      "I Tungelsta hjälper vi dig att bygga nytt, bygga till eller renovera huset. Vi kan samordna hela arbetet från projektering till slutbesiktning.",
     highlights: [
       "Tillbyggnad och nybyggnation",
       "Uterum, altan och fasad",
       "Köks- och badrumsrenovering",
     ],
     context:
-      "Tungelsta är ett grönt villaområde med trädgårdsstadskaraktär där tillbyggnad, uterum och nybyggnation är vanligt. Vi hjälper dig från projektering och bygglov till färdigt resultat.",
+      "Om du vill bygga både ett uterum och en altan är det bra att planera dem tillsammans. Då kan vi anpassa trappan, golvhöjden och dörröppningen efter hur du vill röra dig mellan huset och trädgården.",
     faqs: [
       {
-        question: "Tar ni totalentreprenad för nybyggnation i Tungelsta?",
+        question: "Kan ni samordna ett nybygge i Tungelsta?",
         answer:
-          "Ja, vi tar helhetsansvar för nybyggnation och tillbyggnad: projektering, bygglov, hantverkare och slutbesiktning.",
+          "Ja, vi tar oss an nybyggen och tillbyggnader som totalentreprenör. Du ordnar eventuellt bygglov. Vi håller byggmöten och följer upp arbetet med besiktningar.",
       },
       {
-        question: "Hur får jag en offert?",
+        question: "Behöver jag färdiga ritningar för att höra av mig?",
         answer:
-          "Kontakta oss för ett kostnadsfritt platsbesök så återkommer vi med en tydlig offert och tidsplan.",
+          "Nej. För ett första samtal räcker det att beskriva tomten, ungefär hur stort du vill bygga och vad du vill använda ytan till.",
       },
     ],
   },
@@ -203,24 +202,24 @@ export const areas: Area[] = [
     name: "Tyresö",
     tagline: "Byggföretag för renovering och tillbyggnad i Tyresö",
     intro:
-      "I Tyresö hjälper vi villa- och radhusägare med renovering, tillbyggnad och totalentreprenad, med hantverkare som tar helhetsansvar från första idé till färdigt resultat.",
+      "I Tyresö bygger vi altaner och uterum och renoverar villor och radhus. Vi hjälper dig även när projektet omfattar både huset och uteplatsen.",
     highlights: [
       "Tillbyggnad, uterum och altan",
       "Köks- och badrumsrenovering",
       "Totalentreprenad för villaprojekt",
     ],
     context:
-      "Tyresö är en villatät kommun sydost om Stockholm med stor andel friliggande hus och radhus. Tillbyggnad, uterum och invändig renovering är vanliga projekt, och vi hjälper dig hela vägen från projektering och bygglov till slutbesiktning.",
+      "En uteplats ska fungera från köksdörren ända ut i trädgården. Visa oss var du vill få plats med matbordet och var du brukar gå. Då kan vi placera trappor och räcken så att det finns plats att passera.",
     faqs: [
       {
-        question: "Bygger ni till och om villor i Tyresö?",
+        question: "Kan ni bygga till en villa i Tyresö?",
         answer:
-          "Ja, vi utför tillbyggnad, ombyggnad och renovering av villor och radhus i hela Tyresö, inklusive projektering och bygglov.",
+          "Ja. Vi går igenom hur den nya delen ska ansluta till huset och vad som behöver ändras invändigt. Du ordnar bygglov om det behövs.",
       },
       {
-        question: "Hur snabbt kan ni komma ut till Tyresö?",
+        question: "Vad tittar ni på vid ett besök inför ett altanbygge?",
         answer:
-          "Vi gör oftast ett kostnadsfritt platsbesök inom några dagar och återkommer därefter med en tydlig offert och tidsplan.",
+          "Vi mäter höjden vid dörren och ser hur marken lutar. Sedan går vi igenom trädäckets storlek, placeringen av trappan och vilka material du vill använda.",
       },
     ],
   },
@@ -229,24 +228,24 @@ export const areas: Area[] = [
     name: "Huddinge",
     tagline: "Renovering och totalentreprenad i Huddinge",
     intro:
-      "Vi hjälper privatpersoner, bostadsrättsföreningar och företag i Huddinge med renovering, ombyggnad och totalentreprenad, med tydlig projektledning genom hela projektet.",
+      "I Huddinge hjälper vi villaägare, bostadsrättsföreningar och företag att bygga om. Det kan gälla ett kök i Stuvsta eller flera lägenheter i Flemingsberg.",
     highlights: [
       "Lägenhets- och villarenovering",
       "Stambyte och badrumsrenovering",
       "Totalentreprenad och ombyggnad",
     ],
     context:
-      "Huddinge är en av Stockholms största kommuner med allt från flerbostadshus i Flemingsberg och Vårby till villaområden i Stuvsta och Trångsund. Bredden gör att vi arbetar med både föreningar och enskilda villaägare.",
+      "När flera hushåll berörs av samma renovering behöver styrelsen veta när vi behöver komma in i varje lägenhet. Vi går igenom ordningen på arbetet och vilka besked de boende behöver inför varje etapp.",
     faqs: [
       {
-        question: "Arbetar ni med bostadsrättsföreningar i Huddinge?",
+        question: "Kan ni ta fram en offert för flera lägenheter?",
         answer:
-          "Ja, vi utför stambyten, fasad- och renoveringsprojekt åt föreningar och fastighetsägare med tydlig projektledning och tidsplan.",
+          "Ja. Ange antal lägenheter, vad som är gemensamt för alla och vilka arbeten som skiljer sig åt. Då kan vi gå igenom omfattningen med styrelsen.",
       },
       {
-        question: "Renoverar ni kök och badrum i Huddinge?",
+        question: "Renoverar ni även enskilda kök och badrum?",
         answer:
-          "Ja, vi utför köks- och badrumsrenovering i lägenheter, radhus och villor i hela Huddinge kommun.",
+          "Ja, vi tar också mindre uppdrag i hela Huddinge. Beskriv vad du vill byta och om vatten, avlopp eller el behöver flyttas.",
       },
     ],
   },
@@ -255,24 +254,24 @@ export const areas: Area[] = [
     name: "Nacka",
     tagline: "Byggföretag för renovering och ombyggnad i Nacka",
     intro:
-      "EA Bygg & Detalj utför renovering, ombyggnad och totalentreprenad i Nacka, med hantverk och tydlig projektledning från offert till slutbesiktning.",
+      "I Nacka renoverar vi lägenheter och villor och bygger till befintliga hus. I Sickla har vi bland annat renoverat en hel lägenhet med nya golv, målning och snickerier.",
     highlights: [
-      "Villa- och lägenhetsrenovering",
+      "Renovering av villor och lägenheter",
       "Tillbyggnad och fasadarbete",
-      "Snickeri och detaljarbete med hög finish",
+      "Golv, lister och platsbyggda snickerier",
     ],
     context:
-      "Nacka växer snabbt med både nyproduktion på Sicklaön och etablerade villaområden i Saltsjö-Boo och Älta. Renovering och tillbyggnad i bebodda hus kräver god planering och respekt för grannar, vilket vi arbetar metodiskt med.",
+      "I lägenheten i Sickla skulle alla rum få nya ytskikt. Vi planerade rivning, målning och golvläggning i samma projekt och passade in snickerierna mot de nya ytorna. Längre ner kan du se bilder från arbetet.",
     faqs: [
       {
-        question: "Tar ni totalentreprenad i Nacka?",
+        question: "Kan ni ta hela lägenhetsrenoveringen?",
         answer:
-          "Ja, vid totalentreprenad tar vi helhetsansvar för projektering, bygglov, hantverkare och slutbesiktning.",
+          "Ja. Vi går igenom vad som ska göras i varje rum och samordnar hantverkarna. Vid totalentreprenad ansvarar vi även för projekteringen. Du ordnar de godkännanden som behövs.",
       },
       {
-        question: "Renoverar ni villor i Saltsjö-Boo och Älta?",
+        question: "Arbetar ni även i Saltsjö-Boo och Älta?",
         answer:
-          "Ja, vi utför renovering, ombyggnad och tillbyggnad av villor och radhus i hela Nacka kommun.",
+          "Ja, vi tar uppdrag i hela Nacka kommun. Vi renoverar och bygger till villor och radhus och bygger altaner och staket.",
       },
     ],
   },
@@ -281,24 +280,24 @@ export const areas: Area[] = [
     name: "Farsta",
     tagline: "Renovering och ombyggnad i Farsta",
     intro:
-      "Vi hjälper boende i Farsta med renovering, badrum, kök och ombyggnad, med lokal närvaro och tydlig kommunikation genom hela projektet.",
+      "Vill du öppna upp mellan kök och vardagsrum eller få mer plats för förvaring? Vi renoverar lägenheter och radhus i Farsta och hjälper till med både planlösning och snickerier.",
     highlights: [
       "Köks- och badrumsrenovering",
       "Renovering av bostadsrätter",
       "Ombyggnad och anpassning av ytor",
     ],
     context:
-      "Farsta i Stockholms söderort består till stor del av flerbostadshus och radhus från 1950- och 60-talen. Många kök och badrum är mogna för uppdatering, och vi hjälper dig modernisera med hållbara material och fackmässigt utförande.",
+      "Innan vi ändrar en öppning går vi igenom hur rummen ska möbleras. Det kan vara viktigt att få plats med ett högskåp på ena sidan och en bokhylla på den andra. Då behöver vi känna till båda måtten från början.",
     faqs: [
       {
-        question: "Renoverar ni lägenheter i Farsta?",
+        question: "Behöver jag prata med föreningen före renoveringen?",
         answer:
-          "Ja, vi utför renovering av lägenheter, kök och badrum åt både privatpersoner och föreningar i Farsta med omnejd.",
+          "Stäm av dina planer med styrelsen. Om arbetet kräver ett godkännande ansvarar du för att söka det innan vi börjar.",
       },
       {
-        question: "Hjälper ni till med materialval?",
+        question: "Kan ni passa in förvaring i en befintlig nisch?",
         answer:
-          "Ja, vi guidar dig kring kakel, inredning och ytskikt så att resultatet håller både i stil och funktion.",
+          "Ja, vi mäter på plats och går igenom vad som ska få plats, hur djupa hyllorna behöver vara och åt vilket håll dörrarna kan öppnas.",
       },
     ],
   },
@@ -307,24 +306,24 @@ export const areas: Area[] = [
     name: "Botkyrka",
     tagline: "Byggföretag för renovering i Botkyrka",
     intro:
-      "EA Bygg & Detalj utför renovering, ombyggnad och totalentreprenad i Botkyrka, för privatpersoner, föreningar och fastighetsägare i hela kommunen.",
+      "Vi renoverar bostäder och lokaler i Botkyrka, från enstaka rum till större ombyggnader. Vi tar uppdrag åt privatpersoner, bostadsrättsföreningar och fastighetsägare.",
     highlights: [
       "Lägenhets- och villarenovering",
       "Stambyte och badrumsrenovering",
       "Ombyggnad och tillbyggnad",
     ],
     context:
-      "Botkyrka rymmer både flerbostadshus i Tumba, Hallunda och Norsborg och villaområden i Tullinge. Den blandade bebyggelsen gör att vi arbetar med allt från enskilda badrum till större ombyggnader åt föreningar.",
+      "Om flera rum eller lägenheter ska renoveras kan vi planera arbetet i etapper. Berätta vilka delar som behöver vara i bruk under tiden och om det finns ett datum då någon ska flytta in.",
     faqs: [
       {
         question: "Vilka delar av Botkyrka arbetar ni i?",
         answer:
-          "Vi arbetar i hela Botkyrka kommun, inklusive Tumba, Tullinge, Hallunda, Norsborg och Fittja.",
+          "Vi arbetar i hela kommunen, bland annat i Tumba, Tullinge, Hallunda, Norsborg och Fittja.",
       },
       {
-        question: "Tar ni renovering åt fastighetsägare i Botkyrka?",
+        question: "Kan en fastighetsägare få hjälp att samordna flera arbeten?",
         answer:
-          "Ja, vi utför renovering, stambyte och ombyggnad åt både privatpersoner, föreningar och fastighetsägare.",
+          "Ja. Vi kan till exempel samordna golvläggning, målning och köksmontage och gå igenom varje etapp med er innan nästa tar vid.",
       },
     ],
   },
@@ -333,24 +332,24 @@ export const areas: Area[] = [
     name: "Nynäshamn",
     tagline: "Byggföretag och renovering i Nynäshamn",
     intro:
-      "I Nynäshamn hjälper vi villa- och fritidshusägare med renovering, tillbyggnad och totalentreprenad, med hantverkare som tar helhetsansvar från start till mål.",
+      "I Nynäshamn tar vi oss an renoveringar och tillbyggnader av villor och fritidshus. Vi bygger också altaner och staket som passar huset och tomten.",
     highlights: [
       "Renovering av villor och fritidshus",
       "Tillbyggnad, altan och fasad",
       "Köks- och badrumsrenovering",
     ],
     context:
-      "Nynäshamn söder om Stockholm har en stor andel villor och fritidshus längs kusten. Här är renovering, tillbyggnad och uppgradering av äldre hus vanligt, och vi hjälper dig från projektering och bygglov till färdigt resultat.",
+      "Om du bor på annan ort delar vi upp planeringen i det som går att diskutera utifrån bilder och det vi behöver se på plats. Vi kommer överens om tillträde och hur vi håller kontakten medan arbetet pågår.",
     faqs: [
       {
-        question: "Åtar ni er projekt så långt söderut som Nynäshamn?",
+        question: "Kan vi börja med bilder av fritidshuset?",
         answer:
-          "Ja, vi arbetar i hela Storstockholm och tar projekt i Nynäshamn med omnejd efter överenskommelse.",
+          "Ja. Skicka gärna en översiktsbild och en närbild av det du vill ändra. Ange var huset ligger och när du har möjlighet att träffas där.",
       },
       {
-        question: "Renoverar ni fritidshus i Nynäshamn?",
+        question: "Kan ni bygga om både huset och altanen?",
         answer:
-          "Ja, vi utför renovering, tillbyggnad och ombyggnad av både permanent- och fritidshus i Nynäshamn.",
+          "Ja, vi kan planera arbetena tillsammans. Om en ytterdörr ska flyttas påverkar det till exempel hur altanen och trappan behöver utformas.",
       },
     ],
   },
@@ -359,24 +358,24 @@ export const areas: Area[] = [
     name: "Solna",
     tagline: "Byggföretag för renovering och ombyggnad i Solna",
     intro:
-      "EA Bygg & Detalj utför renovering, ombyggnad och totalentreprenad i Solna, åt privatpersoner, bostadsrättsföreningar och företag, med tydlig projektledning genom hela projektet.",
+      "I Solna anpassar vi kontor, renoverar lägenheter och bygger om gemensamma utrymmen. Vi planerar arbetet utifrån vilka delar av lokalen eller huset som behöver vara öppna.",
     highlights: [
       "Lägenhets- och kontorsrenovering",
       "Köks- och badrumsrenovering",
       "Ombyggnad för föreningar och fastighetsägare",
     ],
     context:
-      "Solna är en tät kommun med blandning av äldre flerbostadshus i Råsunda och ny bebyggelse i Arenastaden och Hagastaden. Här är lägenhets- och lokalrenovering vanligt, och vi arbetar metodiskt i bebodda och verksamma fastigheter.",
+      "När ett kontor ska få nya mötesrum behöver vi veta var människor rör sig och vilka arbetsplatser som ska vara kvar. Vi går igenom förslaget med er innan vi sätter upp väggar eller ändrar dörröppningar.",
     faqs: [
       {
-        question: "Renoverar ni lägenheter och lokaler i Solna?",
+        question: "Kan vi arbeta kvar på kontoret under ombyggnaden?",
         answer:
-          "Ja, vi utför renovering av lägenheter, kontor och lokaler åt privatpersoner, föreningar och företag i hela Solna.",
+          "Det beror på vilka delar som berörs. Vi ser om arbetet kan delas upp och går igenom vilka moment som kan kräva ett tillfälligt avbrott.",
       },
       {
-        question: "Arbetar ni med bostadsrättsföreningar i Solna?",
+        question: "Kan ni hjälpa vår förening med gemensamma utrymmen?",
         answer:
-          "Ja, vi utför ombyggnad, stambyte och renoveringsprojekt åt föreningar och fastighetsägare med tydlig projektledning.",
+          "Ja. Berätta vad ni vill ändra i exempelvis entréer eller trapphus. Vi stämmer av när de boende behöver kunna passera och hur vi kan planera arbetet.",
       },
     ],
   },
@@ -385,24 +384,24 @@ export const areas: Area[] = [
     name: "Sundbyberg",
     tagline: "Renovering och ombyggnad i Sundbyberg",
     intro:
-      "Vi hjälper boende, föreningar och företag i Sundbyberg med renovering, badrum, kök och ombyggnad, med lokal närvaro och tydlig kommunikation genom hela projektet.",
+      "Vi renoverar lägenheter och bygger om lokaler i Sundbyberg, från de centrala kvarteren till Ursvik. Vi hjälper även föreningar med arbeten som berör flera bostäder.",
     highlights: [
       "Köks- och badrumsrenovering",
       "Lägenhetsrenovering i bostadsrätter",
       "Ombyggnad och anpassning av ytor",
     ],
     context:
-      "Sundbyberg är en av landets tätaste kommuner med stor andel flerbostadshus och bostadsrätter, från äldre kvarter i centrala Sundbyberg till nyproduktion i Ursvik. Lägenhetsrenovering och ombyggnad är vanliga projekt här.",
+      "Vid en lägenhetsrenovering är det bra att tidigt gå igenom hiss, trapphus och plats för leveranser. Det påverkar hur vi får in allt från långa golvbrädor till en hel bänkskiva.",
     faqs: [
       {
-        question: "Renoverar ni bostadsrätter i Sundbyberg?",
+        question: "Vad behöver jag förbereda inför en köksrenovering?",
         answer:
-          "Ja, vi utför renovering av lägenheter, kök och badrum åt både privatpersoner och föreningar i Sundbyberg.",
+          "Visa oss vad du vill behålla och vad du vill flytta. Har du en ritning eller mått på nya vitvaror får du gärna skicka dem inför besöket.",
       },
       {
-        question: "Hjälper ni till med materialval?",
+        question: "Kan ni lägga nytt golv utan att byta trösklar?",
         answer:
-          "Ja, vi guidar dig kring kakel, inredning och ytskikt så att resultatet håller både i stil och funktion.",
+          "Vi tittar på nivåerna mellan rummen och hur mycket utrymme det finns under dörrarna. Då kan vi bedöma vilka trösklar som går att behålla.",
       },
     ],
   },
@@ -411,24 +410,24 @@ export const areas: Area[] = [
     name: "Täby",
     tagline: "Byggföretag för renovering och tillbyggnad i Täby",
     intro:
-      "I Täby hjälper vi villa- och radhusägare med renovering, tillbyggnad och totalentreprenad, med hantverkare som tar helhetsansvar från första idé till färdigt resultat.",
+      "I Täby bygger vi om och till villor och radhus. Vi kan hjälpa dig att få ett extra rum, ett större kök eller en uteplats med direkt utgång från huset.",
     highlights: [
       "Tillbyggnad, uterum och altan",
       "Köks- och badrumsrenovering",
       "Totalentreprenad för villaprojekt",
     ],
     context:
-      "Täby norr om Stockholm är en villatät kommun med stor andel friliggande hus och radhus, samt ny bebyggelse runt Täby centrum och Arninge. Tillbyggnad och invändig renovering av villor är vanliga projekt som vi tar helhetsansvar för.",
+      "För att få ett rum till kan det ibland räcka att ändra planlösningen. Vi tittar på hur du använder huset i dag och vad en ombyggnad respektive en tillbyggnad skulle innebära.",
     faqs: [
       {
-        question: "Bygger ni till villor i Täby?",
+        question: "Kan ni bygga ut köket mot trädgården?",
         answer:
-          "Ja, vi utför tillbyggnad, ombyggnad och renovering av villor och radhus i hela Täby, inklusive projektering och bygglov.",
+          "Vi börjar med att titta på fasaden, marknivån och var köket ligger i dag. Sedan går vi igenom hur den nya delen skulle kunna ansluta till resten av huset.",
       },
       {
-        question: "Tar ni totalentreprenad i Täby?",
+        question: "Kan ni ta ansvar för hela bygget?",
         answer:
-          "Ja, vid totalentreprenad tar vi helhetsansvar för projektering, bygglov, hantverkare och slutbesiktning.",
+          "Ja, vid totalentreprenad samordnar vi projektering och hantverkare och följer upp bygget fram till slutbesiktningen. Du ordnar eventuellt bygglov.",
       },
     ],
   },
@@ -437,24 +436,24 @@ export const areas: Area[] = [
     name: "Sollentuna",
     tagline: "Renovering och totalentreprenad i Sollentuna",
     intro:
-      "Vi hjälper privatpersoner, föreningar och företag i Sollentuna med renovering, ombyggnad och totalentreprenad, med tydlig projektledning genom hela projektet.",
+      "Vi hjälper villaägare, föreningar och företag i Sollentuna med renovering och ombyggnad. Vi tar oss an allt från ett nytt golv i en lägenhet till en tillbyggnad i flera etapper.",
     highlights: [
       "Villa- och lägenhetsrenovering",
       "Tillbyggnad och fasadarbete",
       "Köks- och badrumsrenovering",
     ],
     context:
-      "Sollentuna norr om Stockholm rymmer både villaområden i Edsberg och Sjöberg och flerbostadshus runt Helenelund och Tureberg. Bredden gör att vi arbetar med allt från enskilda badrum till större tillbyggnader och ombyggnader.",
+      "När delar av huset ska vara kvar behöver gammalt och nytt mötas på ett genomtänkt sätt. Vi jämför till exempel höjden på golven, bredden på listerna och hur dörrarna öppnas mellan rummen.",
     faqs: [
       {
-        question: "Renoverar ni villor i Sollentuna?",
+        question: "Renoverar ni villor i Edsberg och Sjöberg?",
         answer:
-          "Ja, vi utför renovering, ombyggnad och tillbyggnad av villor och radhus i hela Sollentuna kommun.",
+          "Ja, vi arbetar i hela Sollentuna. Vi kan bland annat bygga om kök, lägga nya golv och bygga till huset.",
       },
       {
-        question: "Arbetar ni med föreningar i Sollentuna?",
+        question: "Kan vår förening planera renoveringen i etapper?",
         answer:
-          "Ja, vi utför renovering, stambyte och ombyggnad åt bostadsrättsföreningar och fastighetsägare.",
+          "Ja. Berätta vilka delar av fastigheten som berörs och vad ni vill prioritera. Vi går igenom tillträde, ordningsföljd och tider tillsammans med styrelsen.",
       },
     ],
   },
@@ -463,24 +462,24 @@ export const areas: Area[] = [
     name: "Lidingö",
     tagline: "Byggföretag för renovering och tillbyggnad på Lidingö",
     intro:
-      "På Lidingö hjälper vi villaägare med renovering, tillbyggnad och totalentreprenad, med hantverk och noggrann finish från offert till slutbesiktning.",
+      "På Lidingö renoverar vi villor, bygger till och tar vara på outnyttjade ytor. Här har vi bland annat byggt om en vind till sovrum och renoverat ett tak i lertegel.",
     highlights: [
-      "Villarenovering med hög finish",
-      "Tillbyggnad, altan och fasad",
+      "Vindsrenovering och platsbyggd förvaring",
+      "Takrenovering och tillbyggnad",
       "Köks- och badrumsrenovering",
     ],
     context:
-      "Lidingö är en villatät ö öster om Stockholm med många äldre och påkostade hus. Renovering och tillbyggnad här ställer ofta höga krav på finish och materialval, vilket vi arbetar noggrant med genom hela projektet.",
+      "På vinden fick förvaringen plats där taket var som lägst. Vi byggde byråer på plats och lät lådfronterna följa snedtakets linjer. Det gav utrymme för både sovrum och förvaring på samma våningsplan.",
     faqs: [
       {
-        question: "Renoverar och bygger ni till villor på Lidingö?",
+        question: "Kan ni anpassa snickerier till ett snedtak?",
         answer:
-          "Ja, vi utför renovering, ombyggnad och tillbyggnad av villor och radhus på hela Lidingö, inklusive projektering och bygglov.",
+          "Ja. Vi mäter takets lutning och ser hur långt lådor och dörrar kan öppnas. Sedan går vi igenom vilka mått som passar det du vill förvara.",
       },
       {
-        question: "Hur får jag en offert?",
+        question: "Tar ni även tillbyggnader på Lidingö?",
         answer:
-          "Kontakta oss för ett kostnadsfritt platsbesök så återkommer vi med en tydlig offert och tidsplan.",
+          "Ja. Vi kan samordna arbetet från projektering till slutbesiktning. Du ordnar bygglov om det behövs.",
       },
     ],
   },
@@ -489,24 +488,24 @@ export const areas: Area[] = [
     name: "Järfälla",
     tagline: "Renovering och ombyggnad i Järfälla",
     intro:
-      "EA Bygg & Detalj utför renovering, ombyggnad och totalentreprenad i Järfälla, åt privatpersoner, föreningar och fastighetsägare i hela kommunen.",
+      "I Järfälla hjälper vi privatpersoner och fastighetsägare att renovera bostäder. Vi bygger också om kontor och gemensamma utrymmen åt företag och föreningar.",
     highlights: [
       "Lägenhets- och villarenovering",
       "Stambyte och badrumsrenovering",
       "Ombyggnad och tillbyggnad",
     ],
     context:
-      "Järfälla nordväst om Stockholm rymmer flerbostadshus i Jakobsberg och Kallhäll, villaområden i Viksjö och kraftig nyproduktion i Barkarbystaden. Den blandade bebyggelsen gör att vi arbetar med både föreningar och enskilda villaägare.",
+      "Behöver en lägenhet bli klar mellan utflyttning och inflyttning? Ange när den blir tillgänglig och vilket datum den behöver vara klar. Då kan vi se vilka arbeten som ryms inom tiden och vilka material som behöver beställas först.",
     faqs: [
       {
         question: "Vilka delar av Järfälla arbetar ni i?",
         answer:
-          "Vi arbetar i hela Järfälla kommun, inklusive Jakobsberg, Kallhäll, Viksjö och Barkarby.",
+          "Vi tar uppdrag i hela kommunen, bland annat i Jakobsberg, Kallhäll, Viksjö och Barkarby.",
       },
       {
-        question: "Tar ni renovering åt fastighetsägare i Järfälla?",
+        question: "Kan vi få en offert för flera liknande lägenheter?",
         answer:
-          "Ja, vi utför renovering, stambyte och ombyggnad åt både privatpersoner, föreningar och fastighetsägare.",
+          "Ja. Skicka gärna en planritning och beskriv vad som ska göras i varje lägenhet. Markera om någon bostad behöver andra material eller ett annat upplägg.",
       },
     ],
   },

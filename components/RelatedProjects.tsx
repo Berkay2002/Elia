@@ -1,50 +1,68 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "@phosphor-icons/react/ssr";
-import { Reveal } from "@/components/Reveal";
+import { ArrowUpRight, Images } from "@phosphor-icons/react/ssr";
 import type { Project } from "@/data/projects";
 
-export function RelatedProjects({
-  projects,
-  heading,
-}: {
+type ProjectPreview = Pick<Project, "gallery" | "imageAlt" | "slug" | "title" | "location" | "year">;
+
+const previewIndex: Record<string, number> = {
+  "altan-arbete": 3,
+  "nytt-golv": 2,
+  "tillbyggnad-ingaro": 2,
+};
+
+function cover(project: ProjectPreview, avoid?: string) {
+  const preferred = project.gallery[previewIndex[project.slug] ?? 0];
+  if (preferred && preferred !== avoid) return preferred;
+  return project.gallery.find((src) => src !== avoid) ?? project.gallery[0];
+}
+
+export function ProjectGrid({ projects, avoidImage, listing = false }: {
+  projects: ProjectPreview[];
+  avoidImage?: string;
+  listing?: boolean;
+}) {
+  const Heading = listing ? "h2" : "h3";
+  return (
+    <div className={`grid gap-x-6 gap-y-10 sm:grid-cols-2 ${projects.length > 2 ? "lg:grid-cols-3" : ""}`}>
+      {projects.map((project, index) => (
+        <Link key={project.slug} href={`/projekt/${project.slug}`} className="group min-w-0 rounded-xl">
+          <div className="relative aspect-[5/4] overflow-hidden rounded-xl bg-stone-100">
+            <Image
+              src={cover(project, avoidImage)}
+              alt={project.imageAlt}
+              loading={listing && index === 0 ? "eager" : "lazy"}
+              fill
+              sizes="(min-width: 1024px) 32vw, (min-width: 640px) 46vw, 90vw"
+              className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+            />
+            <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-md bg-black/70 px-2.5 py-1.5 text-sm text-white">
+              <Images size={17} />{project.gallery.length}<span className="sr-only">{project.gallery.length === 1 ? "bild" : "bilder"}</span>
+            </span>
+          </div>
+          <p className="mt-4 text-sm text-stone-600">{project.location} · {project.year}</p>
+          <Heading className="mt-1 flex justify-between gap-4 font-display text-[1.4rem] leading-tight font-bold tracking-tight [overflow-wrap:anywhere]">
+            {project.title}<ArrowUpRight className="mt-1 size-5 shrink-0 transition-transform motion-safe:group-hover:translate-x-1" />
+          </Heading>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+export function RelatedProjects({ projects, heading, avoidImage }: {
   projects: Project[];
   heading: string;
+  avoidImage?: string;
 }) {
-  if (projects.length === 0) return null;
-
+  if (!projects.length) return null;
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 md:px-6">
-      <h2 className="font-display text-xl font-bold tracking-tight">{heading}</h2>
-      <Reveal stagger className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
-          <Link
-            key={project.slug}
-            data-reveal-item
-            href={`/projekt/${project.slug}`}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-foreground/30"
-          >
-            <div className="relative aspect-[16/10] overflow-hidden">
-              <Image
-                src={project.gallery[0]}
-                alt={project.imageAlt}
-                fill
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-            </div>
-            <div className="flex flex-1 flex-col p-5">
-              <span className="text-xs font-medium text-muted-foreground">
-                {project.location} · {project.year}
-              </span>
-              <h3 className="mt-1.5 font-display text-lg font-bold tracking-tight">{project.title}</h3>
-              <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
-                Se projekt <ArrowUpRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </div>
-          </Link>
-        ))}
-      </Reveal>
+    <section className="site-width section-pad border-t border-stone-200">
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+        <h2 className="section-title">{heading}</h2>
+        <Link href="/projekt" className="text-link">Alla projekt <ArrowUpRight /></Link>
+      </div>
+      <ProjectGrid projects={projects} avoidImage={avoidImage} />
     </section>
   );
 }
