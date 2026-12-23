@@ -1,5 +1,6 @@
 import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { about } from "../data/about";
 import { company } from "../data/company";
 import { projects } from "../data/projects";
 import { services } from "../data/services";
@@ -7,6 +8,11 @@ import { services } from "../data/services";
 const MIN_BYTES = 1024;
 
 const allowlist = [
+  "byggprocess-kvall.webp",
+  "ritning-material.webp",
+  "stockholm-kontakt.webp",
+  "storstockholm.webp",
+  "snickarhyvel.webp",
   "bathroom.jpg",
   "ea-logga-transparant.png",
   "eabyggdetalj.jpeg",
@@ -37,6 +43,8 @@ for (const asset of allowlist) {
   }
 }
 console.log(`Verified ${allowlist.length} image assets.`);
+
+assertAsset(about.story.photo, "om-oss");
 
 for (const ref of Object.values(company.assets)) {
   assertAsset(ref, "company.assets");

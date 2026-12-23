@@ -1,95 +1,74 @@
-"use client";
-
-import { useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 
 const steps = [
   {
     title: "Platsbesök och offert",
-    body: "Vi går igenom projektet på plats, lyssnar på dina behov och återkommer med en tydlig offert och tidsplan.",
+    body: "På plats visar du vad du vill ändra och vad du vill behålla. Vi går igenom alternativen och tar fram en kostnadsfri offert med tidsplan.",
   },
   {
     title: "Planering och avtal",
-    body: "Omfattning, materialval och tider låses i ett skriftligt avtal. Vid totalentreprenad sköter vi även bygglov och projektering.",
+    body: "Vi skriver ner vad som ingår, vilka material vi ska använda och när arbetet ska vara klart. Du ordnar bygglov och andra godkännanden om det behövs.",
   },
   {
-    title: "Utförande",
-    body: "Erfarna hantverkare utför arbetet med löpande dialog och en ren, organiserad arbetsplats.",
+    title: "Byggmöten och uppföljning",
+    body: "På byggmötena följer vi upp arbetet. Behöver vi ändra något går vi igenom vad det innebär för priset och tidsplanen. Vi gör ändringen först när vi är överens.",
   },
   {
-    title: "Slutbesiktning",
-    body: "Vi går igenom resultatet mot avtalet, lämnar dokumentation och ser till att du är nöjd innan vi lämnar.",
+    title: "Förbesiktning och slutbesiktning",
+    body: "Vi gör förbesiktningar under arbetets gång. Vid slutbesiktningen går vi tillsammans igenom resultatet, stämmer av mot avtalet och lämnar över dokumentationen.",
   },
 ];
 
 export function ProcessStory() {
-  const root = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from("[data-step]", {
-          opacity: 0,
-          y: 36,
-          duration: 0.7,
-          ease: "power2.out",
-          stagger: 0.15,
-          scrollTrigger: { trigger: root.current, start: "top 70%", once: true },
-        });
-        gsap.to("[data-progress]", {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "[data-steps]",
-            start: "top 60%",
-            end: "bottom 70%",
-            scrub: true,
-          },
-        });
-      });
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
-
   return (
-    <section ref={root} className="bg-ink text-ink-foreground">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-[0.85fr_1.15fr]">
-        <div className="lg:sticky lg:top-24 lg:self-start">
-          <h2 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-bold leading-tight tracking-tight">
-            En process som håller ihop bygget
-          </h2>
-          <p className="mt-5 max-w-md text-lg leading-8 text-ink-muted">
-            Stram projektledning gör renovering, ombyggnad och entreprenad enkel att
-            följa, från första samtal till färdigt resultat.
-          </p>
+    <section
+      id="byggprocess"
+      aria-labelledby="process-title"
+      className="scroll-mt-[var(--header-height)] bg-[#f7f5ef]"
+    >
+      <div className="site-width grid grid-cols-[3fr_2fr] items-center gap-x-2 gap-y-5 pt-8 pb-10 sm:gap-x-6 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-8 lg:py-16 xl:gap-x-20 xl:py-20">
+        <h2
+          id="process-title"
+          className="font-display text-[clamp(1.5rem,7.4vw,2.875rem)] leading-[1.08] font-bold tracking-tight text-balance lg:self-end lg:text-[clamp(2rem,3.4vw,3.125rem)]"
+        >
+          Från idé till färdigt bygge
+        </h2>
+        <Image
+          src="/images/ritning-material.webp"
+          width={1254}
+          height={1254}
+          alt=""
+          sizes="(min-width: 1440px) 600px, (min-width: 1024px) 43vw, 36vw"
+          className="h-auto w-full scale-90 contrast-[1.04] mix-blend-multiply lg:col-start-2 lg:row-span-2 lg:row-start-1"
+        />
+        <div className="col-span-2 lg:col-span-1 lg:self-start">
+          <ol className="divide-y divide-stone-300 border-y border-stone-300">
+            {steps.map((step, index) => (
+              <li key={step.title} className="flex items-baseline gap-4 py-4 sm:gap-8 sm:py-5">
+                <span aria-hidden className="font-mono text-sm text-[#866035]">
+                  0{index + 1}
+                </span>
+                <div>
+                  <h3 className="font-display text-xl font-bold tracking-tight sm:text-[1.375rem]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1 text-[15px] leading-6 text-pretty text-stone-600 sm:text-base">
+                    {step.body}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <Link
+            href="/kontakt"
+            className="group mt-5 inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            Boka ett platsbesök
+            <ArrowUpRight weight="bold" className="size-5 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+          </Link>
         </div>
-
-        <ol data-steps className="relative grid gap-5 pl-8">
-          <span aria-hidden className="absolute left-[5px] top-2 h-[calc(100%-1rem)] w-px bg-ink-border" />
-          <span
-            data-progress
-            aria-hidden
-            className="absolute left-[5px] top-2 h-[calc(100%-1rem)] w-px origin-top scale-y-0 bg-ink-foreground"
-          />
-          {steps.map((step, index) => (
-            <li
-              key={step.title}
-              data-step
-              className="relative rounded-xl border border-ink-border bg-white/[0.03] p-6"
-            >
-              <span className="absolute -left-8 top-7 size-3 -translate-x-px rounded-full border-2 border-ink-foreground bg-ink" />
-              <p className="font-mono text-xs text-ink-muted">0{index + 1}</p>
-              <h3 className="mt-2 font-display text-xl font-bold">{step.title}</h3>
-              <p className="mt-2 leading-7 text-ink-muted">{step.body}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );

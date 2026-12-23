@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { RelatedProjects } from "@/components/RelatedProjects";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, Star } from "@phosphor-icons/react/ssr";
-import { CtaBand } from "@/components/CtaBand";
-import { PageHeader } from "@/components/PageHeader";
+import { ArrowUpRight, MapPin } from "@phosphor-icons/react/ssr";
+import { StarRow } from "@/components/Testimonials";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { getArea } from "@/data/areas";
 import { getProject, getProjectCategoryLabel, projects } from "@/data/projects";
@@ -62,107 +62,54 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
   return (
     <main>
-      <PageHeader
-        crumbs={[
-          { name: "Hem", path: "/" },
-          { name: "Projekt", path: "/projekt" },
-          { name: project.title, path: `/projekt/${project.slug}` },
-        ]}
-        title={project.title}
-        lead={project.summary}
-      />
-
-      <section className="mx-auto grid max-w-6xl gap-12 px-4 py-20 md:grid-cols-[1.4fr_1fr] md:px-6">
-        <ProjectGallery images={project.gallery} alt={project.imageAlt} />
-        <aside className="rounded-2xl border border-border bg-card p-6">
-          <h2 className="font-display text-lg font-bold">Om projektet</h2>
-          <dl className="mt-4 flex flex-col gap-3 text-sm">
-            <div className="flex justify-between gap-4">
-              <dt className="text-muted-foreground">Kategori</dt>
-              <dd className="font-medium">{categoryLabel}</dd>
+      <header className="paper">
+        <div className="site-width pt-3 pb-7 sm:py-8 lg:pb-16">
+          <Breadcrumbs items={[
+            { name: "Hem", path: "/" },
+            { name: "Projekt", path: "/projekt" },
+            { name: project.title, path: `/projekt/${project.slug}` },
+          ]} />
+          <div className="mt-2 grid grid-cols-1 gap-4 sm:mt-6 sm:gap-6 lg:mt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-x-[5vw] lg:gap-y-0">
+            <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:self-end">
+              <p className="flex flex-wrap items-center gap-1.5 text-xs text-stone-700 sm:gap-2 sm:text-sm">
+                <MapPin size={18} />
+                {area ? <Link className="underline underline-offset-4" href={`/omraden/${area.slug}`}>{project.location}</Link> : project.location}
+                <span>·</span> {categoryLabel} <span>·</span> {project.year}
+              </p>
+              <h1 className="page-title mt-3 sm:mt-5 lg:text-[min(3.65vw,3.8rem)]">{project.title}</h1>
             </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-muted-foreground">Ort</dt>
-              <dd className="font-medium">{project.location}</dd>
+            <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center">
+              <ProjectGallery images={project.gallery} alt={project.imageAlt} />
             </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-muted-foreground">År</dt>
-              <dd className="font-medium">{project.year}</dd>
-            </div>
-          </dl>
-          <div className="mt-6 flex flex-col gap-3 border-t border-border pt-6 text-sm">
-            {service ? (
-              <Link href={`/tjanster/${service.slug}`} className="font-medium text-brand hover:underline">
-                Tjänst: {service.title}
+            <div className="lg:col-start-2 lg:row-start-2 lg:self-start">
+              <p className="lead lg:mt-5">{project.summary}</p>
+              <Link href={service ? `/kontakt?tjanst=${service.slug}` : "/kontakt"} className="action-link mt-5 max-sm:w-full sm:mt-7">
+                Offert på liknande jobb <ArrowUpRight />
               </Link>
-            ) : null}
-            {area ? (
-              <Link href={`/omraden/${area.slug}`} className="font-medium text-brand hover:underline">
-                Område: {area.name}
-              </Link>
-            ) : null}
-            <Link href="/kontakt" className="font-medium text-brand hover:underline">
-              Begär offert för ett liknande projekt
-            </Link>
+            </div>
           </div>
-        </aside>
-      </section>
-
-      <section className="mx-auto max-w-3xl px-4 py-10 md:px-6">
-        <h2 className="font-display text-3xl font-bold tracking-tight">Så genomfördes arbetet</h2>
-        <div className="mt-6 flex flex-col gap-5 text-lg leading-8 text-muted-foreground">
-          {project.description.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
         </div>
-
-        {project.testimonial ? (
-          <figure className="mt-12 rounded-2xl border border-border bg-card p-7">
-            <span className="flex items-center gap-0.5 text-amber-500" aria-hidden="true">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <Star key={index} weight="fill" className="size-4" />
-              ))}
-            </span>
-            <blockquote className="mt-4 text-lg leading-8">{project.testimonial.quote}</blockquote>
-            <figcaption className="mt-4 text-sm text-muted-foreground">
-              {project.testimonial.author}
-              {project.testimonial.context ? ` · ${project.testimonial.context}` : ""}
-            </figcaption>
-          </figure>
-        ) : null}
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-16 md:px-6">
-        <h2 className="font-display text-xl font-bold tracking-tight">Fler projekt</h2>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          {siblings.map((sibling) => (
-            <Link
-              key={sibling.slug}
-              href={`/projekt/${sibling.slug}`}
-              className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-foreground/30"
-            >
-              <span className="relative size-20 shrink-0 overflow-hidden rounded-xl">
-                <Image
-                  src={sibling.gallery[0]}
-                  alt={sibling.imageAlt}
-                  fill
-                  sizes="80px"
-                  className="object-cover"
-                />
-              </span>
-              <span className="flex flex-1 flex-col">
-                <span className="font-display font-bold tracking-tight">{sibling.title}</span>
-                <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-brand">
-                  Se projekt{" "}
-                  <ArrowUpRight weight="bold" className="size-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </span>
-            </Link>
-          ))}
+      </header>
+      <section className="site-width section-pad grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
+        <div>
+          <h2 className="section-title">Så gick arbetet till</h2>
+          {service && <Link className="text-link mt-3" href={`/tjanster/${service.slug}`}>{service.title} <ArrowUpRight /></Link>}
+        </div>
+        <div className="max-w-2xl space-y-5 leading-relaxed text-stone-700 sm:text-lg">
+          {project.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {project.testimonial && (
+            <figure className="mt-8 border-t border-stone-200 pt-8">
+              <StarRow />
+              <blockquote className="mt-4 font-serif text-2xl text-ink">”{project.testimonial.quote}”</blockquote>
+              <figcaption className="mt-4 text-sm">
+                {project.testimonial.author}
+                {project.testimonial.context && ` · ${project.testimonial.context}`}
+              </figcaption>
+            </figure>
+          )}
         </div>
       </section>
-
-      <CtaBand />
+      <RelatedProjects projects={siblings} heading="Fler projekt" />
     </main>
   );
 }

@@ -1,46 +1,89 @@
 <!doctype html>
 <html lang="sv">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
     <title>Ny offertförfrågan</title>
+    <style>
+      table { border-spacing: 0; mso-table-lspace: 0; mso-table-rspace: 0; }
+      a { color: inherit; }
+      @media only screen and (max-width: 560px) {
+        .outer { padding: 14px 8px !important; }
+        .inset { padding: 22px 18px !important; }
+        .title { font-size: 30px !important; line-height: 34px !important; letter-spacing: -1px !important; }
+        .art { display: none !important; width: 0 !important; }
+        .stack { display: block !important; width: 100% !important; }
+        .action { padding: 16px 0 0 !important; }
+        .button { width: 100% !important; }
+      }
+    </style>
   </head>
-  <body style="margin:0;background:#f4f1eb;color:#1e1c18;font-family:Arial,Helvetica,sans-serif;">
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f1eb;padding:32px 12px;">
+  <body style="margin:0;padding:0;background:#f7f5ef;color:#171b1d;font-family:Arial,Helvetica,sans-serif;">
+    <div style="display:none;font-size:1px;line-height:1px;max-height:0;overflow:hidden;mso-hide:all;">{{PREVIEW}}</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f7f5ef">
       <tr>
-        <td align="center">
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;background:#fffaf2;border:1px solid #ded6c8;border-radius:12px;overflow:hidden;">
+        <td align="center" class="outer" style="padding:32px 12px;">
+          <!--[if mso]><table role="presentation" width="640" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:640px;border:1px solid #e3e1da;border-radius:18px;font-family:Arial,Helvetica,sans-serif;color:#171b1d;">
             <tr>
-              <td style="background:#18362e;padding:28px 32px;color:#ffffff;">
-                <div style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#d6b46a;">EA Bygg &amp; Detalj</div>
-                <h1 style="margin:10px 0 0;font-size:26px;line-height:1.25;font-weight:700;">Ny offertförfrågan</h1>
-                <p style="margin:10px 0 0;color:#dce7df;font-size:15px;line-height:1.6;">Skickad via kontaktformuläret på eabyggdetalj.se.</p>
+              <td class="inset" style="padding:24px 36px 22px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td valign="middle">
+                      <table role="presentation" cellpadding="0" cellspacing="0">
+                        <tr>
+                          <td width="46"><img src="cid:ea-mark" width="38" height="27" alt="" style="display:block;border:0;"></td>
+                          <td style="font-size:17px;font-weight:bold;letter-spacing:-0.5px;">EA Bygg &amp; Detalj</td>
+                        </tr>
+                      </table>
+                      <div style="padding-top:27px;">
+                        {{EYEBROW}}
+                        <h1 class="title" style="margin:0;font-size:38px;line-height:42px;letter-spacing:-1.6px;font-weight:700;">{{TITLE}}</h1>
+                      </div>
+                    </td>
+                    <td class="art" align="right" width="154">
+                      <img src="cid:ea-plans" width="146" height="146" alt="" style="display:block;border:0;">
+                    </td>
+                  </tr>
+                </table>
               </td>
             </tr>
             <tr>
-              <td style="padding:28px 32px;">
-                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+              <td class="inset" bgcolor="#f7f5ef" style="padding:23px 36px;border-top:1px solid #e6e3da;border-bottom:1px solid #e6e3da;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;">
                   <tr>
-                    <td style="padding:12px 0;border-bottom:1px solid #e7dece;color:#7a6b55;font-size:14px;width:110px;">Namn</td>
-                    <td style="padding:12px 0;border-bottom:1px solid #e7dece;color:#1e1c18;font-size:15px;font-weight:700;">{{{CUSTOMER_NAME}}}</td>
-                  </tr>
-                  <tr>
-                    <td style="padding:12px 0;border-bottom:1px solid #e7dece;color:#7a6b55;font-size:14px;width:110px;">E-post</td>
-                    <td style="padding:12px 0;border-bottom:1px solid #e7dece;color:#1e1c18;font-size:15px;font-weight:700;">{{{CUSTOMER_EMAIL}}}</td>
-                  </tr>
-                  <tr>
-                    <td style="padding:12px 0;border-bottom:1px solid #e7dece;color:#7a6b55;font-size:14px;width:110px;">Telefon</td>
-                    <td style="padding:12px 0;border-bottom:1px solid #e7dece;color:#1e1c18;font-size:15px;font-weight:700;">{{{CUSTOMER_PHONE}}}</td>
+                    <td class="stack" valign="middle" style="word-break:break-word;overflow-wrap:anywhere;">
+                      <h2 style="margin:0 0 6px;font-size:22px;line-height:27px;letter-spacing:-0.6px;">{{NAME}}</h2>
+                      <div style="font-size:15px;line-height:24px;color:#444541;">
+                        <a href="{{MAILTO}}" style="color:#343b3c;text-decoration:underline;word-break:break-all;">{{EMAIL}}</a>{{PHONE}}
+                      </div>
+                    </td>
+                    <td class="stack action" width="175" align="right" valign="middle">
+                      <table role="presentation" class="button" cellpadding="0" cellspacing="0">
+                        <tr>
+                          <td align="center" bgcolor="#171b1d" style="border-radius:8px;mso-padding-alt:15px 19px;">
+                            <a href="{{MAILTO}}" style="display:block;padding:15px 19px;color:#ffffff;font-weight:bold;font-size:15px;line-height:18px;text-decoration:none;">Svara kunden&nbsp; &#8599;</a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
                   </tr>
                 </table>
-                <div style="margin-top:28px;padding:22px;background:#ffffff;border:1px solid #e7dece;border-radius:10px;">
-                  <div style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#7a6b55;font-weight:700;">Projektbeskrivning</div>
-                  <p style="margin:12px 0 0;font-size:16px;line-height:1.7;color:#1e1c18;white-space:pre-line;">{{{PROJECT_MESSAGE}}}</p>
-                </div>
-                <p style="margin:24px 0 0;font-size:14px;line-height:1.6;color:#6f665b;">Svara direkt på detta mejl för att svara kunden.</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="inset" style="padding:28px 36px 32px;">
+                <h2 style="margin:0 0 12px;font-size:19px;line-height:24px;letter-spacing:-0.5px;">Kundens meddelande</h2>
+                <div style="font-size:16px;line-height:26px;color:#333735;word-wrap:break-word;overflow-wrap:anywhere;">{{MESSAGE}}</div>
+                {{PHOTOS}}
               </td>
             </tr>
           </table>
+          <!--[if mso]></td></tr></table><![endif]-->
+          <p style="margin:18px 0 0;font:13px/20px Arial,Helvetica,sans-serif;color:#676862;">
+            Skickat via <a href="https://www.eabyggdetalj.se/kontakt" style="color:#454945;text-decoration:underline;">eabyggdetalj.se</a>
+          </p>
         </td>
       </tr>
     </table>

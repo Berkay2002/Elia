@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | EA Bygg & Detalj",
   },
   description:
-    "EA Bygg & Detalj AB hjälper privatpersoner och företag med renovering, ombyggnad och totalentreprenad i hela Storstockholm.",
+    "EA Bygg & Detalj renoverar lägenheter och kök, anpassar kontor och bygger altaner i Storstockholm. Vi tar även ansvar för hela bygget som totalentreprenör.",
   applicationName: "EA Bygg & Detalj",
   appleWebApp: {
     capable: true,

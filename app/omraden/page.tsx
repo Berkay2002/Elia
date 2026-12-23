@@ -1,49 +1,30 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight } from "@phosphor-icons/react/ssr";
+import Image from "next/image";
+import { AreaDirectory } from "@/components/AreaDirectory";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHeader } from "@/components/PageHeader";
-import { Reveal } from "@/components/Reveal";
 import { areas } from "@/data/areas";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/omraden",
-  title: "Områden vi bygger i | Haninge och Stockholm söderort",
+  title: "Områden vi bygger i | Storstockholm",
   description:
-    "EA Bygg & Detalj utför renovering, ombyggnad och totalentreprenad i Vega, Haninge, Stockholm och övriga söderort. Se alla områden vi arbetar i.",
+    "EA Bygg & Detalj arbetar i hela Storstockholm, med fokus på Haninge och Söderort. Hitta din ort och se exempel på vad vi kan hjälpa dig med.",
   keywords: ["byggföretag haninge", "renovering stockholm söderort"],
 });
 
 export default function OmradenPage() {
+  const places = areas.map(({ slug, name }) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name, "sv"));
   return (
     <main>
       <PageHeader
-        crumbs={[
-          { name: "Hem", path: "/" },
-          { name: "Områden", path: "/omraden" },
-        ]}
+        crumbs={[{ name: "Hem", path: "/" }, { name: "Områden", path: "/omraden" }]}
         title="Områden vi bygger i"
-        lead="Vi utgår från Stockholm och arbetar i hela Storstockholm, med fokus på Söderort och Haninge kommun. Välj ditt område för att läsa mer."
+        lead="Vi arbetar i hela Storstockholm, framför allt i Söderort och Haninge. Välj din ort för att se exempel på arbeten och vad du kan förbereda inför ett platsbesök."
+        visual={<Image src="/images/storstockholm.webp" width={2172} height={724} sizes="(min-width:1024px) 48vw, 90vw" alt="" className="mix-blend-multiply" priority />}
       />
-
-      <Reveal stagger className="mx-auto grid max-w-6xl gap-4 px-4 py-20 sm:grid-cols-2 md:px-6 lg:grid-cols-3">
-        {areas.map((area) => (
-          <Link
-            key={area.slug}
-            data-reveal-item
-            href={`/omraden/${area.slug}`}
-            className="group rounded-2xl border border-border bg-card p-6 transition-colors hover:border-foreground/30"
-          >
-            <h2 className="font-display text-xl font-bold tracking-tight">{area.name}</h2>
-            <p className="mt-2 text-sm text-muted-foreground">{area.tagline}</p>
-            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
-              Läs mer <ArrowUpRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </Link>
-        ))}
-      </Reveal>
-
+      <AreaDirectory places={places} />
       <CtaBand />
     </main>
   );

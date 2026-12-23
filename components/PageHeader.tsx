@@ -4,19 +4,21 @@ type PageHeaderProps = {
   crumbs: Array<{ name: string; path: string }>;
   title: string;
   lead?: string;
+  children?: React.ReactNode;
+  visual?: React.ReactNode;
 };
 
-export function PageHeader({ crumbs, title, lead }: PageHeaderProps) {
+export function PageHeader({ crumbs, title, lead, children, visual }: PageHeaderProps) {
   return (
-    <header className="border-b border-border bg-background">
-      <div className="mx-auto max-w-5xl px-4 pb-12 pt-8 md:px-6 md:pb-16 md:pt-10">
-        <Breadcrumbs items={crumbs} />
-        <h1 className="mt-6 max-w-3xl font-display text-[clamp(2.25rem,5vw,3.75rem)] font-bold leading-[1.05] tracking-tight">
-          {title}
-        </h1>
-        {lead ? (
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">{lead}</p>
-        ) : null}
+    <header className="paper">
+      <div className="site-width grid grid-cols-1 items-center gap-5 py-5 sm:gap-6 sm:py-12 lg:grid-cols-2 lg:gap-[5vw] lg:py-16">
+        <div className="min-w-0">
+          <Breadcrumbs items={crumbs} />
+          <h1 className="page-title sm:mt-7">{title}</h1>
+          {lead && <p className="lead mt-3 sm:mt-5">{lead}</p>}
+          {children}
+        </div>
+        {visual}
       </div>
     </header>
   );

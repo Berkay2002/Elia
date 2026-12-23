@@ -5,9 +5,8 @@ import { Faq } from "@/components/Faq";
 import { Hero } from "@/components/Hero";
 import { ProcessStory } from "@/components/ProcessStory";
 import { ServiceShowcase } from "@/components/ServiceShowcase";
-import { Testimonials } from "@/components/Testimonials";
+import { HomeReviews } from "@/components/HomeReviews";
 import { TrustBand } from "@/components/TrustBand";
-import { company } from "@/data/company";
 import { routeSeo } from "@/data/routes";
 import { buildMetadata } from "@/lib/seo";
 
@@ -17,41 +16,35 @@ export const metadata: Metadata = buildMetadata(route);
 
 const homeFaq = [
   {
-    question: "Vilka områden arbetar EA Bygg & Detalj i?",
+    question: "Var i Stockholm arbetar ni?",
     answer:
-      "Vi utgår från Stockholm och arbetar i hela Söderort och Haninge kommun, bland annat i Vega, Handen, Jordbro, Brandbergen, Västerhaninge och Tungelsta.",
+      "Vi arbetar i hela Storstockholm, framför allt i Söderort och Haninge. Ange orten när du hör av dig så kan vi planera ett besök.",
   },
   {
-    question: "Vad kostar en renovering?",
+    question: "Vad behöver ni veta för att kunna ge ett pris?",
     answer:
-      "Priset beror på projektets omfattning och materialval. Du får alltid en kostnadsfri offert efter ett platsbesök.",
+      "Berätta vad du vill ändra, ungefär hur stor ytan är och vilka material du funderar på. Bifoga gärna bilder. Om vi behöver se platsen bokar vi ett kostnadsfritt besök.",
   },
   {
-    question: "Hur snabbt återkommer ni med en offert?",
+    question: "När får jag svar på min förfrågan?",
     answer:
-      "Vi gör oftast ett platsbesök inom några dagar och återkommer därefter med en tydlig offert och tidsplan.",
+      "Vi hör normalt av oss inom ett dygn på vardagar. Då stämmer vi av vad som återstår att ta reda på innan vi kan lämna en offert.",
   },
   {
     question: "Vad innebär totalentreprenad?",
     answer:
-      "Vid totalentreprenad har du bara en kontakt genom hela projektet. Vi samordnar yrkesgrupperna och ansvarar för planering, projektering, utförande och kvalitetssäkring från första idé till färdigt resultat.",
+      "Du har en kontaktperson hos oss. Vi ansvarar för projektering och utförande, samordnar hantverkarna och följer upp bygget fram till slutbesiktningen. Du ordnar eventuellt bygglov.",
   },
 ];
 
 export default function HomePage() {
   return (
     <main>
-      <Hero
-        eyebrow="Bygg och renoveringar i Stockholm"
-        title={route.h1}
-        body="Renovering, ombyggnad och totalentreprenad med tydlig tidsplan och hantverk som håller."
-        image={company.assets.hero}
-        imageAlt="Renoverat vardagsrum med ljusa ytor och trädetaljer"
-      />
+      <Hero title={route.h1} />
       <TrustBand />
       <ServiceShowcase />
       <ProcessStory />
-      <Testimonials />
+      <HomeReviews />
       <AreaLinks />
       <Faq items={homeFaq} />
       <CtaBand />

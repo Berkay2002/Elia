@@ -1,0 +1,182 @@
+import { test, expect } from "@playwright/test";
+
+test.beforeEach(async ({ context, baseURL }) => {
+  // Keep the tests offline except for the local build. Never deliver a real enquiry.
+  await context.route("**/*", route => {
+    const url = new URL(route.request().url());
+    return url.origin === baseURL && url.pathname !== "/api/contact" ? route.continue() : route.abort();
+  });
+});
+
+test("page widths and mobile controls", async ({ page, request }, info) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => new URL(match[1]).pathname);
+  expect(paths.length).toBeGreaterThan(40);
+  const widths = info.project.name === "webkit" ? [390, 430] : [320, 360, 768];
+  for (const path of paths) {
+    await page.goto(path, {waitUntil: "domcontentloaded"});
+    await page.locator("main h1").waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    if (path === "/om-oss") await expect(page.locator("main header img")).toHaveCount(0);
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: width === 320 ? 568 : 844 });
+      const issues = await page.evaluate(() => {
+        const root = document.documentElement;
+        const overflow = root.scrollWidth - root.clientWidth;
+        const clipped = [...document.querySelectorAll("h1,h2,h3,button,p,blockquote,form,a")].filter(el =>
+          el.clientWidth && el.scrollWidth > el.clientWidth + 2 && !el.closest('[aria-hidden="true"]') &&
+          !el.classList.contains("sr-only") && el.clientWidth > 5
+        ).map(el => el.textContent?.slice(0, 40));
+        const outside = [...document.querySelectorAll("h1,h2,h3,button,p,blockquote,form,a")].filter(el => {
+          const box = el.getBoundingClientRect();
+          return box.width > 5 && (box.left < -2 || box.right > root.clientWidth + 2)
+            && !el.closest('[aria-hidden="true"]');
+        }).map(el => el.textContent?.slice(0,40));
+        return {overflow, clipped, outside};
+      });
+      expect.soft(issues, path + " at " + width).toEqual({overflow: 0, clipped: [], outside: []});
+    }
+  }
+});
+
+test("mobile visual samples", async ({ page }, info) => {
+  test.skip(!process.env.MOBILE_PREVIEW, "Optional screenshots");
+  for (const [name, path] of Object.entries({
+    home:"/", quote:"/kontakt", brf:"/kontakt?kund=brf", projects:"/projekt", project:"/projekt/nytt-golv",
+    services:"/tjanster", bathroom:"/tjanster/badrumsrenovering", area:"/omraden/lidingo",
+    about:"/om-oss", jobs:"/jobb/snickare-stockholm", kitchen:"/tjanster/koksrenovering",
+  })) {
+    await page.goto(path);
+    if (name === "brf") await expect(page.getByRole("button",{name:"BRF"})).toHaveAttribute("aria-pressed","true");
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({path: info.outputPath(name+".jpg"),quality:84, animations:"disabled"});
+  }
+  await page.getByRole("button",{name:"Öppna meny"}).tap();
+  await page.getByRole("dialog").waitFor();
+  await page.screenshot({path: info.outputPath("menu.jpg"),quality:84, animations:"disabled"});
+  await page.setViewportSize({width:1366,height:850});
+  for (const [file, path] of Object.entries({wideAbout:"/om-oss",wideProject:"/projekt/nytt-golv",wideQuote:"/kontakt"})) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({path:info.outputPath(file+".jpg"),quality:84,animations:"disabled"});
+  }
+  await page.setViewportSize({width:320,height:568});
+  for (const [file, path] of Object.entries({small:"/kontakt", first:"/", narrow:"/projekt", narrowAbout:"/om-oss"})) {
+    await page.goto(path, {waitUntil:"networkidle"});
+    await page.screenshot({path:info.outputPath(file+".jpg"),quality:85,animations:"disabled"});
+  }
+});
+
+
+test("mobile menu to company quote, validation, photos, retry and receipt", async ({page}) => {
+  await page.goto("/", {waitUntil:"networkidle"});
+  await page.getByRole("button", {name:"Öppna meny"}).tap();
+  await page.getByRole("dialog").getByRole("link", {name:"Tjänster"}).tap();
+  await page.getByRole("navigation", {name:"Välj kundtyp"}).getByText("Företag").tap();
+  await page.locator('a[href="/tjanster/renovering-ombyggnad?kund=foretag"]').first().tap();
+  await page.locator('main a[href="/kontakt?tjanst=renovering-ombyggnad&kund=foretag"]').first().tap();
+  const form = page.locator("form#offert");
+  const submit = form.getByRole("button", {name:"Skicka förfrågan"});
+  await expect(form.getByRole("button", {name:"Företag"})).toHaveAttribute("aria-pressed","true");
+  await expect(form.getByRole("checkbox", {name:"Renovering"})).toBeChecked();
+  await form.getByRole("button", {name:"BRF"}).tap();
+  await expect(form.getByRole("button", {name:"BRF"})).toHaveAttribute("aria-pressed","true");
+  await submit.tap();
+  await expect(page.locator("#message")).toBeFocused();
+  const message = "Vi vill renovera vår föreningslokal i Haninge.";
+  await page.locator("#message").fill(message);
+  await page.locator("#name").fill("Test Testsson");
+  await page.locator("#email").fill("test@example.com");
+  await form.locator('input[type="file"]').setInputFiles("public/images/projects/altan-arbete/04.jpg");
+  await form.getByRole("button", {name:"Ta bort bild 1"}).tap();
+  let attempts = 0;
+  await page.route("**/api/contact", route => {
+    attempts++;
+    return attempts === 1 ? route.fulfill({status:503}) :
+      route.fulfill({json:{id:"mobile-test", confirmationSent:true}});
+  });
+  await submit.tap();
+  await expect(form.getByRole("alert")).toBeVisible();
+  await expect(page.locator("#message")).toHaveValue(message);
+  await submit.tap();
+  await expect(page.locator("#receipt-title")).toBeVisible();
+  await expect(page.locator("#receipt-message")).toHaveText(message);
+  await page.getByRole("button", {name:"Ny förfrågan"}).tap();
+  await expect(page.locator("#message")).toHaveValue("");
+});
+
+test("project image opens, navigates and returns to selected slide", async ({page}) => {
+  await page.goto("/projekt/nytt-golv", {waitUntil:"networkidle"});
+  const open = page.getByRole("button", {name:"Visa större bild"});
+  await expect(open).toBeInViewport({ratio:0.9});
+  await open.tap();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", {name:"Nästa bild"}).tap();
+  await expect(dialog.getByText(/^2 \/ /)).toBeVisible();
+  // Exercise the gesture handler separately from the native carousel.
+  await dialog.locator("img").evaluate(el => {
+    const point = (clientX:number) => ({clientX,clientY:180});
+    el.dispatchEvent(Object.assign(new Event("touchstart",{bubbles:true}), {touches:[point(240)]}));
+    el.dispatchEvent(Object.assign(new Event("touchend",{bubbles:true}), {touches:[],changedTouches:[point(60)]}));
+  });
+  await expect(dialog.getByText(/^3 \/ /)).toBeVisible();
+  await dialog.getByRole("button", {name:"Stäng bildvisaren"}).tap();
+  await expect(page.locator("main").getByText(/^3 \/ /)).toBeVisible();
+});
+
+test("short landscape drawer stays navigable and closes on desktop", async ({page}) => {
+  await page.setViewportSize({width:568,height:320});
+  await page.goto("/kontakt", {waitUntil:"networkidle"});
+  await page.getByRole("button", {name:"Öppna meny"}).tap();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("link",{name:"Begär kostnadsfri offert"})).toBeInViewport();
+  await dialog.getByRole("link",{name:"Kontakt", exact:true}).scrollIntoViewIfNeeded();
+  await expect(dialog.getByRole("link",{name:"Kontakt", exact:true})).toBeInViewport();
+  await page.setViewportSize({width:1100,height:768});
+  await expect(dialog).toBeHidden();
+});
+
+
+test("project filter, area search and FAQ work at 320px", async ({page}) => {
+  await page.setViewportSize({width:320,height:568});
+  await page.goto("/projekt",{waitUntil:"networkidle"});
+  await page.getByRole("button",{name:"Golv"}).tap();
+  await expect(page.locator("main a[href='/projekt/nytt-golv']")).toBeVisible();
+  await expect(page.locator("main a[href='/projekt/altan-arbete']")).toHaveCount(0);
+  await page.goto("/omraden",{waitUntil:"networkidle"});
+  const search = page.getByLabel("Sök på ort eller kommun");
+  await search.fill("lidingo");
+  await expect(page.locator("main a[href='/omraden/lidingo']")).toBeVisible();
+  await page.getByRole("button",{name:"Rensa sökning"}).tap();
+  await search.fill("nacka");
+  await page.locator("main a[href='/omraden/nacka']").tap();
+  const question = page.locator("main button[aria-expanded]").first();
+  await question.tap();
+  await expect(question).toHaveAttribute("aria-expanded","true");
+});
+
+test("customer reviews are readable on a short screen", async ({page},info) => {
+  await page.setViewportSize({width:320,height:568});
+  await page.goto("/",{waitUntil:"networkidle"});
+  await page.getByRole("button",{name:"Visa områdeslistan"}).tap();
+  await expect(page.locator("main a[href='/omraden/nacka']")).toBeVisible();
+  await page.getByRole("button",{name:"Dölj områden"}).tap();
+  await page.getByRole("button",{name:"Nästa omdöme"}).tap();
+  await page.getByRole("button",{name:"Läs omdömen"}).tap();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeInViewport({ratio:0.99});
+  const last = dialog.locator("figure").last();
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport();
+  await dialog.getByRole("button",{name:"Stäng omdömen"}).tap();
+  if (process.env.MOBILE_PREVIEW) {
+    await expect(dialog).toBeHidden();
+    for (const [file, selector] of Object.entries({
+      reviews:"#omdomen", process:"#process-title", areas:"a[href='/omraden'][data-reveal-item]", footer:"footer", offerLinks:"[data-reveal-item][href*=badrumsrenovering]",
+    })) {
+      await page.locator(selector).evaluate(el => el.scrollIntoView({block:"center",behavior:"instant"}));
+      if (file === "offerLinks") await expect(page.locator(selector)).toHaveCSS("opacity","1");
+      await page.screenshot({path:info.outputPath(file+".jpg"),quality:84,animations:"disabled"});
+    }
+  }
+});

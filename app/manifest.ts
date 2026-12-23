@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/?source=pwa",
     scope: "/",
     display: "standalone",
-    orientation: "portrait-primary",
+    orientation: "any",
     lang: "sv",
     dir: "ltr",
     categories: ["business", "productivity"],
@@ -37,7 +37,7 @@ export default function manifest(): MetadataRoute.Manifest {
       {
         name: "Våra tjänster",
         short_name: "Tjänster",
-        description: "Se renovering, ombyggnad och totalentreprenad",
+        description: "Läs om renovering, ombyggnad och totalentreprenad",
         url: "/tjanster?source=shortcut",
       },
     ],

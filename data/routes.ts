@@ -13,7 +13,7 @@ export const routeSeo: RouteSeo[] = [
     primaryQuery: "byggföretag Vega",
     title: "Byggföretag i Stockholm",
     description:
-      "EA Bygg & Detalj AB hjälper privatpersoner och företag med renovering, ombyggnad och totalentreprenad i hela Storstockholm.",
+      "EA Bygg & Detalj renoverar lägenheter och kök, anpassar kontor och bygger altaner i Storstockholm. Vi tar även ansvar för hela bygget som totalentreprenör.",
     h1: "Byggföretag i Stockholm",
     schema: "HomeAndConstructionBusiness",
   },
@@ -22,8 +22,8 @@ export const routeSeo: RouteSeo[] = [
     primaryQuery: "byggtjänster Haninge",
     title: "Tjänster inom renovering och totalentreprenad",
     description:
-      "Se EA Bygg & Detaljs tjänster inom renovering, ombyggnad, snickeri och totalentreprenad. Vi hjälper privatpersoner, föreningar och företag i hela Storstockholm.",
-    h1: "Tjänster inom bygg, renovering och entreprenad",
+      "Se vilka byggtjänster EA Bygg & Detalj erbjuder privatpersoner, bostadsrättsföreningar och företag i Storstockholm, från snickeri till totalentreprenad.",
+    h1: "Bygg och renovering i Stockholm",
     schema: "WebPage",
   },
   {
@@ -31,7 +31,7 @@ export const routeSeo: RouteSeo[] = [
     primaryQuery: "renovering Haninge",
     title: "Renovering och ombyggnad i Stockholm",
     description:
-      "EA Bygg & Detalj utför renovering, ombyggnad och snickeriarbeten för privatpersoner, föreningar och företag i hela Storstockholm, med tydlig dialog från start till mål.",
+      "Renovera lägenheten, ändra planlösningen eller anpassa kontoret. EA Bygg & Detalj planerar arbetet med dig och utför renoveringen i Storstockholm.",
     h1: "Renovering och ombyggnad i Stockholm",
     schema: "Service",
   },
@@ -40,7 +40,7 @@ export const routeSeo: RouteSeo[] = [
     primaryQuery: "totalentreprenad Haninge",
     title: "Totalentreprenad i Stockholm",
     description:
-      "Med totalentreprenad samordnar EA Bygg & Detalj planering, yrkesgrupper, utförande och kvalitetssäkring för byggprojekt.",
+      "Med EA Bygg & Detalj som totalentreprenör i Storstockholm får du en kontaktperson för projektering, byggmöten och uppföljning fram till slutbesiktningen.",
     h1: "Totalentreprenad för byggprojekt i Stockholm",
     schema: "Service",
   },
@@ -49,7 +49,7 @@ export const routeSeo: RouteSeo[] = [
     primaryQuery: "badrumsrenovering Stockholm",
     title: "Badrumsrenovering i Stockholm",
     description:
-      "Badrumsrenovering i Storstockholm med våtrumstätning enligt branschregler, kakel, klinker och inredning. Boka kostnadsfritt platsbesök och få en tydlig offert.",
+      "Planera badrumsrenoveringen med EA Bygg & Detalj i Storstockholm. Vi går igenom planlösning, material och installationer inför en kostnadsfri offert.",
     h1: "Badrumsrenovering i Stockholm",
     schema: "Service",
   },
@@ -58,7 +58,7 @@ export const routeSeo: RouteSeo[] = [
     primaryQuery: "köksrenovering Stockholm",
     title: "Köksrenovering i Stockholm",
     description:
-      "Köksrenovering i Storstockholm med nya skåp, bänkskivor och samordnat el- och VVS-arbete. Boka kostnadsfritt platsbesök och få en tydlig offert och tidsplan.",
+      "Renovera köket i Storstockholm med EA Bygg & Detalj. Vi monterar skåp och bänkskivor och samordnar snickeri, el och VVS utifrån din planlösning.",
     h1: "Köksrenovering i Stockholm",
     schema: "Service",
   },
@@ -67,7 +67,7 @@ export const routeSeo: RouteSeo[] = [
     primaryQuery: "golvläggning Stockholm",
     title: "Golvläggning och parkett i Stockholm",
     description:
-      "Golvläggning av parkett, laminat och klinker i Storstockholm med jämnt underlag, golvsocklingar och snygga övergångar. Boka kostnadsfritt platsbesök och offert.",
+      "EA Bygg & Detalj lägger parkett, laminat och klinker i Storstockholm. Se hur vi förbereder underlaget och passar in golvet vid dörrar och trösklar.",
     h1: "Golvläggning och parkett i Stockholm",
     schema: "Service",
   },
@@ -76,7 +76,7 @@ export const routeSeo: RouteSeo[] = [
     primaryQuery: "bygga altan Stockholm",
     title: "Altan, staket och uteplats i Stockholm",
     description:
-      "Altaner, uteplatser och staket i trä åt villor och radhus i Storstockholm, från underkonstruktion till trädeck med räcken. Boka kostnadsfritt platsbesök.",
+      "Bygg en altan eller ett staket i Storstockholm. EA Bygg & Detalj anpassar trädäck, räcken och trappor efter huset och nivåskillnaderna på tomten.",
     h1: "Altan, staket och uteplats i Stockholm",
     schema: "Service",
   },
@@ -85,7 +85,7 @@ export const routeSeo: RouteSeo[] = [
     primaryQuery: "EA Bygg & Detalj AB",
     title: "Om EA Bygg & Detalj AB",
     description:
-      "Läs om EA Bygg & Detalj AB, ett byggföretag i Stockholm med fokus på kvalitet, service och trygga byggprojekt i hela Storstockholm.",
+      "Lär känna EA Bygg & Detalj i Storstockholm. Se hur vi planerar renoveringar med dig, följer upp arbetet och tar hand om detaljerna som är viktiga för dig.",
     h1: "Om EA Bygg & Detalj AB",
     schema: "AboutPage",
   },
@@ -94,8 +94,8 @@ export const routeSeo: RouteSeo[] = [
     primaryQuery: "kontakta byggfirma Haninge",
     title: "Kontakta EA Bygg & Detalj",
     description:
-      "Kontakta EA Bygg & Detalj AB för offert eller rådgivning inför renovering, ombyggnad eller totalentreprenad i hela Storstockholm. Svar normalt inom ett dygn på vardagar.",
-    h1: "Kontakta EA Bygg & Detalj",
+      "Begär en kostnadsfri offert från EA Bygg & Detalj. Beskriv arbetet, ange ort och bifoga gärna bilder. Vi hör normalt av oss inom ett dygn på vardagar.",
+    h1: "Begär en kostnadsfri offert",
     schema: "ContactPage",
   },
 ];

@@ -2,150 +2,86 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  type CarouselApi,
-} from "@/components/ui/carousel";
-import { cn } from "@/lib/utils";
+import useEmblaCarousel from "embla-carousel-react";
+import { useImageSwipe } from "@/hooks/use-image-swipe";
+import { ArrowLeft, ArrowRight, ArrowsOut, X } from "@phosphor-icons/react";
+import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
-export type CarouselImage = {
-  src: string;
-  alt: string;
-};
+export type CarouselImage = { src: string; alt: string };
 
-type ImageCarouselProps = {
-  images: CarouselImage[];
-  label?: string;
-  autoPlay?: boolean;
-  intervalMs?: number;
-};
-
-export function ImageCarousel({
-  images,
-  label = "Bildkarusell",
-  autoPlay = false,
-  intervalMs = 5000,
-}: ImageCarouselProps) {
-  const [api, setApi] = useState<CarouselApi>();
-  const [thumbnailApi, setThumbnailApi] = useState<CarouselApi>();
-  const [isPaused, setIsPaused] = useState(false);
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  useEffect(() => {
-    if (!api || !autoPlay || isPaused) return;
-
-    const interval = window.setInterval(() => {
-      api.scrollNext();
-    }, intervalMs);
-
-    return () => window.clearInterval(interval);
-  }, [api, autoPlay, intervalMs, isPaused]);
-
+export function ImageCarousel({ images, label }: { images: CarouselImage[]; label: string }) {
+  const multiple = images.length > 1;
+  const [viewport, api] = useEmblaCarousel({ loop: multiple, watchDrag: multiple });
+  const [current, setCurrent] = useState(0);
+  const swipe = useImageSwipe(step => step === 1 ? api?.scrollNext(true) : api?.scrollPrev(true));
   useEffect(() => {
     if (!api) return;
-
-    const onSelect = () => setSelectedIndex(api.selectedScrollSnap());
-    onSelect();
-    api.on("select", onSelect);
-    api.on("reInit", onSelect);
-
-    return () => {
-      api.off("select", onSelect);
-      api.off("reInit", onSelect);
-    };
+    const update = () => setCurrent(api.selectedScrollSnap());
+    api.on("select", update);
+    return () => { api.off("select", update); };
   }, [api]);
 
-  useEffect(() => {
-    thumbnailApi?.scrollTo(selectedIndex);
-  }, [thumbnailApi, selectedIndex]);
+  function navigate(event: React.KeyboardEvent) {
+    if (event.key === "ArrowRight") api?.scrollNext();
+    if (event.key === "ArrowLeft") api?.scrollPrev();
+  }
 
-  const showThumbnailControls = images.length > 3;
+  const controls = multiple && (
+    <div className="flex items-center justify-center gap-2">
+      <button type="button" className="grid size-11 cursor-pointer place-items-center rounded-full border border-current/30 hover:bg-stone-500/20" aria-label="Föregående bild" onClick={() => api?.scrollPrev()}>
+        <ArrowLeft size={20} />
+      </button>
+      <span className="min-w-16 text-center font-mono text-sm" aria-live="polite">{current + 1} / {images.length}</span>
+      <button type="button" className="grid size-11 cursor-pointer place-items-center rounded-full border border-current/30 hover:bg-stone-500/20" aria-label="Nästa bild" onClick={() => api?.scrollNext()}>
+        <ArrowRight size={20} />
+      </button>
+    </div>
+  );
 
   return (
-    <div
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setIsPaused(false);
-        }
-      }}
-    >
-      <Carousel
-        orientation="horizontal"
-        opts={{ loop: true }}
-        setApi={setApi}
-        aria-label={label}
-      >
-        <CarouselContent>
-          {images.map((image) => (
-            <CarouselItem key={image.src}>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
-                />
+    <Dialog>
+      <section aria-label={label} onKeyDown={navigate} className="min-w-0">
+        <div className="relative overflow-hidden rounded-xl bg-stone-200" ref={viewport}>
+          <div className="flex touch-pan-y touch-pinch-zoom">
+            {images.map((image, index) => (
+              <div key={image.src} className="relative aspect-[5/4] min-w-0 shrink-0 basis-full sm:aspect-[3/2] lg:aspect-[5/4]" aria-hidden={current !== index}>
+                <Image {...image} alt={image.alt} fill loading={index === 0 ? "eager" : "lazy"} sizes="(min-width: 1440px) 680px, (min-width: 1024px) 48vw, 90vw" className="object-cover" />
               </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        {images.length > 1 && (
-          <>
-            <CarouselPrevious className="left-3 top-1/2 bg-background/85 backdrop-blur" />
-            <CarouselNext className="right-3 top-1/2 bg-background/85 backdrop-blur" />
-          </>
+            ))}
+          </div>
+          <DialogTrigger aria-label="Visa större bild" className="absolute inset-0 flex touch-pan-y touch-pinch-zoom cursor-zoom-in items-end justify-end p-3 focus-visible:outline-2 focus-visible:-outline-offset-4">
+            <span className="grid size-11 place-items-center rounded-full bg-white text-ink shadow">
+              <ArrowsOut size={21} />
+            </span>
+          </DialogTrigger>
+        </div>
+        {multiple && (
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-3 sm:mt-4 sm:justify-between">
+            <div className="hidden flex-wrap gap-1 sm:flex">
+              {images.map((image, index) => (
+                <button key={image.src} type="button" aria-label={`Visa bild ${index + 1}`} aria-pressed={current === index} onClick={() => api?.scrollTo(index)}
+                  className="size-11 cursor-pointer rounded-lg border-2 border-transparent p-0.5 opacity-60 hover:opacity-100 aria-pressed:border-brand aria-pressed:opacity-100 xl:size-13">
+                  <span className="relative block size-full overflow-hidden rounded">
+                    <Image src={image.src} alt="" sizes="52px" fill className="object-cover" />
+                  </span>
+                </button>
+              ))}
+            </div>
+            {controls}
+          </div>
         )}
-      </Carousel>
-      <Carousel
-        orientation="horizontal"
-        opts={{ align: "start", containScroll: "trimSnaps", dragFree: true }}
-        setApi={setThumbnailApi}
-        className="mt-3"
-        aria-label={`${label} förhandsvisningar`}
-      >
-        <CarouselContent className="-ml-2">
-          {images.map((image, index) => (
-            <CarouselItem key={image.src} className="basis-auto pl-2">
-              <button
-                type="button"
-                aria-label={`Visa bild ${index + 1}`}
-                aria-current={selectedIndex === index ? "true" : undefined}
-                onClick={() => api?.scrollTo(index)}
-                className={cn(
-                  "relative block w-20 overflow-hidden rounded-lg border-2 transition-[border-color,filter,opacity] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 sm:w-24",
-                  selectedIndex === index
-                    ? "border-brand opacity-100"
-                    : "border-transparent grayscale opacity-60 hover:grayscale-0 hover:opacity-90",
-                )}
-              >
-                <span className="relative block aspect-[4/3]">
-                  <Image
-                    src={image.src}
-                    alt=""
-                    fill
-                    sizes="96px"
-                    className="object-cover"
-                  />
-                </span>
-              </button>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        {showThumbnailControls && (
-          <>
-            <CarouselPrevious className="left-1 top-1/2 size-7 bg-background/90 backdrop-blur" />
-            <CarouselNext className="right-1 top-1/2 size-7 bg-background/90 backdrop-blur" />
-          </>
-        )}
-      </Carousel>
-    </div>
+      </section>
+      <DialogContent showCloseButton={false} aria-describedby={undefined} onKeyDown={navigate}
+        className="flex h-dvh max-w-none flex-col gap-2 rounded-none bg-ink px-[max(0.75rem,env(safe-area-inset-left),env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] text-white sm:max-w-none">
+        <div className="flex items-center justify-between gap-3 px-2">
+          <DialogTitle className="min-w-0 wrap-anywhere">{label}</DialogTitle>
+          <DialogClose aria-label="Stäng bildvisaren" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-white/40 hover:bg-white/10"><X size={21} /></DialogClose>
+        </div>
+        <div className="relative min-h-0 flex-1 touch-pan-y touch-pinch-zoom" {...swipe}>
+          <Image src={images[current].src} alt={images[current].alt} fill sizes="100vw" className="object-contain" />
+        </div>
+        {controls}
+      </DialogContent>
+    </Dialog>
   );
 }
