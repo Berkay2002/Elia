@@ -119,6 +119,16 @@ try {
   assert.equal((await submit(multipart([file]))).status, 200);
   assert.match(sent[3].html, /1 bifogad bild</);
   assert.equal(confirmations.length, 4);
+  const plans = sent[3].attachments.find((file) => file.content_id === "ea-plans");
+  assert.ok(plans);
+  assert.equal(plans.content_type, "image/png");
+  const mask = await sharp(Buffer.from(plans.content, "base64"))
+    .extractChannel("alpha").raw().toBuffer({ resolveWithObject: true });
+  const { width, height } = mask.info;
+  for (const corner of [0, width - 1, width * (height - 1), width * height - 1]) {
+    assert.equal(mask.data[corner], 0);
+  }
+  assert.ok(mask.data[Math.floor(height / 2) * width + Math.floor(width / 2)] > 240);
   const skyline = confirmations[0].attachments.find((file) => file.content_id === "ea-stockholm");
   assert.ok(skyline);
   assert.equal(skyline.content_type, "image/png");

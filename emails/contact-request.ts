@@ -16,13 +16,13 @@ async function loadDesign() {
     readFile(path.join(process.cwd(), "emails/contact-request.html"), "utf8"),
     readFile(path.join(process.cwd(), "emails/contact-request.txt"), "utf8"),
     emailLogo(),
-    readFile(path.join(process.cwd(), "public/images/ritning-material.webp")),
+    readFile(path.join(process.cwd(), "emails/ritning.png")),
   ]);
   return {
     html, text,
     images: [
       logo,
-      { filename: "ritning.jpg", contentId: "ea-plans", contentType: "image/jpeg", content: await sharp(plans).resize(370).jpeg({ quality: 89 }).toBuffer() },
+      { filename: "ritning.png", contentId: "ea-plans", contentType: "image/png", content: plans },
     ],
   };
 }
