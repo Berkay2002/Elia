@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CookieSettings } from "@/components/CookieSettings";
 import Link from "next/link";
 import { QuoteLink } from "@/components/QuoteLink";
 import { ArrowUpRight } from "@phosphor-icons/react/ssr";
@@ -84,6 +85,7 @@ export function Footer() {
           <p className="text-xs text-ink-muted">
             {company.address.street}, {company.address.postalCode} {company.address.locality}
           </p>
+          <CookieSettings />
           <a
             href={company.certificationUrl}
             target="_blank"

@@ -34,6 +34,9 @@ for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 }
 for (const route of pages) {
   const html = await fetchText(route);
+  if (!html.includes("Cookieinställningar") || /<script\b[^>]*src="https:\/\/www\.googletagmanager\.com\//.test(html)) {
+    throw new Error(`${route} expected cookie settings and no Google tag before consent`);
+  }
   const h1Count = [...html.matchAll(/<h1[\s>]/g)].length;
   if (h1Count !== 1) {
     throw new Error(`${route} expected one h1, found ${h1Count}`);

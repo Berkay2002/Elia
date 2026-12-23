@@ -1,11 +1,47 @@
 import { test, expect } from "@playwright/test";
 
-test.beforeEach(async ({ context, baseURL }) => {
+test.beforeEach(async ({ context, baseURL }, info) => {
+  if (!info.title.startsWith("cookie choices")) {
+    await context.addInitScript(() => localStorage.setItem("ea-analytics-v1", "no"));
+  }
   // Keep the tests offline except for the local build. Never deliver a real enquiry.
   await context.route("**/*", route => {
     const url = new URL(route.request().url());
     return url.origin === baseURL && url.pathname !== "/api/contact" ? route.continue() : route.abort();
   });
+});
+
+test("cookie choices gate analytics and allow withdrawal", async ({ page, context }, info) => {
+  let loads = 0;
+  await page.route("https://www.googletagmanager.com/**", route => {
+    loads++;
+    return route.fulfill({ contentType: "application/javascript", body: 'document.cookie = "_ga=test; Path=/";' });
+  });
+  await page.goto("/");
+  const settings = page.getByRole("button", { name: "Cookieinställningar" });
+  const deny = page.getByRole("button", { name: "Endast nödvändiga" });
+  await expect(deny).toBeVisible();
+  if (process.env.MOBILE_PREVIEW) await page.screenshot({path: info.outputPath("cookies.jpg")});
+  await deny.tap();
+  await page.reload({waitUntil:"networkidle"});
+  await expect(deny).toBeHidden();
+  expect(loads).toBe(0);
+  await settings.tap();
+  await page.getByRole("button", { name: "Acceptera alla" }).tap();
+  const script = page.locator('head script[src="https://www.googletagmanager.com/gtm.js?id=GTM-MHW46N94"]');
+  await expect(script).toHaveCount(1);
+  await expect.poll(() => page.evaluate(() => document.cookie)).toContain("_ga=test");
+  await page.locator('footer a[href="/om-oss"]:visible').first().tap();
+  await expect(page).toHaveURL(/om-oss$/);
+  expect(loads).toBe(1);
+  await page.reload({ waitUntil:"networkidle" });
+  await expect(script).toHaveCount(1);
+  expect(loads).toBe(2);
+  await settings.tap();
+  await Promise.all([page.waitForEvent("load"), deny.tap()]);
+  await expect(script).toHaveCount(0);
+  expect((await context.cookies()).some(cookie => cookie.name === "_ga")).toBe(false);
+  expect(loads).toBe(2);
 });
 
 test("page widths and mobile controls", async ({ page, request }, info) => {
