@@ -22,6 +22,12 @@ test("cookie choices gate analytics and allow withdrawal", async ({ page, contex
   const deny = page.getByRole("button", { name: "Endast nödvändiga" });
   await expect(deny).toBeVisible();
   if (process.env.MOBILE_PREVIEW) await page.screenshot({path: info.outputPath("cookies.jpg")});
+  await page.getByRole("link", {name: "Läs mer om cookies"}).tap();
+  await expect(page).toHaveURL(/\/cookies$/);
+  await expect(deny).toBeHidden();
+  await expect(page.getByText("_ga_7STCNP3FM8", {exact: true})).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem("ea-analytics-v1"))).toBeNull();
+  await page.getByRole("button", {name: "Välj eller ändra cookies"}).tap();
   await deny.tap();
   await page.reload({waitUntil:"networkidle"});
   await expect(deny).toBeHidden();
