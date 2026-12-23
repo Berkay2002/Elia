@@ -129,7 +129,7 @@ export function ProjectPhotos({ photos, onChange, busy, setBusy, sending }: Prop
           accept={formats.join(",")}
           disabled={busy || full}
           aria-labelledby="photo-label"
-          aria-describedby="photo-hint"
+          aria-describedby="photo-hint photo-privacy"
           className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-default"
           onChange={(event) => {
             const files = Array.from(event.target.files ?? []);

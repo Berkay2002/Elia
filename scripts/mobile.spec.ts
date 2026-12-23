@@ -130,6 +130,18 @@ test("mobile menu to company quote, validation, photos, retry and receipt", asyn
   await page.locator("#name").fill("Test Testsson");
   await page.locator("#email").fill("test@example.com");
   await form.locator('input[type="file"]').setInputFiles("public/images/projects/altan-arbete/04.jpg");
+  for (const suffix of ["#bilder", ""]) {
+    const path = "/integritetspolicy" + suffix;
+    const [policy] = await Promise.all([
+      page.waitForEvent("popup"),
+      form.locator('a[href="' + path + '"]').tap(),
+    ]);
+    await expect(policy).toHaveURL(path);
+    await expect(policy.locator("main #bilder")).toBeVisible();
+    await policy.close();
+    await expect(page.locator("#message")).toHaveValue(message);
+    await expect(form.getByRole("button", {name:"Ta bort bild 1"})).toBeVisible();
+  }
   await form.getByRole("button", {name:"Ta bort bild 1"}).tap();
   let attempts = 0;
   await page.route("**/api/contact", route => {
