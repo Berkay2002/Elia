@@ -85,7 +85,12 @@ export function Footer() {
           <p className="text-xs text-ink-muted">
             {company.address.street}, {company.address.postalCode} {company.address.locality}
           </p>
-          <CookieSettings />
+          <div className="flex flex-wrap items-center gap-x-5">
+            <Link href="/integritetspolicy" className="inline-flex min-h-11 items-center text-sm text-ink-muted underline underline-offset-4 hover:text-white">
+              Integritetspolicy
+            </Link>
+            <CookieSettings />
+          </div>
           <a
             href={company.certificationUrl}
             target="_blank"

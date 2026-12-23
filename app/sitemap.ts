@@ -65,5 +65,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [...core, ...areaIndex, ...areaPages, ...recruitment, ...projectPages,
     { url: buildCanonical("/cookies"), lastModified, changeFrequency: "yearly", priority: 0.3 },
+    { url: buildCanonical("/integritetspolicy"), lastModified, changeFrequency: "yearly", priority: 0.3 },
   ];
 }

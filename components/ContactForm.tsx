@@ -287,6 +287,13 @@ function EnquiryForm({ initialService, audienceKey, onSent }: {
             />
           </div>
           {messageError && <p id="message-error" className="mt-1 text-sm text-destructive">{messageError}</p>}
+          <p id="photo-privacy" className="mt-2 text-sm leading-5 text-stone-600">
+            Undvik personer, dokument och portkoder i bilderna.{" "}
+            <a href="/integritetspolicy#bilder" target="_blank" rel="noopener noreferrer"
+              className="font-medium text-ink underline underline-offset-4">
+              Så hanterar vi bilder<span className="sr-only"> (öppnas i ny flik)</span>
+            </a>
+          </p>
         </div>
 
         <div className="grid min-w-0 gap-3 sm:grid-cols-2 sm:gap-x-4">
@@ -315,6 +322,13 @@ function EnquiryForm({ initialService, audienceKey, onSent }: {
           ))}
         </div>
         <input name="website" tabIndex={-1} autoComplete="off" hidden value={form.website} onChange={update} />
+        <p className="text-sm leading-5 text-stone-600">
+          Vi använder dina uppgifter och eventuella bilder för att bedöma projektet och svara på din förfrågan.{" "}
+          <a href="/integritetspolicy" target="_blank" rel="noopener noreferrer"
+            className="font-medium text-ink underline underline-offset-4">
+            Läs vår integritetspolicy<span className="sr-only"> (öppnas i ny flik)</span>
+          </a>
+        </p>
         <Button type="submit" disabled={preparing || sending} className="h-13 w-full cursor-pointer gap-3 rounded-lg text-base font-semibold">
           {sending ? <>Skickar… <SpinnerGap className="size-5 motion-safe:animate-spin" /></> : <>Skicka förfrågan <ArrowRight className="size-5" /></>}
         </Button>
