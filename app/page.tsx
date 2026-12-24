@@ -4,6 +4,7 @@ import { AreaLinks } from "@/components/AreaLinks";
 import { Faq } from "@/components/Faq";
 import { Hero } from "@/components/Hero";
 import { ProcessStory } from "@/components/ProcessStory";
+import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { ServiceShowcase } from "@/components/ServiceShowcase";
 import { HomeReviews } from "@/components/HomeReviews";
 import { TrustBand } from "@/components/TrustBand";
@@ -43,6 +44,7 @@ export default function HomePage() {
       <Hero title={route.h1} />
       <TrustBand />
       <ServiceShowcase />
+      <ProjectShowcase />
       <ProcessStory />
       <HomeReviews />
       <AreaLinks />
