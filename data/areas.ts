@@ -1,8 +1,10 @@
 export type Area = {
   slug: string;
   name: string;
-  /** Short tagline for cards and meta descriptions. */
-  tagline: string;
+  /** Whole title in search results, without the company name. Keep it under about 60 characters. */
+  title: string;
+  /** Replaces the H1 "Byggföretag i <name>". */
+  heading?: string;
   /** Two or three sentence intro with genuinely local context. */
   intro: string;
   /** Typical projects in this area. */
@@ -18,7 +20,7 @@ export const areas: Area[] = [
   {
     slug: "vega",
     name: "Vega",
-    tagline: "Byggföretag och renovering i Vega",
+    title: "Byggföretag i Vega | Renovering, förvaring och altan",
     intro:
       "I Vega hjälper vi dig att anpassa lägenheten eller radhuset efter hur du bor. Vi bygger bland annat om kök, ordnar förvaring och bygger altaner.",
     highlights: [
@@ -44,7 +46,7 @@ export const areas: Area[] = [
   {
     slug: "haninge",
     name: "Haninge",
-    tagline: "Renovering och totalentreprenad i Haninge kommun",
+    title: "Byggföretag i Haninge | Renovering för villa, BRF och lokal",
     intro:
       "I Haninge renoverar vi bostäder, bygger till villor och anpassar lokaler. Vid större arbeten kan vi samordna hela bygget som totalentreprenör.",
     highlights: [
@@ -70,7 +72,8 @@ export const areas: Area[] = [
   {
     slug: "stockholm",
     name: "Stockholm",
-    tagline: "Byggföretag för renovering och ombyggnad i Stockholms söderort",
+    title: "Renovering i Söderort och Stockholms innerstad",
+    heading: "Renovering och bygg i Söderort och innerstan",
     intro:
       "Vi renoverar lägenheter, bygger om kontor och tar oss an större entreprenader i Stockholm. Många av våra uppdrag finns i Söderort.",
     highlights: [
@@ -96,7 +99,7 @@ export const areas: Area[] = [
   {
     slug: "vasterhaninge",
     name: "Västerhaninge",
-    tagline: "Renovering och byggservice i Västerhaninge",
+    title: "Byggföretag i Västerhaninge | Renovering och tillbyggnad",
     intro:
       "Behöver ni ett rum till eller bättre kontakt med trädgården? I Västerhaninge bygger vi till villor och radhus och hjälper till med altaner och uterum.",
     highlights: [
@@ -122,7 +125,7 @@ export const areas: Area[] = [
   {
     slug: "jordbro",
     name: "Jordbro",
-    tagline: "Byggföretag för renovering i Jordbro",
+    title: "Byggföretag i Jordbro | Renovering av lägenhet och radhus",
     intro:
       "I Jordbro renoverar vi lägenheter och radhus åt boende, föreningar och fastighetsägare. Vi hjälper till med ett enskilt rum eller tar hand om hela ombyggnaden.",
     highlights: [
@@ -148,7 +151,7 @@ export const areas: Area[] = [
   {
     slug: "brandbergen",
     name: "Brandbergen",
-    tagline: "Renovering och ombyggnad i Brandbergen",
+    title: "Byggföretag i Brandbergen | Renovering av kök och badrum",
     intro:
       "I Brandbergen renoverar vi kök och badrum och bygger om lägenheter. Vi börjar med att se vad du vill behålla och vad du vill ha mer plats för.",
     highlights: [
@@ -174,7 +177,7 @@ export const areas: Area[] = [
   {
     slug: "tungelsta",
     name: "Tungelsta",
-    tagline: "Byggföretag och tillbyggnad i Tungelsta",
+    title: "Byggföretag i Tungelsta | Nybygge, tillbyggnad, renovering",
     intro:
       "I Tungelsta hjälper vi dig att bygga nytt, bygga till eller renovera huset. Vi kan samordna hela arbetet från projektering till slutbesiktning.",
     highlights: [
@@ -200,7 +203,7 @@ export const areas: Area[] = [
   {
     slug: "tyreso",
     name: "Tyresö",
-    tagline: "Byggföretag för renovering och tillbyggnad i Tyresö",
+    title: "Byggföretag i Tyresö | Renovering, altan och tillbyggnad",
     intro:
       "I Tyresö bygger vi altaner och uterum och renoverar villor och radhus. Vi hjälper dig även när projektet omfattar både huset och uteplatsen.",
     highlights: [
@@ -226,7 +229,7 @@ export const areas: Area[] = [
   {
     slug: "huddinge",
     name: "Huddinge",
-    tagline: "Renovering och totalentreprenad i Huddinge",
+    title: "Byggföretag i Huddinge | Renovering för villa och BRF",
     intro:
       "I Huddinge hjälper vi villaägare, bostadsrättsföreningar och företag att bygga om. Det kan gälla ett kök i Stuvsta eller flera lägenheter i Flemingsberg.",
     highlights: [
@@ -252,7 +255,7 @@ export const areas: Area[] = [
   {
     slug: "nacka",
     name: "Nacka",
-    tagline: "Byggföretag för renovering och ombyggnad i Nacka",
+    title: "Byggföretag i Nacka | Renovering av lägenhet och villa",
     intro:
       "I Nacka renoverar vi lägenheter och villor och bygger till befintliga hus. I Sickla har vi bland annat renoverat en hel lägenhet med nya golv, målning och snickerier.",
     highlights: [
@@ -278,7 +281,7 @@ export const areas: Area[] = [
   {
     slug: "farsta",
     name: "Farsta",
-    tagline: "Renovering och ombyggnad i Farsta",
+    title: "Byggföretag i Farsta | Renovering och ändrad planlösning",
     intro:
       "Vill du öppna upp mellan kök och vardagsrum eller få mer plats för förvaring? Vi renoverar lägenheter och radhus i Farsta och hjälper till med både planlösning och snickerier.",
     highlights: [
@@ -304,7 +307,7 @@ export const areas: Area[] = [
   {
     slug: "botkyrka",
     name: "Botkyrka",
-    tagline: "Byggföretag för renovering i Botkyrka",
+    title: "Byggföretag i Botkyrka | Renovering av bostad och lokal",
     intro:
       "Vi renoverar bostäder och lokaler i Botkyrka, från enstaka rum till större ombyggnader. Vi tar uppdrag åt privatpersoner, bostadsrättsföreningar och fastighetsägare.",
     highlights: [
@@ -330,7 +333,7 @@ export const areas: Area[] = [
   {
     slug: "nynashamn",
     name: "Nynäshamn",
-    tagline: "Byggföretag och renovering i Nynäshamn",
+    title: "Byggföretag i Nynäshamn | Renovering av villa och fritidshus",
     intro:
       "I Nynäshamn tar vi oss an renoveringar och tillbyggnader av villor och fritidshus. Vi bygger också altaner och staket som passar huset och tomten.",
     highlights: [
@@ -356,7 +359,7 @@ export const areas: Area[] = [
   {
     slug: "solna",
     name: "Solna",
-    tagline: "Byggföretag för renovering och ombyggnad i Solna",
+    title: "Byggföretag i Solna | Renovering av kontor och lägenhet",
     intro:
       "I Solna anpassar vi kontor, renoverar lägenheter och bygger om gemensamma utrymmen. Vi planerar arbetet utifrån vilka delar av lokalen eller huset som behöver vara öppna.",
     highlights: [
@@ -382,7 +385,7 @@ export const areas: Area[] = [
   {
     slug: "sundbyberg",
     name: "Sundbyberg",
-    tagline: "Renovering och ombyggnad i Sundbyberg",
+    title: "Byggföretag i Sundbyberg | Renovering av lägenhet och lokal",
     intro:
       "Vi renoverar lägenheter och bygger om lokaler i Sundbyberg, från de centrala kvarteren till Ursvik. Vi hjälper även föreningar med arbeten som berör flera bostäder.",
     highlights: [
@@ -408,7 +411,7 @@ export const areas: Area[] = [
   {
     slug: "taby",
     name: "Täby",
-    tagline: "Byggföretag för renovering och tillbyggnad i Täby",
+    title: "Byggföretag i Täby | Tillbyggnad och renovering av villa",
     intro:
       "I Täby bygger vi om och till villor och radhus. Vi kan hjälpa dig att få ett extra rum, ett större kök eller en uteplats med direkt utgång från huset.",
     highlights: [
@@ -434,7 +437,7 @@ export const areas: Area[] = [
   {
     slug: "sollentuna",
     name: "Sollentuna",
-    tagline: "Renovering och totalentreprenad i Sollentuna",
+    title: "Byggföretag i Sollentuna | Renovering, golv och tillbyggnad",
     intro:
       "Vi hjälper villaägare, föreningar och företag i Sollentuna med renovering och ombyggnad. Vi tar oss an allt från ett nytt golv i en lägenhet till en tillbyggnad i flera etapper.",
     highlights: [
@@ -460,7 +463,7 @@ export const areas: Area[] = [
   {
     slug: "lidingo",
     name: "Lidingö",
-    tagline: "Byggföretag för renovering och tillbyggnad på Lidingö",
+    title: "Byggföretag på Lidingö | Renovering av villa, vind och tak",
     intro:
       "På Lidingö renoverar vi villor, bygger till och tar vara på outnyttjade ytor. Här har vi bland annat byggt om en vind till sovrum och renoverat ett tak i lertegel.",
     highlights: [
@@ -486,7 +489,7 @@ export const areas: Area[] = [
   {
     slug: "jarfalla",
     name: "Järfälla",
-    tagline: "Renovering och ombyggnad i Järfälla",
+    title: "Byggföretag i Järfälla | Renovering av bostad och kontor",
     intro:
       "I Järfälla hjälper vi privatpersoner och fastighetsägare att renovera bostäder. Vi bygger också om kontor och gemensamma utrymmen åt företag och föreningar.",
     highlights: [

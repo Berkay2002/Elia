@@ -34,9 +34,9 @@ export async function generateMetadata({
   const area = getArea(stad);
   if (!area) return {};
   const name = area.name.toLowerCase();
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     path: `/omraden/${area.slug}`,
-    title: `Byggföretag ${areaPhrase(area)} | Renovering och totalentreprenad`,
+    title: area.title,
     description: area.intro,
     keywords: [
       `byggföretag ${name}`,
@@ -45,6 +45,7 @@ export async function generateMetadata({
       `hantverkare ${name}`,
     ],
   });
+  return { ...metadata, title: { absolute: area.title } };
 }
 
 export default async function AreaPage({ params }: { params: Promise<Params> }) {
@@ -57,7 +58,7 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
       <JsonLd
         data={buildAreaServiceJsonLd({
           name: `Bygg och renovering ${areaPhrase(area)}`,
-          description: area.tagline,
+          description: area.intro,
           path: `/omraden/${area.slug}`,
           areaName: area.name,
         })}
@@ -68,7 +69,7 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
           { name: "Områden", path: "/omraden" },
           { name: area.name, path: `/omraden/${area.slug}` },
         ]}
-        title={`Byggföretag ${areaPhrase(area)}`}
+        title={area.heading ?? `Byggföretag ${areaPhrase(area)}`}
         lead={area.intro}
         visual={
           <section className="rounded-2xl bg-[#1d302d] px-6 py-7 text-white sm:px-10 sm:py-10">

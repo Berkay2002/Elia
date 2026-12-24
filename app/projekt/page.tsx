@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/projekt",
-  title: "Genomförda projekt | Renovering och bygg i Stockholm",
+  title: "Byggprojekt och renoveringar i Stockholm",
   description:
     "Se bilder från EA Bygg & Detaljs arbeten i Storstockholm, bland annat en lägenhetsrenovering i Sickla, en vind på Lidingö och en tillbyggnad på Ingarö.",
   keywords: ["byggprojekt stockholm", "referensprojekt renovering stockholm"],

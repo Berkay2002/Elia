@@ -32,11 +32,17 @@ const pages = new Set(routes);
 for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   pages.add(new URL(url).pathname);
 }
+const titles = new Map();
 for (const route of pages) {
   const html = await fetchText(route);
   if (!html.includes("Cookieinställningar") || /<script\b[^>]*src="https:\/\/www\.googletagmanager\.com\//.test(html)) {
     throw new Error(`${route} expected cookie settings and no Google tag before consent`);
   }
+  const title = html.match(/<title>([^<]*)/)?.[1].replaceAll("&amp;", "&") ?? "";
+  if (!title || title.length > 62 || titles.has(title)) {
+    throw new Error(`${route} needs a unique title of at most 62 characters: "${title}" ${titles.get(title) ?? ""}`);
+  }
+  titles.set(title, route);
   const h1Count = [...html.matchAll(/<h1[\s>]/g)].length;
   if (h1Count !== 1) {
     throw new Error(`${route} expected one h1, found ${h1Count}`);

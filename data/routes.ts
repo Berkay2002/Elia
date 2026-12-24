@@ -10,17 +10,18 @@ export type RouteSeo = {
 export const routeSeo: RouteSeo[] = [
   {
     path: "/",
-    primaryQuery: "byggföretag Vega",
-    title: "Byggföretag i Stockholm",
+    primaryQuery: "byggföretag Stockholm",
+    // The root page does not get the company name from the title template.
+    title: "Byggföretag i Stockholm för renovering | EA Bygg & Detalj",
     description:
-      "EA Bygg & Detalj renoverar lägenheter och kök, anpassar kontor och bygger altaner i Storstockholm. Vi tar även ansvar för hela bygget som totalentreprenör.",
+      "Vi renoverar lägenheter och kök, anpassar kontor och bygger altaner i Storstockholm. Offerten är kostnadsfri och vi svarar normalt inom ett dygn på vardagar.",
     h1: "Byggföretag i Stockholm",
     schema: "HomeAndConstructionBusiness",
   },
   {
     path: "/tjanster",
     primaryQuery: "byggtjänster Haninge",
-    title: "Tjänster inom renovering och totalentreprenad",
+    title: "Byggtjänster och renovering i Stockholm",
     description:
       "Se vilka byggtjänster EA Bygg & Detalj erbjuder privatpersoner, bostadsrättsföreningar och företag i Storstockholm, från snickeri till totalentreprenad.",
     h1: "Bygg och renovering i Stockholm",
@@ -83,7 +84,7 @@ export const routeSeo: RouteSeo[] = [
   {
     path: "/om-oss",
     primaryQuery: "EA Bygg & Detalj AB",
-    title: "Om EA Bygg & Detalj AB",
+    title: "Om oss",
     description:
       "Lär känna EA Bygg & Detalj i Storstockholm. Se hur vi planerar renoveringar med dig, följer upp arbetet och tar hand om detaljerna som är viktiga för dig.",
     h1: "Om EA Bygg & Detalj AB",
@@ -92,7 +93,7 @@ export const routeSeo: RouteSeo[] = [
   {
     path: "/kontakt",
     primaryQuery: "kontakta byggfirma Haninge",
-    title: "Kontakta EA Bygg & Detalj",
+    title: "Kontakt och kostnadsfri offert",
     description:
       "Begär en kostnadsfri offert från EA Bygg & Detalj. Beskriv arbetet, ange ort och bifoga gärna bilder. Vi hör normalt av oss inom ett dygn på vardagar.",
     h1: "Begär en kostnadsfri offert",
