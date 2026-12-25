@@ -140,7 +140,7 @@ export const guides: Guide[] = [
       {
         heading: "Ta reda på om det finns asbest",
         text: [
-          "I hus från 1940 till 1980 kan det finnas asbest i till exempel kakelfix, fog och lim under mattor. Det är farligt att andas in dammet när materialet rivs. Bara ett prov ger säkert svar, så beställ det innan rivningen börjar.",
+          "Om huset byggdes eller renoverades mellan 1940 och 1980 kan det finnas asbest i till exempel kakelfix, fog och lim under mattor. Det gäller alltså även äldre hus. Det är farligt att andas in dammet när materialet rivs. Bara ett prov ger säkert svar, så beställ det innan rivningen börjar.",
         ],
       },
       {
@@ -170,6 +170,12 @@ export const guides: Guide[] = [
         ],
       },
       {
+        heading: "I ditt eget hus",
+        text: [
+          "Nya eller väsentligt ändrade installationer för vatten, avlopp eller ventilation ska anmälas till kommunen. Då får arbetet börja först när du har fått ett startbesked. Ska du flytta dusch eller toalett, fråga kommunen om det gäller dig.",
+        ],
+      },
+      {
         heading: "I en bostadsrätt",
         text: ["Du behöver styrelsens tillstånd om rör eller ventilation ska ändras. Många föreningar vill också se intygen när arbetet är klart."],
         link: { label: "Läs om tillstånd i en bostadsrätt", href: "/guider/renovera-bostadsratt" },
@@ -180,6 +186,7 @@ export const guides: Guide[] = [
       { label: "Boverket: fuktsäkerhet", href: "https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/hygien-halsa-och-miljo/fuktsakerhet/" },
       { label: "Bygghemma: renovering av badrum steg för steg", href: "https://www.bygghemma.se/reportage-och-guider/guide-renovering-av-badrum-steg-for-steg/" },
       asbestos,
+      notification,
       housingAct,
     ],
     localRules: true,
@@ -350,13 +357,13 @@ export const guides: Guide[] = [
         heading: "Om du byter golv",
         text: [
           "Ibland går det att lägga det nya golvet ovanpå det gamla. Det beror på hur jämnt och helt det gamla är, och på om dörrarna fortfarande går att öppna när golvet blir högre.",
-          "Är huset byggt mellan 1940 och 1980 kan det finnas asbest i gamla plastmattor, golvplattor och limmet under dem. Beställ ett prov innan golvet rivs.",
+          "Lades det gamla golvet mellan 1940 och 1980 kan det finnas asbest i plastmattor, golvplattor och limmet under dem. Det gäller även i äldre hus. Beställ ett prov innan golvet rivs.",
           "I en bostadsrätt frågar du föreningen innan du köper golvet. Många har krav på hur mycket stegljud som får höras hos grannen under, och det påverkar både golv och underlag.",
         ],
       },
     ],
     sources: [
-      { label: "Bygghemma, Slipa parkettgolv", href: "https://www.bygghemma.se/reportage-och-guider/slipa-parkettgolv/" },
+      { label: "Bygghemma: slipa parkettgolv", href: "https://www.bygghemma.se/reportage-och-guider/slipa-parkettgolv/" },
       asbestos,
     ],
     checked: "2026-12-25",
