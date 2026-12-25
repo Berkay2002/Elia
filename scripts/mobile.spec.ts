@@ -128,6 +128,10 @@ test("mobile menu to company quote, validation, photos, retry and receipt", asyn
   const message = "Vi vill renovera vår föreningslokal i Haninge.";
   await page.locator("#message").fill(message);
   await page.locator("#name").fill("Test Testsson");
+  await page.locator("#email").fill("test@gmial.com");
+  await page.getByRole("button", {name:"Menade du test@gmail.com?"}).tap();
+  await expect(page.locator("#email")).toHaveValue("test@gmail.com");
+  await expect(page.locator("#phone")).toBeFocused();
   await page.locator("#email").fill("test@example.com");
   await form.locator('input[type="file"]').setInputFiles("public/images/projects/altan-arbete/04.jpg");
   for (const suffix of ["#bilder", ""]) {

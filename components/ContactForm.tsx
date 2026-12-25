@@ -14,6 +14,7 @@ import { ProjectPhotos } from "@/components/ProjectPhotos";
 import { company } from "@/data/company";
 import { audiences, getAudience } from "@/data/audiences";
 import type { Service } from "@/data/services";
+import { correctedEmail } from "@/lib/email-typo";
 import { getContactErrors, MAX_MESSAGE_LENGTH, MIN_MESSAGE_LENGTH } from "@/lib/contact-mail";
 
 const categories = [
@@ -99,6 +100,8 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
   const [preparing, setPreparing] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "error" | "offline" | "photoError">("idle");
   const [showErrors, setShowErrors] = useState(false);
+  const [checkedEmail, setCheckedEmail] = useState("");
+  const suggestion = checkedEmail === form.email && correctedEmail(form.email);
   const touched = useRef(draft !== null);
   const attempt = useRef(draft?.attempt ?? null);
   const inFlight = useRef(false);
@@ -133,6 +136,12 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
   useEffect(() => {
     if (touched.current) draft = { audience, selected, links, form, photos, attempt: attempt.current };
   });
+
+  // Wait for a pause, so that a half-written address is not questioned.
+  useEffect(() => {
+    const pause = setTimeout(() => setCheckedEmail(form.email), 800);
+    return () => clearTimeout(pause);
+  }, [form.email]);
 
   useEffect(() => {
     if (status !== "idle" && status !== "sending") failure.current?.focus();
@@ -347,6 +356,20 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
                 className={`${fieldStyle} mt-1.5 h-12 sm:h-11`}
               />
               {showErrors && errors[name] && <p id={`${name}-error`} className="mt-1 text-sm text-destructive">{errors[name]}</p>}
+              {name === "email" && (
+                <div role="status">
+                  {suggestion && (
+                    <button type="button" className="min-h-11 cursor-pointer text-left text-sm wrap-anywhere"
+                      onClick={() => {
+                        setForm((prev) => ({ ...prev, email: suggestion }));
+                        edited();
+                        formElement.current?.querySelector<HTMLElement>("#phone")?.focus();
+                      }}>
+                      Menade du <span className="font-semibold underline underline-offset-4">{suggestion}</span>?
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           ))}
         </div>
