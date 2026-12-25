@@ -7,7 +7,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import {
   buildLocalBusinessJsonLd,
-  buildOrganizationJsonLd,
   buildWebSiteJsonLd,
 } from "@/lib/seo";
 import "./globals.css";
@@ -63,7 +62,6 @@ export default function RootLayout({
       className={`${geist.variable} ${geistMono.variable} ${display.variable}`}
     >
       <body className="font-sans antialiased">
-        <JsonLd data={buildOrganizationJsonLd()} />
         <JsonLd data={buildWebSiteJsonLd()} />
         <JsonLd data={buildLocalBusinessJsonLd()} />
         <div data-scroll-sentinel aria-hidden className="absolute top-0 h-px w-full" />
