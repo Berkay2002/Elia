@@ -362,6 +362,50 @@ export const guides: Guide[] = [
     services: ["renovering-ombyggnad", "totalentreprenad"],
     projects: ["parkett-och-golvsockling", "altan-arbete"],
   },
+  {
+    slug: "slipa-eller-byta-golv",
+    title: "Slipa eller byta golv?",
+    description:
+      "Tjockleken på träet avgör om ett slitet parkettgolv går att slipa. Se hur du mäter, när golvet behöver bytas och vad du bör fråga föreningen om.",
+    h1: "Slipa eller byta golv?",
+    lead: "Ett slitet trägolv går ofta att slipa. Mät träskiktet och titta efter skador, så vet du om det räcker eller om golvet behöver bytas.",
+    image: { src: "/images/projects/nytt-golv/07.jpg", alt: "Möblerat vardagsrum med ljust trägolv, soffa och fönster mot balkongen" },
+    sections: [
+      {
+        heading: "Mät träskiktet",
+        text: [
+          "Parkett består oftast av flera lager, och det är bara det översta som går att slipa. Du ser det från sidan vid en tröskel, runt ett rör eller bakom en golvsockel. Mät på flera ställen.",
+        ],
+        facts: [
+          { title: "Under 1 millimeter", text: "Golvet går inte att slipa." },
+          { title: "1 till 2,5 millimeter", text: "Låt en golvslipare bedöma golvet först." },
+          { title: "Över 2,5 millimeter", text: "Det går normalt bra, om golvet är helt och tillverkaren inte avråder." },
+          { title: "Massivt trä", text: "Här är det bara träet ovanför sponten, skarven mellan brädorna, som går att slipa." },
+          { title: "Laminat", text: "Laminat går inte att slipa. När ytan är sliten byter du golvet." },
+        ],
+      },
+      {
+        heading: "När golvet behöver ses över",
+        text: ["Slipning tar bort repor och gammal lack, men lagar inte det som är fel under ytan. Låt någon titta på golvet om:"],
+        list: [
+          "det har fuktskador eller brädorna har blivit skålformade",
+          "det sviktar när du går på det",
+          "flera stavar eller brädor har lossnat.",
+        ],
+      },
+      {
+        heading: "Om du byter golv",
+        text: [
+          "Ibland går det att lägga det nya golvet ovanpå det gamla. Det beror på hur jämnt och helt det gamla är, och på om dörrarna fortfarande går att öppna när golvet blir högre.",
+          "I en bostadsrätt frågar du föreningen innan du köper golvet. Många har krav på hur mycket stegljud som får höras hos grannen under, och det påverkar både golv och underlag.",
+        ],
+      },
+    ],
+    sources: [{ label: "Bygghemma, Slipa parkettgolv", href: "https://www.bygghemma.se/reportage-och-guider/slipa-parkettgolv/" }],
+    checked: "2026-12-25",
+    services: ["golvlaggning"],
+    projects: ["nytt-golv", "parkett-och-golvsockling"],
+  },
 ];
 
 export function getGuide(slug: string) {

@@ -68,6 +68,7 @@
 - [Ta bort en vägg](https://www.eabyggdetalj.se/guider/ta-bort-vagg): Hur man tar reda på om en vägg är bärande och när arbetet kräver anmälan eller styrelsens tillstånd.
 - [Inreda vinden](https://www.eabyggdetalj.se/guider/inreda-vind): Ståhöjd, takstolar, fukt, takfönster och anmälan, med ett vindsprojekt på Lidingö som exempel.
 - [Jämföra offerter](https://www.eabyggdetalj.se/guider/jamfora-offerter): Vad som bör stå i en offert, vad fast och ungefärligt pris betyder och när tillägg får tas ut enligt konsumenttjänstlagen.
+- [Slipa eller byta golv](https://www.eabyggdetalj.se/guider/slipa-eller-byta-golv): Hur tjockt träskiktet måste vara för att ett parkettgolv ska gå att slipa och när golvet behöver bytas.
 
 ## Övrigt
 - [Om oss](https://www.eabyggdetalj.se/om-oss): Hur företaget tar vara på kundens önskemål och följer upp arbetet med byggmöten och besiktningar.

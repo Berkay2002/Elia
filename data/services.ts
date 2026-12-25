@@ -17,6 +17,7 @@ export type Service = {
 const quoteGuide = { label: "Jämföra offerter", href: "/guider/jamfora-offerter" };
 const permitGuide = { label: "Bygglov för altan, plank och tillbyggnad", href: "/guider/bygglov-altan-plank-tillbyggnad" };
 const wallGuide = { label: "Ta bort en vägg", href: "/guider/ta-bort-vagg" };
+const floorGuide = { label: "Slipa eller byta golv", href: "/guider/slipa-eller-byta-golv" };
 const cooperativeGuide = { label: "Renovera i bostadsrätt", href: "/guider/renovera-bostadsratt" };
 
 export const services: Service[] = [
@@ -202,6 +203,7 @@ export const services: Service[] = [
         question: "Måste det gamla golvet bort först?",
         answer:
           "Ibland går det att lägga ett nytt golv ovanpå det gamla. Vi bedömer skicket på det befintliga golvet och kontrollerar att dörrarna får plats att öppnas.",
+        link: floorGuide,
       },
       {
         question: "Får jag lägga vilket golv som helst i en bostadsrätt?",
