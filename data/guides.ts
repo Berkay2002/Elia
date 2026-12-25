@@ -13,6 +13,7 @@ export type Guide = {
     text?: string[];
     facts?: Array<{ title: string; text: string }>;
     list?: string[];
+    link?: { label: string; href: string };
   }>;
   /** Every rule in the guide must be found in one of these. */
   sources: Array<{ label: string; href: string }>;
@@ -202,13 +203,15 @@ export const guides: Guide[] = [
       {
         heading: "I en bostadsrätt",
         text: [
-          "Styrelsen måste ge tillstånd till ingrepp i en bärande konstruktion. Räkna med att den vill se en konstruktörs beräkning. Arbetet kan också behöva anmälas till kommunen.",
+          "Är väggen bärande måste styrelsen ge tillstånd. Räkna med att den vill se en konstruktörs beräkning. Arbetet kan också behöva anmälas till kommunen.",
+          "En vägg som inte bär något får du ofta ta bort utan tillstånd. Du behöver ändå tillstånd om rör eller ventilation ska ändras, om brandskyddet påverkas eller om lägenheten förändras väsentligt. Fråga därför styrelsen innan du river.",
         ],
+        link: { label: "Läs om tillstånd i en bostadsrätt", href: "/guider/renovera-bostadsratt" },
       },
       {
-        heading: "Det som syns först efteråt",
+        heading: "Planera resten av rummet",
         list: [
-          "El, rör och ventilation i väggen behöver flyttas. I en bostadsrätt kräver nya eller ändrade rör tillstånd.",
+          "Finns det el, rör eller ventilation i väggen måste det flyttas.",
           "Golvet får ett hål där väggen stod. Ska samma golv löpa genom båda rummen är det enklast att byta det samtidigt.",
           "Bestäm var uttag och lampor ska sitta innan väggar och tak lagas och målas.",
         ],
@@ -289,6 +292,8 @@ export const guides: Guide[] = [
     sources: [
       { label: "Boverket: ingrepp i husets bärande delar", href: `${boverket}/ingrepp-i-husets-barande-delar/` },
       { label: "Boverket: anmälningsplikt", href: "https://www.boverket.se/sv/PBL-kunskapsbanken/lov--byggande/anmalningsplikt/anmalan" },
+      { label: "Boverket: när inredning kräver bygglov", href: "https://www.boverket.se/sv/PBL-kunskapsbanken/lov--byggande/anmalningsplikt/bygglovbefriade-atgarder/inreda-ytterligare-en-bostad/" },
+      { label: "Boverket: utrymning via fönster", href: "https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/brandskydd/utrymning/antal-utrymningsvagar/" },
     ],
     checked: "2026-12-25",
     services: ["renovering-ombyggnad", "golvlaggning"],

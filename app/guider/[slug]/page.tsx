@@ -54,7 +54,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
       />
 
       <article className="site-width divide-y divide-stone-200">
-        {guide.sections.map(({ heading, text, facts, list }) => (
+        {guide.sections.map(({ heading, text, facts, list, link }) => (
           <section key={heading} className="grid gap-4 py-9 sm:py-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
             <h2 className="font-display text-2xl leading-tight font-bold tracking-tight text-balance sm:text-3xl">{heading}</h2>
             <div className="max-w-2xl leading-relaxed text-stone-700 sm:text-lg">
@@ -74,6 +74,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
                   {list.map((item) => <li key={item} className="pl-1">{item}</li>)}
                 </ul>
               )}
+              {link && <Link className="text-link mt-2 underline" href={link.href}>{link.label}</Link>}
             </div>
           </section>
         ))}
@@ -98,7 +99,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
           </div>
         </section>
       </article>
-      <RelatedProjects projects={guide.projects.map((slug) => getProject(slug)!)} heading="Projekt vi genomfört" />
+      <RelatedProjects projects={guide.projects.map((slug) => getProject(slug)!)} heading="Projekt vi genomfört" avoidImage={guide.image.src} />
       <CtaBand />
     </main>
   );
