@@ -90,9 +90,20 @@ export const areas: Area[] = [
       "När huset är i bruk planerar vi in leveranser och rivning med hänsyn till boende och verksamheter. Vi går igenom vilka tider som fungerar och vilka ytor som måste vara tillgängliga under arbetet.",
     faqs: [
       {
-        question: "Tar ni uppdrag i innerstan?",
+        question: "Var i Stockholm arbetar ni?",
         answer:
-          "Ja, vi tar även uppdrag i centrala Stockholm. Ange adress och våningsplan och berätta gärna om det finns hiss och var vi kan lasta av material.",
+          "Vi tar uppdrag i hela staden: i innerstan, i Söderort som Enskede, Älvsjö och Hägersten och i Västerort som Bromma, Vällingby och Kista.",
+      },
+      {
+        question: "Vad behöver ni veta om en lägenhet i innerstan?",
+        answer:
+          "Ange adress och våningsplan och berätta om det finns hiss och var det går att lasta av material. Fråga också föreningen vilka tider det är tillåtet att arbeta i huset.",
+      },
+      {
+        question: "Måste föreningen godkänna renoveringen?",
+        answer:
+          "Ja, om arbetet rör en bärande vägg, ledningar för vatten, avlopp eller värme, ventilationen eller något annat som förändrar lägenheten väsentligt. Du söker tillståndet hos styrelsen innan vi börjar.",
+        link: { label: "Renovera i bostadsrätt", href: "/guider/renovera-bostadsratt" },
       },
       {
         question: "Vem söker bygglov vid totalentreprenad?",
@@ -268,7 +279,7 @@ export const areas: Area[] = [
     name: "Nacka",
     title: "Byggföretag i Nacka | Renovering av lägenhet och villa",
     intro:
-      "I Nacka renoverar vi lägenheter och villor och bygger till hus. I Sickla har vi renoverat en hel lägenhet med nya golv, målning och snickerier.",
+      "I Nacka renoverar vi lägenheter och bygger till villor. I Sickla har vi renoverat en hel lägenhet med nya golv, målning och snickerier.",
     highlights: [
       "Renovering av villor och lägenheter",
       "Tillbyggnad och fasadarbete",
