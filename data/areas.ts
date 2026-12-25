@@ -9,6 +9,8 @@ export type Area = {
   intro: string;
   /** Typical projects in this area. */
   highlights: string[];
+  /** Work elsewhere that suits this page. Shown after the projects we have done in the area. */
+  projects?: string[];
   /** Local housing context that differentiates the page. */
   context: string;
   /** Area-specific FAQ. Feeds on-page content and FAQPage schema. */
@@ -28,6 +30,7 @@ export const areas: Area[] = [
       "Altaner och uteplatser",
       "Köks- och badrumsrenovering",
     ],
+    projects: ["vind-till-sovrum-lidingo", "altan-arbete", "nytt-golv"],
     context:
       "Även i en ny bostad kan hallen bli trång eller köket sakna arbetsyta. Visa oss var det tar stopp i vardagen. Vi mäter på plats och går igenom vad som går att ändra med befintliga väggar och skåp kvar.",
     faqs: [
@@ -54,6 +57,7 @@ export const areas: Area[] = [
       "Totalentreprenad för till- och påbyggnad",
       "Köks- och badrumsrenovering i villa och radhus",
     ],
+    projects: ["tillbyggnad-ingaro", "lagenhetsrenovering-sickla", "altan-arbete"],
     context:
       "En förening som ska renovera flera trapphus behöver ett annat underlag än den som vill bygga om ett kök. Vi går igenom vilka ytor som berörs, när de kan vara tillgängliga och vilka beslut som behövs inför byggstart.",
     faqs: [
@@ -81,6 +85,7 @@ export const areas: Area[] = [
       "Anpassning av kontor och lokaler",
       "Totalentreprenad vid ombyggnad",
     ],
+    projects: ["lagenhetsrenovering-sickla", "nytt-golv", "aterstallning-fuktskada"],
     context:
       "När huset är i bruk planerar vi in leveranser och rivning med hänsyn till boende och verksamheter. Vi går igenom vilka tider som fungerar och vilka ytor som måste vara tillgängliga under arbetet.",
     faqs: [
@@ -107,6 +112,7 @@ export const areas: Area[] = [
       "Köks- och badrumsrenovering",
       "Uterum, altan och fasadarbete",
     ],
+    projects: ["tillbyggnad-ingaro", "altan-arbete", "altan-och-staket-vaxholm"],
     context:
       "Vid en tillbyggnad börjar vi med övergången mellan huset och den nya delen. Var ska öppningen sitta? Hur ska golven mötas? De svaren hjälper oss att planera arbetet innan vi börjar bygga.",
     faqs: [
@@ -133,6 +139,7 @@ export const areas: Area[] = [
       "Köksrenovering i lägenheter och radhus",
       "Ändrad planlösning",
     ],
+    projects: ["lagenhetsrenovering-sickla", "parkett-och-golvsockling", "aterstallning-fuktskada"],
     context:
       "Om kök och badrum ska renoveras samtidigt behöver vi veta när bostaden ska användas. Vi planerar i vilken ordning rummen ska bli klara och går igenom när vatten och el behöver stängas av.",
     faqs: [
@@ -159,6 +166,7 @@ export const areas: Area[] = [
       "Renovering av bostadsrätter",
       "Snickeri och inredningsdetaljer",
     ],
+    projects: ["lagenhetsrenovering-sickla", "nytt-golv", "golvlaggning-tragolv"],
     context:
       "I ett mindre kök kan en flyttad skåprad ge mer arbetsyta utan att väggarna behöver flyttas. Vi tittar på hur dörrar och lådor öppnas och var det behövs fri passage när flera använder köket.",
     faqs: [
@@ -185,6 +193,7 @@ export const areas: Area[] = [
       "Uterum, altan och fasad",
       "Köks- och badrumsrenovering",
     ],
+    projects: ["tillbyggnad-ingaro", "takrenovering-lidingo", "altan-arbete"],
     context:
       "Om du vill bygga både ett uterum och en altan är det bra att planera dem tillsammans. Då kan vi anpassa trappan, golvhöjden och dörröppningen efter hur du vill röra dig mellan huset och trädgården.",
     faqs: [
@@ -211,6 +220,7 @@ export const areas: Area[] = [
       "Köks- och badrumsrenovering",
       "Totalentreprenad för villaprojekt",
     ],
+    projects: ["altan-arbete", "tillbyggnad-ingaro", "staket-vaxholm"],
     context:
       "En uteplats ska fungera från köksdörren ända ut i trädgården. Visa oss var du vill få plats med matbordet och var du brukar gå. Då kan vi placera trappor och räcken så att det finns plats att passera.",
     faqs: [
@@ -237,6 +247,7 @@ export const areas: Area[] = [
       "Stambyte och badrumsrenovering",
       "Totalentreprenad och ombyggnad",
     ],
+    projects: ["lagenhetsrenovering-sickla", "takrenovering-lidingo", "parkett-och-golvsockling"],
     context:
       "När flera hushåll berörs av samma renovering behöver styrelsen veta när vi behöver komma in i varje lägenhet. Vi går igenom ordningen på arbetet och vilka besked de boende behöver inför varje etapp.",
     faqs: [
@@ -263,6 +274,7 @@ export const areas: Area[] = [
       "Tillbyggnad och fasadarbete",
       "Golv, lister och platsbyggda snickerier",
     ],
+    projects: ["tillbyggnad-ingaro"],
     context:
       "I lägenheten i Sickla skulle alla rum få nya ytskikt. Vi planerade rivning, målning och golvläggning i samma projekt och passade in snickerierna mot de nya ytorna. Längre ner kan du se bilder från arbetet.",
     faqs: [
@@ -289,6 +301,7 @@ export const areas: Area[] = [
       "Renovering av bostadsrätter",
       "Ombyggnad och anpassning av ytor",
     ],
+    projects: ["vind-till-sovrum-lidingo", "lagenhetsrenovering-sickla", "nytt-golv"],
     context:
       "Innan vi ändrar en öppning går vi igenom hur rummen ska möbleras. Det kan vara viktigt att få plats med ett högskåp på ena sidan och en bokhylla på den andra. Då behöver vi känna till båda måtten från början.",
     faqs: [
@@ -315,6 +328,7 @@ export const areas: Area[] = [
       "Stambyte och badrumsrenovering",
       "Ombyggnad och tillbyggnad",
     ],
+    projects: ["lagenhetsrenovering-sickla", "tillbyggnad-ingaro", "golvlaggning-tragolv"],
     context:
       "Om flera rum eller lägenheter ska renoveras kan vi planera arbetet i etapper. Berätta vilka delar som behöver vara i bruk under tiden och om det finns ett datum då någon ska flytta in.",
     faqs: [
@@ -341,6 +355,7 @@ export const areas: Area[] = [
       "Tillbyggnad, altan och fasad",
       "Köks- och badrumsrenovering",
     ],
+    projects: ["altan-och-staket-vaxholm", "tillbyggnad-ingaro", "staket-vaxholm"],
     context:
       "Om du bor på annan ort delar vi upp planeringen i det som går att diskutera utifrån bilder och det vi behöver se på plats. Vi kommer överens om tillträde och hur vi håller kontakten medan arbetet pågår.",
     faqs: [
@@ -367,6 +382,7 @@ export const areas: Area[] = [
       "Köks- och badrumsrenovering",
       "Ombyggnad för föreningar och fastighetsägare",
     ],
+    projects: ["lagenhetsrenovering-sickla", "parkett-och-golvsockling", "vind-till-sovrum-lidingo"],
     context:
       "När ett kontor ska få nya mötesrum behöver vi veta var människor rör sig och vilka arbetsplatser som ska vara kvar. Vi går igenom förslaget med er innan vi sätter upp väggar eller ändrar dörröppningar.",
     faqs: [
@@ -393,6 +409,7 @@ export const areas: Area[] = [
       "Lägenhetsrenovering i bostadsrätter",
       "Ombyggnad och anpassning av ytor",
     ],
+    projects: ["nytt-golv", "lagenhetsrenovering-sickla", "golvlaggning-tragolv"],
     context:
       "Vid en lägenhetsrenovering är det bra att tidigt gå igenom hiss, trapphus och plats för leveranser. Det påverkar hur vi får in allt från långa golvbrädor till en hel bänkskiva.",
     faqs: [
@@ -419,6 +436,7 @@ export const areas: Area[] = [
       "Köks- och badrumsrenovering",
       "Totalentreprenad för villaprojekt",
     ],
+    projects: ["altan-och-staket-vaxholm", "tillbyggnad-ingaro", "takrenovering-lidingo"],
     context:
       "För att få ett rum till kan det ibland räcka att ändra planlösningen. Vi tittar på hur du använder huset i dag och vad en ombyggnad respektive en tillbyggnad skulle innebära.",
     faqs: [
@@ -445,6 +463,7 @@ export const areas: Area[] = [
       "Tillbyggnad och fasadarbete",
       "Köks- och badrumsrenovering",
     ],
+    projects: ["nytt-golv", "takrenovering-lidingo", "tillbyggnad-ingaro"],
     context:
       "När delar av huset ska vara kvar behöver gammalt och nytt mötas på ett genomtänkt sätt. Vi jämför till exempel höjden på golven, bredden på listerna och hur dörrarna öppnas mellan rummen.",
     faqs: [
@@ -497,6 +516,7 @@ export const areas: Area[] = [
       "Stambyte och badrumsrenovering",
       "Ombyggnad och tillbyggnad",
     ],
+    projects: ["lagenhetsrenovering-sickla", "parkett-och-golvsockling", "aterstallning-fuktskada"],
     context:
       "Behöver en lägenhet bli klar mellan utflyttning och inflyttning? Ange när den blir tillgänglig och vilket datum den behöver vara klar. Då kan vi se vilka arbeten som ryms inom tiden och vilka material som behöver beställas först.",
     faqs: [
@@ -554,6 +574,7 @@ export const areas: Area[] = [
       "Altan, trappor och staket",
       "Köks- och badrumsrenovering",
     ],
+    projects: ["altan-och-staket-vaxholm"],
     context:
       "Tillbyggnaden på Ingarö står på plintar intill det befintliga huset. Först kom golvbjälklaget på plats, sedan väggarna och taket. På bilderna längre ner ser du hur den nya delen möter den gamla fasaden. Den övergången behöver vara genomtänkt innan bygget börjar.",
     faqs: [
