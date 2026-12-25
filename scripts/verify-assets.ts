@@ -10,7 +10,6 @@ const MIN_BYTES = 1024;
 const allowlist = [
   "byggprocess-kvall.webp",
   "ritning-material.webp",
-  "stockholm-kontakt.webp",
   "storstockholm.webp",
   "snickarhyvel.webp",
   "bathroom.jpg",
