@@ -49,10 +49,38 @@ type Draft = {
 // What the visitor has filled in, kept while they look at other pages. It is gone when the tab closes or reloads.
 let draft: Draft | null = null;
 
+type Failure = "error" | "offline" | "photoError";
+
+// A request on its way and how it went, so that a visitor who leaves the page meanwhile gets to know when they return.
+let delivery: Promise<SubmittedQuote | Failure> | null = null;
+let outcome: SubmittedQuote | Failure | null = null;
+
+async function deliver(
+  body: FormData,
+  quote: Omit<SubmittedQuote, "submittedAt" | "confirmationSent">,
+  onProgress: (percent: number) => void,
+) {
+  try {
+    const { status, answer } = await sendForm("/api/contact", body, onProgress);
+    if (quote.photos.length && (status === 413 || status === 422)) outcome = "photoError";
+    else if (!answer?.id) outcome = "error";
+    else {
+      draft = null;
+      outcome = { ...quote, submittedAt: new Date(), confirmationSent: answer.confirmationSent === true };
+    }
+  } catch {
+    outcome = navigator.onLine ? "error" : "offline";
+  }
+  delivery = null;
+  return outcome;
+}
+
 type OnSent = (receipt: SubmittedQuote) => void;
 
 export function ContactForm({ header, aside }: { header: React.ReactNode; aside: React.ReactNode }) {
-  const [receipt, setReceipt] = useState<SubmittedQuote | null>(null);
+  const [receipt, setReceipt] = useState(() => typeof outcome === "string" ? null : outcome);
+
+  useEffect(() => { outcome = null; }, []);
 
   if (receipt) {
     return <QuoteReceipt quote={receipt} onNew={() => {
@@ -99,17 +127,17 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
   const [form, setForm] = useState(() => draft?.form ?? emptyForm);
   const [photos, setPhotos] = useState(() => draft?.photos ?? []);
   const [preparing, setPreparing] = useState(false);
-  const [status, setStatus] = useState<"idle" | "sending" | "error" | "offline" | "photoError">("idle");
-  const [sent, setSent] = useState(0);
+  const [request, setRequest] = useState(() => delivery);
+  const [failed, setFailed] = useState(() => typeof outcome === "string" ? outcome : null);
+  const [sent, setSent] = useState(100);
   const [showErrors, setShowErrors] = useState(false);
   const [checkedEmail, setCheckedEmail] = useState("");
   const suggestion = checkedEmail === form.email && correctedEmail(form.email);
   const touched = useRef(draft !== null);
   const attempt = useRef(draft?.attempt ?? null);
-  const inFlight = useRef(false);
   const formElement = useRef<HTMLFormElement>(null);
   const failure = useRef<HTMLDivElement>(null);
-  const sending = status === "sending";
+  const sending = request !== null;
 
   const choices = categories.filter(({ slug }) => selected.includes(slug));
   const project = choices.length ? `Projekt: ${choices.map(({ label }) => label).join(", ")}\n\n` : "";
@@ -149,12 +177,25 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
   }, [form.email]);
 
   useEffect(() => {
-    if (status !== "idle" && status !== "sending") failure.current?.focus();
-  }, [status]);
+    if (failed) failure.current?.focus();
+  }, [failed]);
+
+  useEffect(() => {
+    let left = false;
+    void request?.then((result) => {
+      if (left) return;
+      outcome = null;
+      if (typeof result === "string") {
+        setRequest(null);
+        setFailed(result);
+      } else onSent(result);
+    });
+    return () => { left = true; };
+  }, [request, onSent]);
 
   function edited() {
     touched.current = true;
-    if (status !== "idle") setStatus("idle");
+    setFailed(null);
   }
 
   function update(event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
@@ -163,9 +204,9 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
     edited();
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (inFlight.current || preparing) return;
+    if (delivery || preparing) return;
 
     const firstError = Object.keys(errors)[0];
     if (firstError) {
@@ -176,47 +217,28 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
       return;
     }
 
-    inFlight.current = true;
-    setStatus("sending");
-    setSent(0);
-    try {
-      const content = JSON.stringify([prefix, form]);
-      // A retry of the same request keeps its idempotency key.
-      if (attempt.current?.content !== content || attempt.current.photos !== photos) {
-        const id = crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-        attempt.current = { id, content, photos };
-      }
-      const fields = { ...form, message: prefix + form.message.trim(), submissionId: attempt.current.id };
-      const body = new FormData();
-      for (const [key, value] of Object.entries(fields)) body.append(key, value);
-      photos.forEach((photo, i) => body.append("photos", photo, `bild-${i + 1}.jpg`));
-      const { status: code, answer } = await sendForm("/api/contact", body, setSent);
-      if (photos.length && (code === 413 || code === 422)) {
-        setStatus("photoError");
-        return;
-      }
-      if (!answer?.id) {
-        setStatus("error");
-        return;
-      }
-
-      draft = null;
-      onSent({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        message: form.message.trim(),
-        audience: audience.label,
-        services: choices.map(({ label }) => label),
-        photos,
-        submittedAt: new Date(),
-        confirmationSent: answer.confirmationSent === true,
-      });
-    } catch {
-      setStatus(navigator.onLine ? "error" : "offline");
-    } finally {
-      inFlight.current = false;
+    const content = JSON.stringify([prefix, form]);
+    // A retry of the same request keeps its idempotency key.
+    if (attempt.current?.content !== content || attempt.current.photos !== photos) {
+      const id = crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      attempt.current = { id, content, photos };
     }
+    const fields = { ...form, message: prefix + form.message.trim(), submissionId: attempt.current.id };
+    const body = new FormData();
+    for (const [key, value] of Object.entries(fields)) body.append(key, value);
+    photos.forEach((photo, i) => body.append("photos", photo, `bild-${i + 1}.jpg`));
+    setSent(0);
+    setFailed(null);
+    delivery = deliver(body, {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      message: form.message.trim(),
+      audience: audience.label,
+      services: choices.map(({ label }) => label),
+      photos,
+    }, setSent);
+    setRequest(delivery);
   }
 
   function mailWay() {
@@ -395,17 +417,17 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
           {sending ? <>{photos.length > 0 && sent < 100 ? `Skickar bilder ${sent} %` : "Skickar…"} <SpinnerGap className="size-5 motion-safe:animate-spin" /></> : preparing ? "Förbereder bilder…" : "Skicka förfrågan"}
         </Button>
       </fieldset>
-      {status !== "idle" && status !== "sending" ? (
+      {failed ? (
         <div ref={failure} tabIndex={-1} role="alert" className="mt-4 text-sm leading-6">
           <p className="text-destructive">
-            {status === "photoError" ? "Bilderna kunde inte bifogas. Ta bort en bild eller välj andra bilder och försök igen."
-              : status === "offline" ? "Det verkar saknas internet. Texten finns kvar här. Försök igen när internet fungerar, eller ring oss."
+            {failed === "photoError" ? "Bilderna kunde inte bifogas. Ta bort en bild eller välj andra bilder och försök igen."
+              : failed === "offline" ? "Det verkar saknas internet. Texten finns kvar här. Försök igen när internet fungerar, eller ring oss."
               : "Vi kunde inte bekräfta att förfrågan kom fram. Texten finns kvar här. Försök igen, eller kontakta oss direkt."}
           </p>
-          {status !== "photoError" && (
+          {failed !== "photoError" && (
             <p className="mt-1 flex flex-wrap items-center gap-x-6">
               <a className="text-link" href={company.phoneHref}><Phone /> {company.phone}</a>
-              {status === "error" && mailWay()}
+              {failed === "error" && mailWay()}
             </p>
           )}
         </div>

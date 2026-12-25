@@ -216,6 +216,38 @@ test("a started quote keeps the visitor's own choices, not those of links they o
   await expect(form.getByRole("checkbox", {name:"Golv"})).toBeChecked();
 });
 
+test("leaving while a quote is sent still ends with a receipt", async ({page}) => {
+  let answer = () => {};
+  let status = 503;
+  await page.route("**/api/contact", async route => {
+    await new Promise<void>(resolve => { answer = resolve; });
+    await route.fulfill(status === 200 ? {json:{id:"mobile-test", confirmationSent:true}} : {status});
+  });
+  const send = async () => {
+    await page.getByRole("button", {name:"Skicka förfrågan"}).tap();
+    await page.getByRole("link", {name:"EA Bygg & Detalj startsida"}).tap();
+    await expect(page).toHaveURL("/");
+  };
+  await page.goto("/kontakt", {waitUntil:"networkidle"});
+  await page.locator("#message").fill("Vi vill byta golv i hallen i Nacka.");
+  await page.locator("#name").fill("Test Testsson");
+  await page.locator("#email").fill("test@example.com");
+  await send();
+  await page.goBack();
+  await expect(page.getByRole("button", {name:"Skickar"})).toBeDisabled();
+  answer();
+  await expect(page.locator("form#offert").getByRole("alert")).toBeFocused();
+  status = 200;
+  await send();
+  const answered = page.waitForResponse("**/api/contact");
+  answer();
+  await answered;
+  await page.goBack();
+  await expect(page.locator("#receipt-title")).toBeVisible();
+  await page.getByRole("button", {name:"Ny förfrågan"}).tap();
+  await expect(page.locator("#message")).toHaveValue("");
+});
+
 async function holdScripts(page: Page) {
   let release = () => {};
   const ready = new Promise<void>(resolve => { release = resolve; });
