@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactDetails } from "@/components/ContactDetails";
 import { ContactForm } from "@/components/ContactForm";
-import { StarRow } from "@/components/Testimonials";
-import { googleRating } from "@/data/reviews";
+import { FullReviews } from "@/components/FullReviews";
+import { GoogleRatingBadge } from "@/components/Testimonials";
 import { getRoute } from "@/data/routes";
 import { buildMetadata } from "@/lib/seo";
 
@@ -34,13 +33,9 @@ export default function ContactPage() {
             <ContactDetails />
           </div>
           <div className="order-last mt-4 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-start">
-            <Link
-              href="/#omdomen"
-              className="mx-auto flex min-h-11 w-fit flex-wrap items-center justify-center gap-2 text-sm text-stone-700 underline-offset-4 hover:underline lg:mx-0"
-            >
-              <StarRow />
-              {googleRating.value} på Google · {googleRating.count} omdömen
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-x-6 lg:justify-start">
+              <GoogleRatingBadge /><FullReviews current={0} />
+            </div>
             <Image
               src="/images/stockholm-kontakt.webp"
               loading="lazy"

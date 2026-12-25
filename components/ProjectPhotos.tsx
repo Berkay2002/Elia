@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { CheckCircle, ImageSquare, Plus, SpinnerGap, X } from "@phosphor-icons/react";
 import { MAX_PHOTOS, PHOTO_BYTES, PHOTO_EDGE } from "@/lib/contact-photos";
 
@@ -59,6 +59,7 @@ export function ProjectPhotos({ photos, onChange, busy, setBusy, sending }: Prop
   const [error, setError] = useState("");
   const [dragging, setDragging] = useState(false);
   const full = photos.length >= MAX_PHOTOS;
+  const picker = useRef<HTMLInputElement>(null);
 
   async function add(files: File[]) {
     if (busy || sending || !files.length) return;
@@ -84,6 +85,18 @@ export function ProjectPhotos({ photos, onChange, busy, setBusy, sending }: Prop
     setError(errors.join(" "));
     setBusy(false);
   }
+
+  function addPicked(input: HTMLInputElement) {
+    const files = Array.from(input.files ?? []);
+    input.value = "";
+    void add(files);
+  }
+
+  // Keep photos picked before the page's JavaScript had loaded.
+  useLayoutEffect(() => {
+    if (picker.current?.files?.length) addPicked(picker.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <>
@@ -124,6 +137,7 @@ export function ProjectPhotos({ photos, onChange, busy, setBusy, sending }: Prop
           </span>
         </span>
         <input
+          ref={picker}
           type="file"
           multiple
           accept={formats.join(",")}
@@ -131,11 +145,7 @@ export function ProjectPhotos({ photos, onChange, busy, setBusy, sending }: Prop
           aria-labelledby="photo-label"
           aria-describedby="photo-hint photo-privacy"
           className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-default"
-          onChange={(event) => {
-            const files = Array.from(event.target.files ?? []);
-            event.target.value = "";
-            void add(files);
-          }}
+          onChange={(event) => addPicked(event.target)}
         />
       </label>
       {photos.length > 0 && (

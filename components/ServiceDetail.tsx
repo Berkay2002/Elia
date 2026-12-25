@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { QuoteLink } from "@/components/QuoteLink";
 import { RelatedProjects } from "@/components/RelatedProjects";
-import { FullReviews } from "@/components/HomeReviews";
+import { FullReviews } from "@/components/FullReviews";
 import { GoogleRatingBadge } from "@/components/Testimonials";
 import { getProjectsByService } from "@/data/projects";
 import type { Service } from "@/data/services";
