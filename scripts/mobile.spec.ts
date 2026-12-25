@@ -72,7 +72,9 @@ test("page widths and mobile controls", async ({ page, request }, info) => {
         const outside = [...document.querySelectorAll("h1,h2,h3,button,p,blockquote,form,a")].filter(el => {
           const box = el.getBoundingClientRect();
           return box.width > 5 && (box.left < -2 || box.right > root.clientWidth + 2)
-            && !el.closest('[aria-hidden="true"]');
+            && !el.closest('[aria-hidden="true"]')
+            // The previews below a photo are meant to be scrolled sideways.
+            && !el.closest("[data-scroll-row]");
         }).map(el => el.textContent?.slice(0,40));
         return {overflow, clipped, outside};
       });

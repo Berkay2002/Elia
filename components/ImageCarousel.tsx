@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { useImageSwipe } from "@/hooks/use-image-swipe";
 import { ArrowLeft, ArrowRight, ArrowsOut, X } from "@phosphor-icons/react";
@@ -28,16 +28,11 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
 
   const sizes = "(min-width: 1440px) 680px, (min-width: 1024px) 48vw, 90vw";
 
-  const controls = multiple && (
-    <div className="flex items-center justify-center gap-2">
-      <button type="button" className="grid size-11 cursor-pointer place-items-center rounded-full border border-current/30 transition-[background-color,scale] duration-150 ease-(--ease-press) hover:bg-stone-500/20 press" aria-label="Föregående bild" onClick={() => api?.scrollPrev()}>
-        <ArrowLeft size={20} />
-      </button>
-      <span className="min-w-16 text-center font-mono text-sm" aria-live="polite">{current + 1} / {images.length}</span>
-      <button type="button" className="grid size-11 cursor-pointer place-items-center rounded-full border border-current/30 transition-[background-color,scale] duration-150 ease-(--ease-press) hover:bg-stone-500/20 press" aria-label="Nästa bild" onClick={() => api?.scrollNext()}>
-        <ArrowRight size={20} />
-      </button>
-    </div>
+  const arrow = (step: -1 | 1) => (
+    <button type="button" aria-label={step === 1 ? "Nästa bild" : "Föregående bild"} onClick={() => step === 1 ? api?.scrollNext() : api?.scrollPrev()}
+      className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-current/30 transition-[background-color,scale] duration-150 ease-(--ease-press) hover:bg-stone-500/20 press">
+      {step === 1 ? <ArrowRight size={20} /> : <ArrowLeft size={20} />}
+    </button>
   );
 
   return (
@@ -57,21 +52,8 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
             </span>
           </DialogTrigger>
         </div>
-        {multiple && (
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-3 sm:mt-4 sm:justify-between">
-            <div className="hidden flex-wrap gap-1 sm:flex">
-              {images.map((image, index) => (
-                <button key={image.src} type="button" aria-label={`Visa bild ${index + 1}`} aria-pressed={current === index} onClick={() => api?.scrollTo(index)}
-                  className="size-11 cursor-pointer border-2 border-transparent p-0.5 opacity-60 hover:opacity-100 aria-pressed:border-brand aria-pressed:opacity-100 xl:size-13">
-                  <span className="relative block size-full overflow-hidden">
-                    <Image src={image.src} alt="" sizes="52px" fill className="object-cover" />
-                  </span>
-                </button>
-              ))}
-            </div>
-            {controls}
-          </div>
-        )}
+        {multiple && <Previews images={images} current={current} show={(index) => api?.scrollTo(index)} arrow={arrow} />}
+        {multiple && <p className="sr-only" aria-live="polite">{current + 1} / {images.length}</p>}
       </section>
       <DialogContent showCloseButton={false} aria-describedby={undefined} onKeyDown={navigate}
         className="flex h-dvh max-w-none flex-col gap-2 rounded-none bg-ink px-[max(0.75rem,env(safe-area-inset-left),env(safe-area-inset-right))] pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] text-white sm:max-w-none">
@@ -84,8 +66,55 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
           <Image key={`${current}-small`} src={images[current].src} alt="" fill sizes={sizes} loading="eager" className="object-contain" />
           <Image key={current} src={images[current].src} alt={images[current].alt} fill sizes="100vw" loading="eager" className="object-contain" />
         </div>
-        {controls}
+        {multiple && (
+          <div className="flex items-center justify-center gap-2">
+            {arrow(-1)}
+            <span className="min-w-16 text-center text-sm tabular-nums" aria-live="polite">{current + 1} / {images.length}</span>
+            {arrow(1)}
+          </div>
+        )}
       </DialogContent>
     </Dialog>
+  );
+}
+
+/** Small previews below the photo, grey until shown. The arrows appear when the previews do not all fit. */
+function Previews({ images, current, show, arrow }: {
+  images: CarouselImage[];
+  current: number;
+  show: (index: number) => void;
+  arrow: (step: -1 | 1) => React.ReactNode;
+}) {
+  const row = useRef<HTMLDivElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
+  const [overflows, setOverflows] = useState(false);
+
+  useEffect(() => {
+    const observer = new ResizeObserver(() => setOverflows(strip.current!.scrollWidth > row.current!.clientWidth));
+    observer.observe(row.current!);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const preview = strip.current!.children[current] as HTMLElement;
+    strip.current!.scrollTo({
+      left: preview.offsetLeft - (strip.current!.clientWidth - preview.offsetWidth) / 2,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  }, [current, overflows]);
+
+  return (
+    <div ref={row} className="mt-2 flex items-center gap-3 sm:mt-3">
+      <div ref={strip} data-scroll-row className="relative flex min-w-0 flex-1 gap-1.5 overflow-x-auto overscroll-x-contain [scrollbar-width:none] sm:gap-2">
+        {images.map((image, index) => (
+          <button key={image.src} type="button" aria-label={`Visa bild ${index + 1}`} aria-pressed={current === index} onClick={() => show(index)}
+            className="group relative size-14 shrink-0 cursor-pointer bg-stone-200 focus-visible:outline-2 focus-visible:-outline-offset-2 sm:size-16">
+            <Image src={image.src} alt="" sizes="64px" fill
+              className="object-cover opacity-60 grayscale transition-[opacity,filter] duration-200 group-hover:opacity-100 group-aria-pressed:opacity-100 group-aria-pressed:grayscale-0" />
+          </button>
+        ))}
+      </div>
+      {overflows && <div className="flex shrink-0 gap-2">{arrow(-1)}{arrow(1)}</div>}
+    </div>
   );
 }
