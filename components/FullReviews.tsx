@@ -17,12 +17,12 @@ export function FullReviews({ current }: { current: number }) {
 
   return (
     <Dialog>
-      <DialogTrigger className="text-link cursor-pointer whitespace-nowrap max-[360px]:text-xs">
+      <DialogTrigger className="text-link cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4">
         Läs omdömen
       </DialogTrigger>
       <DialogContent
         showCloseButton={false}
-        className="flex max-h-[85dvh] flex-col gap-0 overflow-hidden rounded-2xl p-0 sm:max-w-xl"
+        className="flex max-h-[85dvh] flex-col gap-0 overflow-hidden rounded-lg p-0 sm:max-w-xl"
       >
         <div className="flex items-center justify-between gap-3 border-b px-5 py-5 sm:px-8">
           <div>
@@ -33,7 +33,7 @@ export function FullReviews({ current }: { current: number }) {
               {reviews.length} av {googleRating.count} omdömen på Google
             </DialogDescription>
           </div>
-          <DialogClose aria-label="Stäng omdömen" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-stone-100 hover:bg-stone-200">
+          <DialogClose aria-label="Stäng omdömen" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md hover:bg-stone-100">
             <X size={20} />
           </DialogClose>
         </div>

@@ -8,7 +8,6 @@ import { services } from "../data/services";
 const MIN_BYTES = 1024;
 
 const allowlist = [
-  "byggprocess-kvall.webp",
   "bathroom.jpg",
   "ea-logga-transparant.png",
   "eabyggdetalj.jpeg",
