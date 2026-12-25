@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { getArea } from "@/data/areas";
 import { getProject, getProjectCategoryLabel, projects } from "@/data/projects";
+import { getGuide } from "@/data/guides";
 import { getService } from "@/data/services";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -40,6 +41,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
   const service = project.serviceSlugs.length ? getService(project.serviceSlugs[0]) : undefined;
   const area = project.areaSlug ? getArea(project.areaSlug) : undefined;
+  const guide = project.guideSlug && getGuide(project.guideSlug);
   const categoryLabel = getProjectCategoryLabel(project.category);
   // Related first: same category, then shared service or area. Ties keep
   // data order, so the section stays deterministic.
@@ -90,6 +92,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         <div>
           <h2 className="section-title">Så gick arbetet till</h2>
           {service && <Link className="text-link mt-3" href={`/tjanster/${service.slug}`}>{service.title} <ArrowUpRight /></Link>}
+          {guide && <p><Link className="text-link underline" href={`/guider/${guide.slug}`}>{guide.h1}</Link></p>}
         </div>
         <div className="max-w-2xl space-y-5 leading-relaxed text-stone-700 sm:text-lg">
           {project.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

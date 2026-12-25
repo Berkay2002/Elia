@@ -34,6 +34,7 @@ datafilen.
   location: "Tyresö",
   areaSlug: "tyreso",
   serviceSlugs: ["altan-staket-uteplats"],
+  guideSlug: "bygglov-altan-plank-tillbyggnad",
   summary: "En altan i trä byggdes på en tomt i Tyresö, från underkonstruktion till färdigt trädeck.",
   description: [
     "Stycke ett om utgångsläget och vad kunden ville uppnå.",
