@@ -1,52 +1,59 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactDetails } from "@/components/ContactDetails";
 import { ContactForm } from "@/components/ContactForm";
 import { FullReviews } from "@/components/FullReviews";
-import { GoogleRatingBadge } from "@/components/Testimonials";
+import { JsonLd } from "@/components/JsonLd";
+import { GoogleRatingBadge, pullQuote } from "@/components/Testimonials";
+import { getProject } from "@/data/projects";
+import { reviews } from "@/data/reviews";
 import { getRoute } from "@/data/routes";
-import { buildMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 const route = getRoute("/kontakt");
+const project = getProject("altan-arbete")!;
+const review = reviews[0];
 
 export const metadata: Metadata = buildMetadata(route);
 
 export default function ContactPage() {
   return (
-    <main className="bg-[#f7f5ef]">
-      <div className="site-width grid min-h-[calc(100svh-var(--header-height))] grid-cols-1 content-center gap-4 py-5 sm:gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-x-[min(5vw,5rem)] lg:gap-y-5 lg:py-[clamp(1.5rem,calc(20vh-8rem),5rem)]">
-        <ContactForm>
-          <div className="lg:self-end">
-            <div className="hidden sm:block"><Breadcrumbs
-              items={[
-                { name: "Hem", path: "/" },
-                { name: "Kontakt", path: "/kontakt" },
-              ]}
-            /></div>
-            <h1 className="sm:mt-3 font-display text-[clamp(1.875rem,9.8vw,3.5rem)] leading-[1.04] font-bold tracking-[-0.04em] text-balance lg:mt-6 lg:text-[min(4.7vw,4.125rem)]">
-              {route.h1}
-            </h1>
-            <p className="mt-2 max-w-lg text-base leading-normal text-pretty text-stone-700 sm:text-lg lg:mt-5">
-              Berätta vad du vill göra och var. Vi svarar normalt inom ett dygn på vardagar.
-            </p>
-            <ContactDetails />
-          </div>
-          <div className="order-last mt-4 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-start">
-            <div className="flex flex-wrap items-center justify-center gap-x-6 lg:justify-start">
-              <GoogleRatingBadge /><FullReviews current={0} />
-            </div>
-            <Image
-              src="/images/stockholm-kontakt.webp"
-              loading="lazy"
-              width={2021}
-              height={778}
-              alt=""
-              sizes="(min-width: 1440px) 570px, (min-width: 1024px) 42vw, 90vw"
-              className="mt-6 h-auto w-full contrast-[1.04] mix-blend-multiply"
-            />
-          </div>
-        </ContactForm>
+    <main>
+      <JsonLd data={buildBreadcrumbJsonLd([{ name: "Hem", path: "/" }, { name: "Kontakt", path: route.path }])} />
+      <div className="site-width grid grid-cols-1 gap-y-7 pt-6 pb-14 sm:gap-y-10 sm:pt-10 lg:grid-cols-[1.3fr_1fr] lg:gap-x-[6vw] lg:gap-y-10 lg:pt-10 lg:pb-16">
+        <ContactForm
+          header={
+            <header className="contents">
+              <h1 className="page-title max-lg:-mb-4 max-sm:-mb-3 lg:self-end">{route.h1}</h1>
+              <div className="lg:self-end">
+                <p className="lead">Berätta vad du vill göra och var. Vi svarar normalt inom ett dygn på vardagar.</p>
+                <ContactDetails />
+              </div>
+            </header>
+          }
+          aside={
+            <aside aria-label="Omdömen och utfört arbete" className="grid content-start gap-8 lg:col-start-2 lg:row-start-2 lg:gap-10">
+              <figure className="max-sm:-mx-5">
+                <Image
+                  src={project.gallery[0]}
+                  width={1206}
+                  height={1608}
+                  alt="Trätrappor på en ny altan, kapade runt en sten i marken"
+                  sizes="(min-width: 1440px) 530px, (min-width: 1024px) 38vw, 100vw"
+                  className="aspect-[4/3] w-full object-cover lg:aspect-[5/4]"
+                />
+                <figcaption className="mt-2 text-sm text-stone-600 max-sm:px-5">{project.title}, {project.location} {project.year}</figcaption>
+              </figure>
+              <div>
+                <figure>
+                  <blockquote className="text-lg leading-snug font-medium tracking-tight text-pretty sm:text-xl">”{pullQuote(review.text)}”</blockquote>
+                  <figcaption className="mt-2 text-sm text-stone-600">{review.author}, omdöme på Google</figcaption>
+                </figure>
+                <div className="mt-4 flex flex-wrap items-center gap-x-6"><GoogleRatingBadge /><FullReviews current={0} /></div>
+              </div>
+            </aside>
+          }
+        />
       </div>
     </main>
   );

@@ -5,25 +5,10 @@ import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight } from "@phosphor-icons/react";
 import { FullReviews } from "@/components/FullReviews";
-import { StarRow } from "@/components/Testimonials";
+import { pullQuote, StarRow } from "@/components/Testimonials";
 import { googleRating, reviews } from "@/data/reviews";
 
 export { FullReviews };
-
-// Keep pull quotes verbatim. If Google returns new reviews, fall back to their opening lines.
-const excerpts = [
-  "Vi kände verkligen att de gjorde allt för att renoveringen skulle bli så smidig som möjligt för oss.",
-  "Elia och hans kollega var effektiva, noggranna och trevliga. Rekommenderas verkligen!",
-  "Vi kommer garanterat anlita dem igen när vi även renoverar hemma!",
-  "Super bra kommunikation med deras snickare. Resultatet blev över förväntan",
-];
-
-function pullQuote(text: string) {
-  const match = excerpts.find((excerpt) => text.includes(excerpt));
-  if (match) return /[.!?]$/.test(match) ? match : match + "…";
-  if (text.length <= 110) return text;
-  return text.slice(0, 110).replace(/\s+\S*$/, "") + "…";
-}
 
 const arrowStyle = "grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-white/50 transition-colors hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4";
 

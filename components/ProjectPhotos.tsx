@@ -133,7 +133,7 @@ export function ProjectPhotos({ photos, onChange, busy, setBusy, sending }: Prop
             {busy ? "Förbereder…" : full ? "Bilder bifogade" : dragging ? "Släpp här" : photos.length ? "Lägg till fler" : "Lägg till bilder"}
           </span>
           <span id="photo-hint" className="mt-0.5 block text-xs text-stone-600" role="status">
-            {photos.length ? `${photos.length} av ${MAX_PHOTOS} bilder` : `Valfritt · max ${MAX_PHOTOS}`}
+            {photos.length ? `${photos.length} av ${MAX_PHOTOS} bilder` : `Valfritt, högst ${MAX_PHOTOS}`}
           </span>
         </span>
         <input
