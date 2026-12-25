@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { PhotoCredit } from "@/components/PhotoCredit";
 
 const steps = [
   {
@@ -20,53 +21,38 @@ const steps = [
   },
 ];
 
+const photos = [
+  { src: "/images/projects/lagenhetsrenovering-sickla/03.jpg", alt: "Rum i en lägenhet där tapeten är nedriven och ligger på golvet" },
+  { src: "/images/projects/lagenhetsrenovering-sickla/02.jpg", alt: "Samma lägenhet med vita väggar och nytt ljust trägolv" },
+];
+
 export function ProcessStory() {
   return (
-    <section
-      id="byggprocess"
-      aria-labelledby="process-title"
-      className="scroll-mt-[var(--header-height)] bg-[#f7f5ef]"
-    >
-      <div className="site-width grid grid-cols-[3fr_2fr] items-center gap-x-2 gap-y-5 pt-8 pb-10 sm:gap-x-6 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-8 lg:py-16 xl:gap-x-20 xl:py-20">
-        <h2
-          id="process-title"
-          className="font-display text-[clamp(1.5rem,7.4vw,2.875rem)] leading-[1.08] font-bold tracking-tight text-balance lg:self-end lg:text-[clamp(2rem,3.4vw,3.125rem)]"
-        >
-          Från idé till färdigt bygge
-        </h2>
-        <Image
-          src="/images/ritning-material.webp"
-          width={1254}
-          height={1254}
-          alt=""
-          sizes="(min-width: 1440px) 600px, (min-width: 1024px) 43vw, 36vw"
-          className="h-auto w-full scale-90 contrast-[1.04] mix-blend-multiply lg:col-start-2 lg:row-span-2 lg:row-start-1"
-        />
-        <div className="col-span-2 lg:col-span-1 lg:self-start">
-          <ol className="divide-y divide-stone-300 border-y border-stone-300">
-            {steps.map((step, index) => (
-              <li key={step.title} className="flex items-baseline gap-4 py-4 sm:gap-8 sm:py-5">
-                <span aria-hidden className="font-mono text-sm text-[#866035]">
-                  0{index + 1}
-                </span>
-                <div>
-                  <h3 className="font-display text-xl font-bold tracking-tight sm:text-[1.375rem]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-1 text-[15px] leading-6 text-pretty text-stone-600 sm:text-base">
-                    {step.body}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <Link
-            href="/kontakt"
-            className="text-link mt-5"
-          >
-            Be om ett platsbesök
-          </Link>
+    <section id="byggprocess" aria-labelledby="process-title" className="site-width section-pad scroll-mt-[var(--header-height)] lg:grid lg:grid-cols-2 lg:gap-x-[6vw]">
+      <h2 id="process-title" className="section-title">Från idé till färdigt bygge</h2>
+      <div className="mt-6 lg:col-start-1 lg:row-start-2 lg:mt-9">
+        <div className="grid grid-cols-2 gap-2 lg:gap-3">
+          {photos.map(({ src, alt }) => (
+            <div key={src} className="relative aspect-[3/4] bg-stone-200">
+              <Image src={src} alt={alt} fill sizes="(min-width: 1440px) 300px, (min-width: 1024px) 21vw, 45vw" className="object-cover" />
+            </div>
+          ))}
         </div>
+        <PhotoCredit slug="lagenhetsrenovering-sickla" />
+      </div>
+      <div className="mt-6 lg:col-start-2 lg:row-start-2 lg:mt-9">
+        <ol className="divide-y divide-stone-300 border-t border-stone-300">
+          {steps.map((step, index) => (
+            <li key={step.title} className="grid grid-cols-[1.75rem_1fr] items-baseline py-4 sm:grid-cols-[3rem_1fr] sm:py-5">
+              <span aria-hidden className="font-display text-xl font-bold">{index + 1}</span>
+              <div>
+                <h3 className="font-display text-xl font-bold tracking-tight sm:text-[1.375rem]">{step.title}</h3>
+                <p className="mt-1 text-[15px] leading-6 text-pretty text-stone-600 sm:text-base">{step.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <Link href="/kontakt" className="text-link mt-3">Be om ett kostnadsfritt platsbesök</Link>
       </div>
     </section>
   );
