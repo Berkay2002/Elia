@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
@@ -91,7 +92,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
             </p>
             <ul className="mt-2">
               {guide.sources.map(({ label, href }) => (
-                <li key={href}><a className="inline-flex min-h-11 items-center underline underline-offset-4" href={href}>{label}</a></li>
+                <li key={href}><a className="inline-flex min-h-11 items-center gap-1.5 underline underline-offset-4" href={href}>{label} <ArrowUpRight className="size-4 shrink-0" /></a></li>
               ))}
             </ul>
           </div>
