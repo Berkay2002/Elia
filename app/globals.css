@@ -229,6 +229,22 @@ img {
 .menu-icon.is-open > span:nth-child(2) { transform: scaleX(0); opacity: 0; }
 .menu-icon.is-open > span:last-child { transform: translateY(0) rotate(-45deg); }
 
+/* High contrast in Windows removes background colours. Show in another way what they told. */
+@media (forced-colors: active) {
+  .action-link {
+    border: 1px solid;
+  }
+
+  .filter-button:is([aria-pressed="true"], [aria-current="page"]) {
+    text-decoration: underline;
+  }
+
+  .menu-icon > span {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mobile-nav-sheet[data-state] {
     animation: none;

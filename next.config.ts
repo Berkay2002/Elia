@@ -25,6 +25,11 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["@phosphor-icons/react"],
   },
+  turbopack: {
+    rules: {
+      "**/@phosphor-icons/react/dist/defs/*.js": { loaders: ["./scripts/icon-weights.js"] },
+    },
+  },
   async redirects() {
     return [
       {

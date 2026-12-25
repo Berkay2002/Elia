@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
-import { CheckCircle, ImageSquare, Plus, SpinnerGap, X } from "@phosphor-icons/react";
+import { CheckCircle, ImageSquare, SpinnerGap, X } from "@phosphor-icons/react";
 import { MAX_PHOTOS, PHOTO_BYTES, PHOTO_EDGE } from "@/lib/contact-photos";
 
 const formats = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
@@ -101,7 +101,7 @@ export function ProjectPhotos({ photos, onChange, busy, setBusy, sending }: Prop
   return (
     <>
       <label
-        className={`group relative flex min-h-18 items-center justify-center gap-4 rounded-xl border border-dashed p-2.5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 @min-[24rem]:flex-col @min-[24rem]:gap-2 @min-[24rem]:text-center ${
+        className={`relative flex min-h-18 items-center justify-center gap-4 rounded-xl border border-dashed p-2.5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 @min-[24rem]:flex-col @min-[24rem]:gap-2 @min-[24rem]:text-center ${
           dragging ? "border-ink bg-stone-200" : "border-stone-300 bg-[#f9f8f4] hover:border-stone-500 hover:bg-[#f4f2eb]"
         }`}
         onDragOver={(event) => {
@@ -116,17 +116,11 @@ export function ProjectPhotos({ photos, onChange, busy, setBusy, sending }: Prop
         }}
       >
         {busy ? (
-          <SpinnerGap className="size-9 motion-safe:animate-spin" />
+          <SpinnerGap className="size-8 motion-safe:animate-spin" />
         ) : full ? (
-          <CheckCircle weight="duotone" className="size-9 text-emerald-800" />
+          <CheckCircle className="size-8 text-emerald-800" />
         ) : (
-          <span aria-hidden className="relative grid size-9 place-items-center">
-            <span className="absolute left-0 size-7 -rotate-12 rounded-md border border-stone-300 bg-white shadow-xs" />
-            <ImageSquare weight="duotone" className="relative size-8 translate-x-1 rotate-6 rounded-md bg-white text-stone-700 motion-safe:transition-transform motion-safe:group-hover:rotate-12" />
-            <span className="absolute -right-2 -bottom-0.5 grid size-[18px] place-items-center rounded-full bg-ink text-white ring-2 ring-[#f9f8f4]">
-              <Plus weight="bold" className="size-3" />
-            </span>
-          </span>
+          <ImageSquare className="size-8 text-stone-700" />
         )}
         <span>
           <span id="photo-label" className="block text-sm font-semibold">
@@ -149,9 +143,9 @@ export function ProjectPhotos({ photos, onChange, busy, setBusy, sending }: Prop
         />
       </label>
       {photos.length > 0 && (
-        <div className="col-span-full flex flex-wrap gap-2">
+        <div className="col-span-full grid max-w-md grid-cols-5 gap-1.5 sm:gap-2">
           {photos.map((photo, index) => (
-            <div key={index} className="relative size-16 sm:size-20">
+            <div key={index} className="relative aspect-square">
               <PhotoPreview photo={photo} number={index + 1} />
               <button
                 type="button"

@@ -12,7 +12,8 @@ import {
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+// Only a few counters use it, so pages without them do not fetch it.
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", preload: false });
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-display",
@@ -65,8 +66,11 @@ export default function RootLayout({
         <JsonLd data={buildWebSiteJsonLd()} />
         <JsonLd data={buildLocalBusinessJsonLd()} />
         <div data-scroll-sentinel aria-hidden className="absolute top-0 h-px w-full" />
+        <a href="#innehall" className="fixed top-2 left-2 z-50 -translate-y-20 rounded-lg bg-white px-5 py-3 font-semibold text-ink shadow-lg focus:translate-y-[env(safe-area-inset-top)]">
+          Hoppa till innehållet
+        </a>
         <Header />
-        {children}
+        <div id="innehall" tabIndex={-1} className="scroll-mt-[var(--header-height)] outline-none">{children}</div>
         <Footer />
         <ServiceWorkerRegister />
         <Analytics />

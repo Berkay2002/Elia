@@ -14,7 +14,9 @@ import { ProjectPhotos } from "@/components/ProjectPhotos";
 import { company } from "@/data/company";
 import { audiences, getAudience } from "@/data/audiences";
 import type { Service } from "@/data/services";
+import { correctedEmail } from "@/lib/email-typo";
 import { getContactErrors, MAX_MESSAGE_LENGTH, MIN_MESSAGE_LENGTH } from "@/lib/contact-mail";
+import { sendForm } from "@/lib/send-form";
 
 const categories = [
   { slug: "koksrenovering", label: "Kök", icon: CookingPot, example: "Vi vill byta köksluckor och bänkskiva i vår lägenhet i Haninge." },
@@ -35,10 +37,50 @@ const emptyForm = { name: "", email: "", phone: "", message: "", website: "" };
 const fieldStyle = "scroll-mt-32 rounded-lg border-stone-300 bg-white px-3.5 text-base placeholder:text-stone-500 focus-visible:border-ink focus-visible:ring-ink/10 md:text-base";
 const panelStyle = "min-w-0 scroll-mt-[calc(var(--header-height)+1rem)] lg:col-start-1 lg:row-start-2";
 
+type Draft = {
+  audience: ReturnType<typeof getAudience>;
+  selected: string[];
+  links: string[];
+  form: typeof emptyForm;
+  photos: Blob[];
+  attempt: { id: string; content: string; photos: Blob[] } | null;
+};
+
+// What the visitor has filled in, kept while they look at other pages. It is gone when the tab closes or reloads.
+let draft: Draft | null = null;
+
+type Failure = "error" | "offline" | "photoError";
+
+// A request on its way and how it went, so that a visitor who leaves the page meanwhile gets to know when they return.
+let delivery: Promise<SubmittedQuote | Failure> | null = null;
+let outcome: SubmittedQuote | Failure | null = null;
+
+async function deliver(
+  body: FormData,
+  quote: Omit<SubmittedQuote, "submittedAt" | "confirmationSent">,
+  onProgress: (percent: number) => void,
+) {
+  try {
+    const { status, answer } = await sendForm("/api/contact", body, onProgress);
+    if (quote.photos.length && (status === 413 || status === 422)) outcome = "photoError";
+    else if (!answer?.id) outcome = "error";
+    else {
+      draft = null;
+      outcome = { ...quote, submittedAt: new Date(), confirmationSent: answer.confirmationSent === true };
+    }
+  } catch {
+    outcome = navigator.onLine ? "error" : "offline";
+  }
+  delivery = null;
+  return outcome;
+}
+
 type OnSent = (receipt: SubmittedQuote) => void;
 
 export function ContactForm({ header, aside }: { header: React.ReactNode; aside: React.ReactNode }) {
-  const [receipt, setReceipt] = useState<SubmittedQuote | null>(null);
+  const [receipt, setReceipt] = useState(() => typeof outcome === "string" ? null : outcome);
+
+  useEffect(() => { outcome = null; }, []);
 
   if (receipt) {
     return <QuoteReceipt quote={receipt} onNew={() => {
@@ -57,8 +99,9 @@ export function ContactForm({ header, aside }: { header: React.ReactNode; aside:
 }
 
 // Reads the address on its own, so that the prerendered form is never replaced while someone is typing in it.
-function LinkedChoices({ setSelected, setAudience }: {
+function LinkedChoices({ setSelected, setAudience, setLinks }: {
   setSelected: React.Dispatch<React.SetStateAction<string[]>>;
+  setLinks: React.Dispatch<React.SetStateAction<string[]>>;
   setAudience: (audience: ReturnType<typeof getAudience>) => void;
 }) {
   const params = useSearchParams();
@@ -66,26 +109,35 @@ function LinkedChoices({ setSelected, setAudience }: {
   const customer = params.get("kund");
 
   useLayoutEffect(() => {
+    const link = `${service} ${customer}`;
+    // Going back in the browser must not undo what the visitor has changed since.
+    if (draft?.links.includes(link)) return;
+    setLinks((prev) => [...prev, link]);
     if (service) setSelected((prev) => [...new Set([...prev, service])]);
     if (customer) setAudience(getAudience(customer));
-  }, [service, customer, setSelected, setAudience]);
+  }, [service, customer, setSelected, setAudience, setLinks]);
 
   return null;
 }
 
 function EnquiryForm({ onSent }: { onSent: OnSent }) {
-  const [audience, setAudience] = useState(() => getAudience(null));
-  const [selected, setSelected] = useState<string[]>([]);
-  const [form, setForm] = useState(emptyForm);
-  const [photos, setPhotos] = useState<Blob[]>([]);
+  const [audience, setAudience] = useState(() => draft?.audience ?? getAudience(null));
+  const [selected, setSelected] = useState(() => draft?.selected ?? []);
+  const [links, setLinks] = useState(() => draft?.links ?? []);
+  const [form, setForm] = useState(() => draft?.form ?? emptyForm);
+  const [photos, setPhotos] = useState(() => draft?.photos ?? []);
   const [preparing, setPreparing] = useState(false);
-  const [status, setStatus] = useState<"idle" | "sending" | "error" | "offline" | "photoError">("idle");
+  const [request, setRequest] = useState(() => delivery);
+  const [failed, setFailed] = useState(() => typeof outcome === "string" ? outcome : null);
+  const [sent, setSent] = useState(100);
   const [showErrors, setShowErrors] = useState(false);
-  const submissionId = useRef("");
-  const inFlight = useRef(false);
+  const [checkedEmail, setCheckedEmail] = useState("");
+  const suggestion = checkedEmail === form.email && correctedEmail(form.email);
+  const touched = useRef(draft !== null);
+  const attempt = useRef(draft?.attempt ?? null);
   const formElement = useRef<HTMLFormElement>(null);
   const failure = useRef<HTMLDivElement>(null);
-  const sending = status === "sending";
+  const sending = request !== null;
 
   const choices = categories.filter(({ slug }) => selected.includes(slug));
   const project = choices.length ? `Projekt: ${choices.map(({ label }) => label).join(", ")}\n\n` : "";
@@ -104,25 +156,47 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
     const services = early.getAll("services").map(String);
     setForm((prev) => {
       const next = { ...prev };
-      for (const name of Object.keys(prev) as (keyof typeof prev)[]) next[name] = String(early.get(name) ?? "");
+      // The fields are locked, and have no value to read, while a request is being sent.
+      for (const name of Object.keys(prev) as (keyof typeof prev)[]) next[name] = String(early.get(name) ?? prev[name]);
       return next;
     });
     if (services.length) setSelected((prev) => [...new Set([...prev, ...services])]);
+    // Only what the visitor has changed: a link may already have chosen for them.
+    const changed = formElement.current!.querySelector<HTMLInputElement>("[name=audience]:checked:not([checked])");
+    if (changed) setAudience(getAudience(changed.value));
+    if (changed || services.length || Object.keys(emptyForm).some((name) => early.get(name))) touched.current = true;
   }, []);
 
   useEffect(() => {
-    if (status !== "idle" && status !== "sending") failure.current?.focus();
-  }, [status]);
+    if (touched.current) draft = { audience, selected, links, form, photos, attempt: attempt.current };
+  });
+
+  // Wait for a pause, so that a half-written address is not questioned.
+  useEffect(() => {
+    const pause = setTimeout(() => setCheckedEmail(form.email), 800);
+    return () => clearTimeout(pause);
+  }, [form.email]);
+
+  useEffect(() => {
+    if (failed) failure.current?.focus();
+  }, [failed]);
+
+  useEffect(() => {
+    let left = false;
+    void request?.then((result) => {
+      if (left) return;
+      outcome = null;
+      if (typeof result === "string") {
+        setRequest(null);
+        setFailed(result);
+      } else onSent(result);
+    });
+    return () => { left = true; };
+  }, [request, onSent]);
 
   function edited() {
-    // Retries of the same request keep their idempotency key.
-    submissionId.current = "";
-    if (status !== "idle") setStatus("idle");
-  }
-
-  function chooseAudience(key: string) {
-    setAudience(getAudience(key));
-    edited();
+    touched.current = true;
+    setFailed(null);
   }
 
   function update(event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
@@ -131,9 +205,9 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
     edited();
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (inFlight.current || preparing) return;
+    if (delivery || preparing) return;
 
     const firstError = Object.keys(errors)[0];
     if (firstError) {
@@ -144,51 +218,46 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
       return;
     }
 
-    inFlight.current = true;
-    setStatus("sending");
-    submissionId.current ||= crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    try {
-      const fields = { ...form, message: prefix + form.message.trim(), submissionId: submissionId.current };
-      const body = new FormData();
-      for (const [key, value] of Object.entries(fields)) body.append(key, value);
-      photos.forEach((photo, i) => body.append("photos", photo, `bild-${i + 1}.jpg`));
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        body,
-        signal: AbortSignal.timeout(photos.length ? 60000 : 25000),
-      });
-      if (photos.length && (response.status === 413 || response.status === 422)) {
-        setStatus("photoError");
-        return;
-      }
-      const result = response.ok ? await response.json() : null;
-      if (!result?.id) {
-        setStatus("error");
-        return;
-      }
-
-      onSent({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        message: form.message.trim(),
-        audience: audience.label,
-        services: choices.map(({ label }) => label),
-        photos,
-        submittedAt: new Date(),
-        confirmationSent: result.confirmationSent === true,
-      });
-    } catch {
-      setStatus(navigator.onLine ? "error" : "offline");
-    } finally {
-      inFlight.current = false;
+    const content = JSON.stringify([prefix, form]);
+    // A retry of the same request keeps its idempotency key.
+    if (attempt.current?.content !== content || attempt.current.photos !== photos) {
+      const id = crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      attempt.current = { id, content, photos };
     }
+    const fields = { ...form, message: prefix + form.message.trim(), submissionId: attempt.current.id };
+    const body = new FormData();
+    for (const [key, value] of Object.entries(fields)) body.append(key, value);
+    photos.forEach((photo, i) => body.append("photos", photo, `bild-${i + 1}.jpg`));
+    setSent(0);
+    setFailed(null);
+    delivery = deliver(body, {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      message: form.message.trim(),
+      audience: audience.label,
+      services: choices.map(({ label }) => label),
+      photos,
+    }, setSent);
+    setRequest(delivery);
   }
 
-  function mailLink() {
+  function mailWay() {
     const text = encodeURIComponent(`${prefix}${form.message.trim()}\n\n${form.name.trim()}\n${form.phone.trim()}`.trim());
     // Some mail programs refuse long links, so a long description is left out.
-    return `${company.emailHref}?subject=${encodeURIComponent("Offertförfrågan")}${text.length < 1800 ? `&body=${text}` : ""}`;
+    const short = text.length < 1800;
+    return (
+      <>
+        <a className="text-link" href={`${company.emailHref}?subject=${encodeURIComponent("Offertförfrågan")}${short ? `&body=${text}` : ""}`}>
+          <EnvelopeSimple /> Mejla förfrågan
+        </a>
+        {(!short || photos.length > 0) && (
+          <span className="basis-full text-stone-600">
+            Lägg själv till {[!short && "texten", photos.length > 0 && "bilderna"].filter(Boolean).join(" och ")} i mejlet.
+          </span>
+        )}
+      </>
+    );
   }
 
   return (
@@ -196,7 +265,7 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
     // Send it the usual way instead, and keep the choices.
     <form ref={formElement} id="offert" action={() => formElement.current?.requestSubmit()}
       onReset={(event) => event.preventDefault()} onSubmit={handleSubmit} noValidate aria-busy={sending} className={panelStyle}>
-      <Suspense><LinkedChoices setSelected={setSelected} setAudience={setAudience} /></Suspense>
+      <Suspense><LinkedChoices setSelected={setSelected} setAudience={setAudience} setLinks={setLinks} /></Suspense>
       <noscript>
         <p className="mb-5 border-l-4 border-ink pl-4">
           Formuläret fungerar inte utan JavaScript. Mejla <a className="font-semibold underline underline-offset-4" href={company.emailHref}>{company.email}</a>{" "}
@@ -212,13 +281,15 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
               </h2>
               <p className="mt-0.5 text-sm text-stone-600">{audience.key === "privat" ? "Valfritt. Du kan välja flera." : "Valfritt. Ni kan välja flera."}</p>
             </div>
-            <div role="group" aria-label="Jag gör förfrågan som" className="grid grid-cols-[1.4fr_0.8fr_1fr] rounded-lg bg-stone-100 p-1 sm:w-80 sm:min-w-0">
+            <div role="radiogroup" aria-label="Jag gör förfrågan som" className="grid grid-cols-[1.4fr_0.8fr_1fr] rounded-lg bg-stone-100 p-1 sm:w-80 sm:min-w-0">
               {audiences.map(({ key, label }) => (
-                <button key={key} type="button" aria-pressed={key === audience.key}
-                  onClick={() => chooseAudience(key)}
-                  className="min-h-11 cursor-pointer rounded-md text-[13px] font-medium text-stone-600 hover:text-ink aria-pressed:bg-white aria-pressed:font-semibold aria-pressed:text-ink aria-pressed:shadow-sm aria-pressed:ring-1 aria-pressed:ring-stone-300">
-                  {label}
-                </button>
+                <label key={key} className="relative cursor-pointer">
+                  <input type="radio" name="audience" value={key} checked={key === audience.key}
+                    onChange={() => { setAudience(getAudience(key)); edited(); }} className="peer sr-only" />
+                  <span className="grid min-h-11 place-items-center rounded-md text-[13px] font-medium text-stone-600 hover:text-ink peer-checked:bg-white peer-checked:font-semibold peer-checked:text-ink peer-checked:shadow-sm peer-checked:ring-1 peer-checked:ring-stone-300 forced-colors:peer-checked:underline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2">
+                    {label}
+                  </span>
+                </label>
               ))}
             </div>
           </div>
@@ -242,7 +313,7 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
                     <Icon className="size-5 shrink-0" />
                     {slug === "altan-staket-uteplats" ? <><span className="sm:hidden">Altan/staket</span><span className="hidden sm:inline">{label}</span></> : label}
                   </span>
-                  {checked && <Check weight="bold" className="absolute top-1 right-1 size-3 text-white" />}
+                  {checked && <Check weight="bold" className="absolute top-1 right-1 size-3 text-white forced-colors:text-[CanvasText]" />}
                 </label>
               );
             })}
@@ -318,6 +389,20 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
                 className={`${fieldStyle} mt-1.5 h-12 sm:h-11`}
               />
               {showErrors && errors[name] && <p id={`${name}-error`} className="mt-1 text-sm text-destructive">{errors[name]}</p>}
+              {name === "email" && (
+                <div role="status">
+                  {suggestion && (
+                    <button type="button" className="min-h-11 cursor-pointer text-left text-sm wrap-anywhere"
+                      onClick={() => {
+                        setForm((prev) => ({ ...prev, email: suggestion }));
+                        edited();
+                        formElement.current?.querySelector<HTMLElement>("#phone")?.focus();
+                      }}>
+                      Menade du <span className="font-semibold underline underline-offset-4">{suggestion}</span>?
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -329,21 +414,21 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
             Läs vår integritetspolicy<span className="sr-only"> (öppnas i ny flik)</span>
           </a>
         </p>
-        <Button type="submit" disabled={preparing || sending} className="h-13 w-full cursor-pointer gap-3 rounded-lg text-base font-semibold">
-          {sending ? <>Skickar… <SpinnerGap className="size-5 motion-safe:animate-spin" /></> : preparing ? "Förbereder bilder…" : "Skicka förfrågan"}
+        <Button type="submit" disabled={preparing || sending} className={`h-13 w-full cursor-pointer gap-3 rounded-lg text-base font-semibold tabular-nums ${sending ? "disabled:opacity-100" : ""}`}>
+          {sending ? <>{photos.length > 0 && sent < 100 ? `Skickar bilder ${sent} %` : "Skickar…"} <SpinnerGap className="size-5 motion-safe:animate-spin" /></> : preparing ? "Förbereder bilder…" : "Skicka förfrågan"}
         </Button>
       </fieldset>
-      {status !== "idle" && status !== "sending" ? (
+      {failed ? (
         <div ref={failure} tabIndex={-1} role="alert" className="mt-4 text-sm leading-6">
           <p className="text-destructive">
-            {status === "photoError" ? "Bilderna kunde inte bifogas. Ta bort en bild eller välj andra bilder och försök igen."
-              : status === "offline" ? "Det verkar saknas internet. Texten finns kvar här. Försök igen när du är uppkopplad, eller ring oss."
+            {failed === "photoError" ? "Bilderna kunde inte bifogas. Ta bort en bild eller välj andra bilder och försök igen."
+              : failed === "offline" ? "Det verkar saknas internet. Texten finns kvar här. Försök igen när internet fungerar, eller ring oss."
               : "Vi kunde inte bekräfta att förfrågan kom fram. Texten finns kvar här. Försök igen, eller kontakta oss direkt."}
           </p>
-          {status !== "photoError" && (
-            <p className="mt-1 flex flex-wrap gap-x-6">
+          {failed !== "photoError" && (
+            <p className="mt-1 flex flex-wrap items-center gap-x-6">
               <a className="text-link" href={company.phoneHref}><Phone /> {company.phone}</a>
-              {status === "error" && <a className="text-link" href={mailLink()}><EnvelopeSimple /> Mejla förfrågan</a>}
+              {failed === "error" && mailWay()}
             </p>
           )}
         </div>
