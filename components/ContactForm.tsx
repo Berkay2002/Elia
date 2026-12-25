@@ -130,7 +130,10 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
       return next;
     });
     if (services.length) setSelected((prev) => [...new Set([...prev, ...services])]);
-    if (services.length || Object.keys(emptyForm).some((name) => early.get(name))) touched.current = true;
+    // Only what the visitor has changed: a link may already have chosen for them.
+    const changed = formElement.current!.querySelector<HTMLInputElement>("[name=audience]:checked:not([checked])");
+    if (changed) setAudience(getAudience(changed.value));
+    if (changed || services.length || Object.keys(emptyForm).some((name) => early.get(name))) touched.current = true;
   }, []);
 
   useEffect(() => {
@@ -150,11 +153,6 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
   function edited() {
     touched.current = true;
     if (status !== "idle") setStatus("idle");
-  }
-
-  function chooseAudience(key: string) {
-    setAudience(getAudience(key));
-    edited();
   }
 
   function update(event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
@@ -250,13 +248,15 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
               </h2>
               <p className="mt-0.5 text-sm text-stone-600">{audience.key === "privat" ? "Valfritt. Du kan välja flera." : "Valfritt. Ni kan välja flera."}</p>
             </div>
-            <div role="group" aria-label="Jag gör förfrågan som" className="grid grid-cols-[1.4fr_0.8fr_1fr] rounded-lg bg-stone-100 p-1 sm:w-80 sm:min-w-0">
+            <div role="radiogroup" aria-label="Jag gör förfrågan som" className="grid grid-cols-[1.4fr_0.8fr_1fr] rounded-lg bg-stone-100 p-1 sm:w-80 sm:min-w-0">
               {audiences.map(({ key, label }) => (
-                <button key={key} type="button" aria-pressed={key === audience.key}
-                  onClick={() => chooseAudience(key)}
-                  className="min-h-11 cursor-pointer rounded-md text-[13px] font-medium text-stone-600 hover:text-ink aria-pressed:bg-white aria-pressed:font-semibold aria-pressed:text-ink aria-pressed:shadow-sm aria-pressed:ring-1 aria-pressed:ring-stone-300">
-                  {label}
-                </button>
+                <label key={key} className="relative cursor-pointer">
+                  <input type="radio" name="audience" value={key} checked={key === audience.key}
+                    onChange={() => { setAudience(getAudience(key)); edited(); }} className="peer sr-only" />
+                  <span className="grid min-h-11 place-items-center rounded-md text-[13px] font-medium text-stone-600 hover:text-ink peer-checked:bg-white peer-checked:font-semibold peer-checked:text-ink peer-checked:shadow-sm peer-checked:ring-1 peer-checked:ring-stone-300 forced-colors:peer-checked:underline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2">
+                    {label}
+                  </span>
+                </label>
               ))}
             </div>
           </div>

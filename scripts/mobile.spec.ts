@@ -89,7 +89,7 @@ test("mobile visual samples", async ({ page }, info) => {
     about:"/om-oss", jobs:"/jobb/snickare-stockholm", kitchen:"/tjanster/koksrenovering",
   })) {
     await page.goto(path);
-    if (name === "brf") await expect(page.getByRole("button",{name:"BRF"})).toHaveAttribute("aria-pressed","true");
+    if (name === "brf") await expect(page.getByRole("radio", {name:"BRF"})).toBeChecked();
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({path: info.outputPath(name+".jpg"),quality:84, animations:"disabled"});
   }
@@ -119,10 +119,10 @@ test("mobile menu to company quote, validation, photos, retry and receipt", asyn
   await page.locator('main a[href="/kontakt?tjanst=renovering-ombyggnad&kund=foretag"]').first().tap();
   const form = page.locator("form#offert");
   const submit = form.getByRole("button", {name:"Skicka förfrågan"});
-  await expect(form.getByRole("button", {name:"Företag"})).toHaveAttribute("aria-pressed","true");
+  await expect(form.getByRole("radio", {name:"Företag"})).toBeChecked();
   await expect(form.getByRole("checkbox", {name:"Renovering"})).toBeChecked();
-  await form.getByRole("button", {name:"BRF"}).tap();
-  await expect(form.getByRole("button", {name:"BRF"})).toHaveAttribute("aria-pressed","true");
+  await form.getByText("BRF", {exact:true}).tap();
+  await expect(form.getByRole("radio", {name:"BRF"})).toBeChecked();
   await submit.tap();
   await expect(page.locator("#message")).toBeFocused();
   const message = "Vi vill renovera vår föreningslokal i Haninge.";
@@ -163,7 +163,7 @@ test("mobile menu to company quote, validation, photos, retry and receipt", asyn
   await expect(page).toHaveURL("/projekt");
   await page.getByRole("link", {name:"Offert"}).first().tap();
   await expect(page.locator("#message")).toHaveValue(message);
-  await expect(form.getByRole("button", {name:"BRF"})).toHaveAttribute("aria-pressed","true");
+  await expect(form.getByRole("radio", {name:"BRF"})).toBeChecked();
   await submit.tap();
   await expect(page.locator("#receipt-title")).toBeVisible();
   await expect(page.locator("#receipt-message")).toHaveText(message);
@@ -176,7 +176,7 @@ test("a started quote keeps the visitor's own choices, not those of links they o
   const chosen = () => form.getByRole("checkbox", {checked:true});
   await page.goto("/tjanster?kund=brf", {waitUntil:"networkidle"});
   await page.getByRole("link", {name:"Offert för er BRF"}).tap();
-  await expect(form.getByRole("button", {name:"BRF"})).toHaveAttribute("aria-pressed","true");
+  await expect(form.getByRole("radio", {name:"BRF"})).toBeChecked();
   await page.goBack();
   await page.locator('a[href="/tjanster/koksrenovering?kund=brf"]').first().tap();
   await page.locator('main a[href="/kontakt?tjanst=koksrenovering&kund=brf"]').first().tap();
@@ -186,18 +186,18 @@ test("a started quote keeps the visitor's own choices, not those of links they o
   await page.goBack();
   await page.getByRole("navigation", {name:"Välj kundtyp"}).getByText("Privatperson").tap();
   await page.getByRole("link", {name:"Begär kostnadsfri offert"}).first().tap();
-  await expect(form.getByRole("button", {name:"Privatperson"})).toHaveAttribute("aria-pressed","true");
+  await expect(form.getByRole("radio", {name:"Privatperson"})).toBeChecked();
   await expect(chosen()).toHaveCount(0);
 
   await page.goto("/tjanster/koksrenovering?kund=brf", {waitUntil:"networkidle"});
   await page.locator('main a[href="/kontakt?tjanst=koksrenovering&kund=brf"]').first().tap();
   await form.getByText("Kök", {exact:true}).tap();
   await form.getByText("Golv", {exact:true}).tap();
-  await form.getByRole("button", {name:"Företag"}).tap();
+  await form.getByText("Företag", {exact:true}).tap();
   await page.getByRole("link", {name:"EA Bygg & Detalj startsida"}).tap();
   await expect(page).toHaveURL("/");
   await page.goBack();
-  await expect(form.getByRole("button", {name:"Företag"})).toHaveAttribute("aria-pressed","true");
+  await expect(form.getByRole("radio", {name:"Företag"})).toBeChecked();
   await expect(chosen()).toHaveCount(1);
   await expect(form.getByRole("checkbox", {name:"Golv"})).toBeChecked();
 });
@@ -225,6 +225,7 @@ test("photos and repeated taps before the page is ready give one complete quote"
     await page.locator("#email").fill("test@example.com");
   };
   await fill();
+  await page.locator("form#offert").getByText("Företag", {exact:true}).tap();
   await page.locator('input[type="file"]').setInputFiles("public/images/projects/altan-arbete/04.jpg");
   await submit.tap();
   release();
@@ -234,6 +235,7 @@ test("photos and repeated taps before the page is ready give one complete quote"
   await expect(page.locator("#receipt-title")).toBeVisible();
   expect(sent).toHaveLength(1);
   expect(sent[0]).toContain('filename="bild-1.jpg"');
+  expect(Buffer.from(sent[0], "latin1").toString()).toContain("Förfrågan från Företag");
 
   await page.unroute("**/_next/static/**/*.js");
   const releaseAgain = await holdScripts(page);
@@ -279,7 +281,7 @@ test("quote filled in and sent before the page is ready is kept", async ({page})
   expect(sent).toBe("");
   await expect(page).toHaveURL("/kontakt?tjanst=badrumsrenovering&kund=brf");
   await expect(page.locator("#message")).toHaveValue(message);
-  await expect(form.getByRole("button", {name:"BRF"})).toHaveAttribute("aria-pressed","true");
+  await expect(form.getByRole("radio", {name:"BRF"})).toBeChecked();
   await expect(form.getByRole("checkbox", {name:"Golv"})).toBeChecked();
   await expect(form.getByRole("checkbox", {name:"Badrum"})).toBeChecked();
   await page.getByRole("button", {name:"Läs omdömen"}).tap();
