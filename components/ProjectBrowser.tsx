@@ -16,7 +16,7 @@ export function ProjectBrowser() {
   const matches = active === "all" ? portfolio : projects.filter((project) => project.category === active);
   const filters = [{ label: "Alla", value: "all" } as const, ...projectCategories];
   return (
-    <section className="site-width pt-7 pb-16 md:pb-24" aria-label="Projekt">
+    <section className="site-width pb-16 md:pb-24" aria-label="Projekt">
       <div className="mb-7 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrera projekt">
         {filters.map(({ value, label }) => (
           <button type="button" key={value} aria-pressed={active === value} onClick={() => setActive(value)} className="filter-button max-sm:px-3">

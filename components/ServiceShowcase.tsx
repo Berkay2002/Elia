@@ -28,7 +28,7 @@ export function ServiceShowcase() {
         <Link
           data-reveal-item
           href={`/tjanster/${renovation.slug}`}
-          className="group relative flex min-h-[280px] sm:min-h-[360px] flex-col justify-end overflow-hidden rounded-xl bg-ink sm:col-span-2 lg:col-span-8 lg:row-span-2 lg:min-h-[520px]"
+          className="group relative flex min-h-[280px] sm:min-h-[360px] flex-col justify-end overflow-hidden bg-ink sm:col-span-2 lg:col-span-8 lg:row-span-2 lg:min-h-[520px]"
         >
           <Image
             src={renovation.image}
@@ -50,7 +50,7 @@ export function ServiceShowcase() {
         <Link
           data-reveal-item
           href={`/tjanster/${contractor.slug}`}
-          className="group relative flex min-h-[200px] flex-col justify-end overflow-hidden rounded-xl bg-ink sm:min-h-[280px] lg:col-span-4"
+          className="group relative flex min-h-[200px] flex-col justify-end overflow-hidden bg-ink sm:min-h-[280px] lg:col-span-4"
         >
           <Image
             src={contractor.image}
@@ -71,7 +71,7 @@ export function ServiceShowcase() {
         <Link
           data-reveal-item
           href="/omraden"
-          className="group relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-xl border border-border bg-secondary p-5 sm:p-7 text-secondary-foreground transition-colors hover:bg-muted lg:col-span-4"
+          className="group relative flex min-h-[280px] flex-col justify-between overflow-hidden border border-border bg-secondary p-5 sm:p-7 text-secondary-foreground transition-colors hover:bg-muted lg:col-span-4"
         >
           <div
             aria-hidden="true"
@@ -95,7 +95,7 @@ export function ServiceShowcase() {
               key={service.slug}
               data-reveal-item
               href={`/tjanster/${service.slug}`}
-              className="group flex items-center overflow-hidden rounded-xl sm:flex-col sm:items-stretch border border-border bg-card transition-colors hover:border-foreground/40"
+              className="group flex items-center overflow-hidden sm:flex-col sm:items-stretch border border-border bg-card transition-colors hover:border-foreground/40"
             >
               <div className="relative w-[28%] shrink-0 self-stretch overflow-hidden sm:aspect-[16/10] sm:w-auto">
                 <Image

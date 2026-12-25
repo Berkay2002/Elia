@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { AreaDirectory } from "@/components/AreaDirectory";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHeader } from "@/components/PageHeader";
@@ -22,7 +21,6 @@ export default function OmradenPage() {
         crumbs={[{ name: "Hem", path: "/" }, { name: "Områden", path: "/omraden" }]}
         title="Områden vi bygger i"
         lead="Vi arbetar i hela Storstockholm, framför allt i Söderort och Haninge. Välj din ort för att se exempel på arbeten och vad du kan förbereda inför ett platsbesök."
-        visual={<Image src="/images/storstockholm.webp" width={2172} height={724} sizes="(min-width:1024px) 48vw, 90vw" alt="" className="mix-blend-multiply" priority />}
       />
       <AreaDirectory places={places} />
       <CtaBand />
