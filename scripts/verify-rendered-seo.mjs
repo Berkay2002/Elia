@@ -43,6 +43,12 @@ for (const route of pages) {
     throw new Error(`${route} needs a unique title of at most 62 characters: "${title}" ${titles.get(title) ?? ""}`);
   }
   titles.set(title, route);
+  const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  for (const [, answer] of html.matchAll(/"acceptedAnswer":\{"@type":"Answer","text":"([^"]+)"/g)) {
+    if (!visible.includes(answer)) {
+      throw new Error(`${route} has an FAQ answer that is missing from the page: "${answer}"`);
+    }
+  }
   const h1Count = [...html.matchAll(/<h1[\s>]/g)].length;
   if (h1Count !== 1) {
     throw new Error(`${route} expected one h1, found ${h1Count}`);
