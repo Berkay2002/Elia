@@ -91,10 +91,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </div>
       </header>
       <section className="site-width section-pad grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
-        <div>
-          <h2 className="section-title">Så gick arbetet till</h2>
-          {service && <Link className="text-link mt-3" href={`/tjanster/${service.slug}`}>{service.title}</Link>}
-        </div>
+        <h2 className="section-title">Så gick arbetet till</h2>
         <div className="max-w-2xl space-y-5 leading-relaxed text-stone-700 sm:text-lg">
           {project.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           {project.testimonial && (
@@ -107,6 +104,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               </figcaption>
             </figure>
           )}
+          {service && <p><Link className="text-link text-ink" href={`/tjanster/${service.slug}`}>{service.title}</Link></p>}
         </div>
       </section>
       <RelatedProjects projects={siblings} heading="Fler projekt" />
