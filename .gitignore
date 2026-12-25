@@ -9,10 +9,6 @@ dist/
 .env*
 !.env.example
 
-# shadcn CLI scratch cache
-.bun-cache-shadcn/
-
 # scratch / local notes
-html-via-web.txt
 .vercel
 eabyggdetalj_posts.zip
