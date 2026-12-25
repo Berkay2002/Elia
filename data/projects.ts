@@ -32,7 +32,7 @@ export type Project = {
   summary: string;
   description: string[];
   year: string;
-  /** All images, cover first. gallery[0] is "/images/projects/<slug>/01.jpg". */
+  /** All images, cover first. */
   gallery: string[];
   /** Base alt text. Gallery alts are derived as `${imageAlt}, bild N`. */
   imageAlt: string;
@@ -57,21 +57,16 @@ export const projects: Project[] = [
       "Vi tog bort det gamla golvet och gick igenom underlaget i varje rum.",
       "Sedan lade vi trägolvet rum för rum. Vid dörröppningarna passade vi in brädorna mot golvet på andra sidan tröskeln.",
       "Till sist monterade vi golvsocklar längs väggarna och lister vid övergångarna mellan rummen.",
-      "De sista bilderna är tagna när bostaden var möblerad igen.",
+      "De två första bilderna är tagna när bostaden var möblerad igen.",
     ],
     year: "2026",
     gallery: [
-      "/images/projects/nytt-golv/01.jpg",
-      "/images/projects/nytt-golv/02.jpg",
+      "/images/projects/nytt-golv/07.jpg",
+      "/images/projects/nytt-golv/10.jpg",
       "/images/projects/nytt-golv/03.jpg",
       "/images/projects/nytt-golv/04.jpg",
-      "/images/projects/nytt-golv/05.jpg",
       "/images/projects/nytt-golv/06.jpg",
-      "/images/projects/nytt-golv/07.jpg",
-      "/images/projects/nytt-golv/08.jpg",
-      "/images/projects/nytt-golv/10.jpg",
-      "/images/projects/nytt-golv/09.jpg",
-      "/images/projects/nytt-golv/12.jpg",
+      "/images/projects/nytt-golv/01.jpg",
     ],
     imageAlt: "Nytt trägolv i hela bostaden",
   },
