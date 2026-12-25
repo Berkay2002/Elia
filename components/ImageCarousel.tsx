@@ -28,11 +28,11 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
 
   const controls = multiple && (
     <div className="flex items-center justify-center gap-2">
-      <button type="button" className="grid size-11 cursor-pointer place-items-center rounded-full border border-current/30 hover:bg-stone-500/20" aria-label="Föregående bild" onClick={() => api?.scrollPrev()}>
+      <button type="button" className="grid size-11 cursor-pointer place-items-center rounded-full border border-current/30 transition-[background-color,scale] duration-150 ease-(--ease-press) hover:bg-stone-500/20 press" aria-label="Föregående bild" onClick={() => api?.scrollPrev()}>
         <ArrowLeft size={20} />
       </button>
       <span className="min-w-16 text-center font-mono text-sm" aria-live="polite">{current + 1} / {images.length}</span>
-      <button type="button" className="grid size-11 cursor-pointer place-items-center rounded-full border border-current/30 hover:bg-stone-500/20" aria-label="Nästa bild" onClick={() => api?.scrollNext()}>
+      <button type="button" className="grid size-11 cursor-pointer place-items-center rounded-full border border-current/30 transition-[background-color,scale] duration-150 ease-(--ease-press) hover:bg-stone-500/20 press" aria-label="Nästa bild" onClick={() => api?.scrollNext()}>
         <ArrowRight size={20} />
       </button>
     </div>

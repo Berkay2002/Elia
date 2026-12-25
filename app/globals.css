@@ -108,6 +108,8 @@ img {
   --color-ink-muted: var(--ink-muted);
   --color-ink-border: var(--ink-border);
 
+  --ease-press: cubic-bezier(0.23, 1, 0.32, 1);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -126,6 +128,9 @@ img {
   a {
     color: inherit;
     text-decoration: none;
+  }
+  a, button, label, summary {
+    touch-action: manipulation;
   }
 }
 
@@ -152,7 +157,7 @@ img {
   }
   .lead { @apply max-w-xl text-base leading-relaxed text-pretty text-stone-700 sm:text-lg; }
   .action-link {
-    @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand px-5 py-3 text-center text-[15px] font-semibold text-white transition-colors hover:bg-stone-700 focus-visible:outline-2 focus-visible:outline-offset-4;
+    @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand px-5 py-3 text-center text-[15px] font-semibold text-white transition-[background-color,scale] duration-150 ease-(--ease-press) hover:bg-stone-700 focus-visible:outline-2 focus-visible:outline-offset-4 press;
   }
   .text-link {
     @apply inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold underline decoration-current/35 underline-offset-4 transition-colors hover:decoration-current;
@@ -163,7 +168,17 @@ img {
   }
   .action-link svg, .text-link svg { @apply size-5 shrink-0; }
   .filter-button {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-stone-300 px-4 text-sm font-medium hover:border-stone-700 aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white;
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-stone-300 px-4 text-sm font-medium transition-[scale] duration-150 ease-(--ease-press) press hover:border-stone-700 aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white;
+  }
+}
+
+/* A pressed button shrinks. The invisible edge keeps its full size clickable. */
+@utility press {
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not([aria-haspopup], :disabled) {
+      scale: 0.97;
+      &::after { content: ""; position: absolute; inset: calc(-2% - 2px); }
+    }
   }
 }
 

@@ -8,7 +8,7 @@ import { FullReviews } from "@/components/FullReviews";
 import { pullQuote, StarRow } from "@/components/Testimonials";
 import { googleRating, reviews } from "@/data/reviews";
 
-const arrowStyle = "grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-white/50 transition-colors hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4";
+const arrowStyle = "grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-white/50 transition-[background-color,color,scale] duration-150 ease-(--ease-press) press hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4";
 
 export function HomeReviews() {
   const [current, setCurrent] = useState(0);
