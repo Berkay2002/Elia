@@ -24,6 +24,11 @@ export type Guide = {
 
 const boverket = "https://www.boverket.se/sv/byggande/bygglov-rivningslov-marklov-och-anmalan/vad-far-jag-bygga-utan-bygglov";
 
+const housingAct = {
+  label: "Bostadsrättslagen, 7 kap. 7 §",
+  href: "https://lagen.nu/1991:614#K7P7",
+};
+
 export const guides: Guide[] = [
   {
     slug: "bygglov-altan-plank-tillbyggnad",
@@ -52,11 +57,11 @@ export const guides: Guide[] = [
           },
           {
             title: "Tillbyggnad",
-            text: "Sammanlagt högst 30 kvadratmeter och inte högre än husets taknock. Det som tidigare har byggts till utan lov räknas in, till exempel ett skärmtak.",
+            text: "Sammanlagt högst 30 kvadratmeter och inte högre än husets taknock. Det som tidigare har byggts till utan lov räknas in, till exempel en altan eller ett skärmtak.",
           },
           {
             title: "Förråd, gäststuga eller garage",
-            text: "Högst 30 kvadratmeter per byggnad, 45 kvadratmeter sammanlagt och 4 meter upp till taknocken. En friggebod eller ett attefallshus som redan står på tomten räknas in.",
+            text: "Högst 30 kvadratmeter per byggnad, 45 kvadratmeter sammanlagt och 4 meter upp till taknocken. Byggnaden ska vara mindre än huset. En friggebod eller ett attefallshus som redan står på tomten räknas in.",
           },
         ],
       },
@@ -64,7 +69,7 @@ export const guides: Guide[] = [
         heading: "Utanför detaljplan",
         text: [
           "Här finns inga särskilda mått för altaner. Plank behöver oftast bygglov bara om det står närmare gränsen än 4,5 meter. För tillbyggnader gäller samma 30 kvadratmeter.",
-          "Förråd och andra fristående byggnader får vara upp till 50 kvadratmeter var, 65 sammanlagt och 4,5 meter höga. Kommunen kan svara på om din tomt ligger inom detaljplan.",
+          "Förråd och andra fristående byggnader får vara upp till 50 kvadratmeter var, 65 sammanlagt och 4,5 meter höga. De ska vara mindre än huset. Kommunen kan svara på om din tomt ligger inom detaljplan.",
         ],
       },
       {
@@ -91,6 +96,7 @@ export const guides: Guide[] = [
       },
     ],
     sources: [
+      { label: "Boverket: vad får jag bygga utan bygglov?", href: `${boverket}/` },
       { label: "Boverket: mur, plank, altan och annat", href: `${boverket}/mur-plank-altan-och-annat/` },
       { label: "Boverket: göra en tillbyggnad", href: `${boverket}/gora-en-tillbyggnad/` },
       { label: "Boverket: bygga en ny byggnad", href: `${boverket}/bygga-en-ny-byggnad/` },
@@ -155,15 +161,138 @@ export const guides: Guide[] = [
       },
     ],
     sources: [
-      {
-        label: "Bostadsrättslagen, 7 kap. 7 §",
-        href: "https://lagen.nu/1991:614#K7P7",
-      },
+      housingAct,
       { label: "Boverket: ändra fasad eller tak, om bärande delar", href: `${boverket}/andra-fasad-eller-tak/` },
     ],
     checked: "2026-12-25",
     services: ["koksrenovering", "badrumsrenovering", "golvlaggning"],
     projects: ["lagenhetsrenovering-sickla", "nytt-golv"],
+  },
+  {
+    slug: "ta-bort-vagg",
+    title: "Ta bort en vägg: bärande eller inte?",
+    description:
+      "Vill du öppna mellan kök och vardagsrum? Se hur du tar reda på om väggen är bärande, när arbetet ska anmälas och vad som gäller i en bostadsrätt.",
+    h1: "Ta bort en vägg",
+    lead: "Först behöver du veta om väggen bär något. Det avgör hur arbetet görs och om du behöver tillstånd eller göra en anmälan.",
+    image: { src: "/images/projects/nytt-golv/03.jpg", alt: "Rum där trägolvet löper fram till ett vitt kök" },
+    sections: [
+      {
+        heading: "Är väggen bärande?",
+        text: [
+          "En bärande innervägg håller uppe bjälklaget eller taket ovanför. Det går inte att avgöra säkert genom att knacka på den.",
+          "Börja med ritningarna. De finns ofta hos kommunen, och i en bostadsrätt hos föreningen. Visar de inte svaret behöver en konstruktör titta på väggen.",
+        ],
+      },
+      {
+        heading: "I ditt eget hus",
+        facts: [
+          { title: "Väggen bär ingenting", text: "Du får riva den utan att anmäla det." },
+          {
+            title: "Du gör en öppning större",
+            text: "Ingen anmälan behövs om de bärande delarna inte påverkas väsentligt, till exempel om balken som redan finns klarar belastningen.",
+          },
+          {
+            title: "Väggen är bärande",
+            text: "Påverkas husets bärande delar väsentligt måste du anmäla det till kommunen. Arbetet får börja först när du har fått ett startbesked.",
+          },
+          { title: "Det är en yttervägg", text: "Då kan det krävas bygglov. Fråga kommunen." },
+        ],
+      },
+      {
+        heading: "I en bostadsrätt",
+        text: [
+          "Styrelsen måste ge tillstånd till ingrepp i en bärande konstruktion. Räkna med att den vill se en konstruktörs beräkning. Arbetet kan också behöva anmälas till kommunen.",
+        ],
+      },
+      {
+        heading: "Det som syns först efteråt",
+        list: [
+          "El, rör och ventilation i väggen behöver flyttas. I en bostadsrätt kräver nya eller ändrade rör tillstånd.",
+          "Golvet får ett hål där väggen stod. Ska samma golv löpa genom båda rummen är det enklast att byta det samtidigt.",
+          "Bestäm var uttag och lampor ska sitta innan väggar och tak lagas och målas.",
+        ],
+      },
+      {
+        heading: "Så hjälper vi till",
+        text: [
+          "Vi tittar på väggen vid platsbesöket och planerar rivning, snickeri, målning och golv i rätt ordning. Du ordnar tillstånd och anmälan innan vi börjar.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Boverket: ingrepp i husets bärande delar", href: `${boverket}/ingrepp-i-husets-barande-delar/` },
+      housingAct,
+    ],
+    checked: "2026-12-25",
+    services: ["renovering-ombyggnad", "koksrenovering", "golvlaggning"],
+    projects: ["lagenhetsrenovering-sickla", "nytt-golv"],
+  },
+  {
+    slug: "inreda-vind",
+    title: "Inreda vinden till sovrum",
+    description:
+      "Ska vinden bli ett rum? Se vad du ska kontrollera först: ståhöjd, takstolar, golv och fukt. Läs också när arbetet ska anmälas till kommunen.",
+    h1: "Inreda vinden",
+    lead: "Taket avgör var du kan stå, var fönstren får plats och var förvaringen passar. Det här är bra att ta reda på innan du bestämmer dig.",
+    image: { src: "/images/projects/vind-till-sovrum-lidingo/01.jpg", alt: "Vind på Lidingö med synliga takbjälkar, isolering och takfönster" },
+    sections: [
+      {
+        heading: "Kontrollera först",
+        facts: [
+          {
+            title: "Ståhöjd",
+            text: "Isolering, golv och innertak tar plats. Räkna bort dem och mät sedan hur stor yta som blir kvar där du kan stå rak.",
+          },
+          {
+            title: "Takstolar",
+            text: "Bjälkar tvärs över vinden håller ofta ihop taket. De får inte kapas utan att en konstruktör har räknat på det.",
+          },
+          {
+            title: "Golvet",
+            text: "Ett vindsgolv är ofta byggt för att förvara saker på. Det kan behöva förstärkas för att bli ett rum.",
+          },
+          {
+            title: "Trappa och utrymning",
+            text: "Trappan tar plats på båda våningarna. Den som sover på vinden behöver också kunna ta sig ut vid brand, ofta genom ett fönster.",
+          },
+        ],
+      },
+      {
+        heading: "Isolera utan att få in fukt",
+        text: [
+          "När vinden blir varm får den fuktiga inneluften inte nå det kalla yttertaket. Då kan det börja mögla. Därför behövs ett lufttätt skikt på insidan av isoleringen, och oftast en luftspalt mellan isoleringen och yttertaket.",
+        ],
+      },
+      {
+        heading: "Takfönster",
+        text: [
+          "Ett takfönster som får plats mellan två takstolar kräver normalt varken bygglov eller anmälan. Behöver en takstol kapas kan du behöva göra en anmälan. Kommunen kan också ha strängare regler för hus i känsliga miljöer.",
+        ],
+      },
+      {
+        heading: "När ska det anmälas?",
+        text: ["Att göra i ordning ett rum på vinden i ditt eget hus kräver normalt inte bygglov. Däremot ska du anmäla till kommunen och vänta på startbesked om du:"],
+        list: [
+          "påverkar husets bärande delar eller brandskydd väsentligt",
+          "sätter in eller väsentligt ändrar ventilation, eldstad eller rökkanal",
+          "drar in eller väsentligt ändrar vatten och avlopp.",
+        ],
+      },
+      {
+        heading: "Förvaring under snedtaket",
+        text: [
+          "På Lidingö gjorde vi om en vind till sovrum. Där taket är som lägst byggde vi byråer på plats och anpassade lådfronterna efter snedtaket. Mitten av rummet kunde användas till sovplats.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Boverket: ingrepp i husets bärande delar", href: `${boverket}/ingrepp-i-husets-barande-delar/` },
+      { label: "Boverket: anmälningsplikt", href: "https://www.boverket.se/sv/PBL-kunskapsbanken/lov--byggande/anmalningsplikt/anmalan" },
+    ],
+    checked: "2026-12-25",
+    services: ["renovering-ombyggnad", "golvlaggning"],
+    projects: ["vind-till-sovrum-lidingo", "takrenovering-lidingo"],
   },
 ];
 

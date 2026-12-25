@@ -14,7 +14,7 @@ export type Area = {
   /** Local housing context that differentiates the page. */
   context: string;
   /** Area-specific FAQ. Feeds on-page content and FAQPage schema. */
-  faqs: Array<{ question: string; answer: string }>;
+  faqs: Array<{ question: string; answer: string; link?: { label: string; href: string } }>;
 };
 
 // Local examples describe possible jobs. Only refer to completed work from the portfolio.
@@ -497,6 +497,7 @@ export const areas: Area[] = [
         question: "Kan ni anpassa snickerier till ett snedtak?",
         answer:
           "Ja. Vi mäter takets lutning och ser hur långt lådor och dörrar kan öppnas. Sedan går vi igenom vilka mått som passar det du vill förvara.",
+        link: { label: "Inreda vinden", href: "/guider/inreda-vind" },
       },
       {
         question: "Tar ni även tillbyggnader på Lidingö?",
