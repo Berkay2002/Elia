@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
+import { PermitDrawing } from "@/components/PermitDrawing";
 import { ProjectPhoto } from "@/components/PhotoCredit";
 import { RelatedProjects } from "@/components/RelatedProjects";
 import { getGuide, guides } from "@/data/guides";
@@ -50,11 +51,12 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
       />
 
       <article className="site-width divide-y divide-stone-200">
-        {guide.sections.map(({ heading, text, facts, list, link }) => (
+        {guide.sections.map(({ heading, text, drawing, facts, list, link }) => (
           <section key={heading} className="grid gap-4 py-9 sm:py-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
             <h2 className="font-display text-2xl leading-tight font-bold tracking-tight text-balance sm:text-3xl">{heading}</h2>
             <div className="max-w-2xl leading-relaxed text-stone-700 sm:text-lg">
               {text?.map((paragraph) => <p key={paragraph} className="mt-4 first:mt-0">{paragraph}</p>)}
+              {drawing && <PermitDrawing />}
               {facts && (
                 <dl className="space-y-6 not-first:mt-6">
                   {facts.map((fact) => (

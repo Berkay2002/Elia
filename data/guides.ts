@@ -11,6 +11,8 @@ export type Guide = {
   sections: Array<{
     heading: string;
     text?: string[];
+    /** Shows the heights and distances for decks and fences as a drawing. */
+    drawing?: boolean;
     facts?: Array<{ title: string; text: string }>;
     list?: string[];
     link?: { label: string; href: string };
@@ -43,6 +45,7 @@ export const guides: Guide[] = [
       {
         heading: "Mått inom detaljplan",
         text: ["Måtten gäller om du bygger minst 4,5 meter från tomtgränsen eller har grannens skriftliga medgivande."],
+        drawing: true,
         facts: [
           {
             title: "Altan",
