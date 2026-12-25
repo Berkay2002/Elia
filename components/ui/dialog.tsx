@@ -5,6 +5,7 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { CloseOnBack } from "@/components/ui/close-on-back"
 import { XIcon } from "@phosphor-icons/react"
 
 function Dialog({
@@ -67,6 +68,7 @@ function DialogContent({
         {...props}
       >
         {children}
+        <CloseOnBack />
         {showCloseButton && (
           <DialogPrimitive.Close data-slot="dialog-close" asChild>
             <Button
