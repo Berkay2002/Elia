@@ -206,7 +206,7 @@ export const services: Service[] = [
       {
         question: "Behöver jag bygglov för staket eller plank?",
         answer:
-          "Ett vanligt staket kräver inte bygglov. Ett plank är högre och tätare. Inom detaljplan gäller samma höjder för plank som för altaner, och står planket på altanen räknas höjden från marken till plankets överkant.",
+          "Ett vanligt staket kräver inte bygglov. Ett plank är högre och tätare. Inom detaljplan får det vara högst 1,8 meter högt inom 3,6 meter från huset, och högst 1,2 meter längre bort. Står det närmare tomtgränsen än 4,5 meter behövs grannens skriftliga medgivande. Fråga kommunen vad som gäller på din tomt.",
       },
       {
         question: "Vilket trä ska jag välja till altanen?",
