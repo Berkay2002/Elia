@@ -9,7 +9,6 @@ type ProjectPreview = Pick<Project, "gallery" | "imageAlt" | "slug" | "title" | 
 
 const previewIndex: Record<string, number> = {
   "altan-arbete": 3,
-  "nytt-golv": 2,
   "tillbyggnad-ingaro": 2,
 };
 

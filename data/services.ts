@@ -178,7 +178,11 @@ export const services: Service[] = [
       "Vi lägger parkett, laminat och klinker. Vi ser över underlaget och passar in socklar och lister där golvet möter väggar, karmar och andra rum.",
     image: "/images/projects/nytt-golv/04.jpg",
     imageAlt: "Nytt trägolv i hela bostaden",
-    gallery: [{ src: "/images/projects/nytt-golv/06.jpg", alt: "Trägolvet i samma bostad, fram till köket" }],
+    gallery: [
+      { src: "/images/projects/nytt-golv/10.jpg", alt: "Samma golv när bostaden är möblerad, med matbordet vid köket" },
+      { src: "/images/projects/nytt-golv/07.jpg", alt: "Vardagsrummet i samma bostad" },
+      { src: "/images/projects/nytt-golv/06.jpg", alt: "Trägolvet fram till köket innan möblerna kom på plats" },
+    ],
     faqs: [
       {
         question: "Vad gör ni innan ni lägger golvet?",
