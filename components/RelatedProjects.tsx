@@ -1,6 +1,8 @@
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Images } from "@phosphor-icons/react/ssr";
+import { ProjectLink } from "@/components/ProjectLink";
 import type { Project } from "@/data/projects";
 
 type ProjectPreview = Pick<Project, "gallery" | "imageAlt" | "slug" | "title" | "location" | "year">;
@@ -27,25 +29,28 @@ export function ProjectGrid({ projects, avoidImage, listing = false }: {
   return (
     <div className={`grid gap-x-6 gap-y-10 sm:grid-cols-2 ${projects.length > 2 ? "lg:grid-cols-3" : ""}`}>
       {projects.map((project, index) => (
-        <Link key={project.slug} href={`/projekt/${project.slug}`} className="group min-w-0">
-          <div className="relative aspect-[5/4] overflow-hidden bg-stone-100">
-            <Image
-              src={cover(project, avoidImage)}
-              alt={project.imageAlt}
-              loading={listing && index === 0 ? "eager" : "lazy"}
-              fill
-              sizes="(min-width: 1024px) 32vw, (min-width: 640px) 46vw, 90vw"
-              className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
-            />
-            <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-md bg-black/70 px-2.5 py-1.5 text-sm text-white">
-              <Images size={17} />{project.gallery.length}<span className="sr-only">{project.gallery.length === 1 ? "bild" : "bilder"}</span>
-            </span>
-          </div>
+        <ProjectLink key={project.slug} href={`/projekt/${project.slug}`} className="group min-w-0">
+          {/* The photo grows into the first photo of the project page. */}
+          <ViewTransition name={`projekt-${project.slug}`} share={{ photo: "photo", default: "none" }} default="none">
+            <div className="relative aspect-[5/4] overflow-hidden bg-stone-100">
+              <Image
+                src={cover(project, avoidImage)}
+                alt={project.imageAlt}
+                loading={listing && index === 0 ? "eager" : "lazy"}
+                fill
+                sizes="(min-width: 1024px) 32vw, (min-width: 640px) 46vw, 90vw"
+                className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+              />
+              <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-md bg-black/70 px-2.5 py-1.5 text-sm text-white">
+                <Images size={17} />{project.gallery.length}<span className="sr-only">{project.gallery.length === 1 ? "bild" : "bilder"}</span>
+              </span>
+            </div>
+          </ViewTransition>
           <p className="mt-4 text-sm text-stone-600">{project.location} · {project.year}</p>
           <Heading className="mt-1 font-display text-[1.4rem] leading-tight font-bold tracking-tight name-link [overflow-wrap:anywhere]">
             {project.title}
           </Heading>
-        </Link>
+        </ProjectLink>
       ))}
     </div>
   );

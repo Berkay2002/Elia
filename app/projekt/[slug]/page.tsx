@@ -79,7 +79,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               <h1 className="page-title mt-3 hyphens-none sm:mt-5 max-sm:text-[clamp(1.5rem,7.5vw,2.5rem)] lg:text-[min(3.2vw,3.4rem)]">{project.title}</h1>
             </div>
             <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center">
-              <ProjectGallery images={project.gallery} alt={project.imageAlt} />
+              <ProjectGallery project={project} />
             </div>
             <div className="lg:col-start-2 lg:row-start-2 lg:self-start">
               <p className="lead lg:mt-5">{project.summary}</p>

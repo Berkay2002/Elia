@@ -247,7 +247,23 @@ img {
 .menu-icon.is-open > span:nth-child(2) { transform: scaleX(0); opacity: 0; }
 .menu-icon.is-open > span:last-child { transform: translateY(0) rotate(-45deg); }
 
+/* A pressed project photo grows into place on the project page. The rest changes with a short fade. */
+::view-transition { pointer-events: none; }
+body > header { view-transition-name: header; }
+::view-transition-group(header) { z-index: 1; }
+::view-transition-group(.photo) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+::view-transition-old(.photo), ::view-transition-new(.photo) {
+  height: 100%;
+  object-fit: cover;
+}
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+
   .mobile-nav-sheet[data-state] {
     animation: none;
   }

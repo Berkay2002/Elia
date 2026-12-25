@@ -1,5 +1,7 @@
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ProjectLink } from "@/components/ProjectLink";
 import { getProject, projects } from "@/data/projects";
 
 // Photos that the service cards above do not use.
@@ -22,25 +24,28 @@ export function ProjectShowcase() {
             const project = getProject(slug)!;
             const lead = index === 0;
             return (
-              <Link
+              <ProjectLink
                 key={slug}
                 href={`/projekt/${slug}`}
                 className={`group flex min-w-0 flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${lead ? "col-span-2 lg:col-span-7 lg:row-span-2" : "lg:col-span-5"}`}
               >
-                <div className={`relative overflow-hidden bg-white/10 ${lead ? "aspect-square sm:aspect-[4/3] lg:aspect-auto lg:flex-1" : "aspect-square sm:aspect-[4/3] lg:aspect-video"}`}>
-                  <Image
-                    src={project.gallery[photo]}
-                    alt={project.imageAlt}
-                    fill
-                    sizes={lead ? "(min-width: 1024px) 55vw, 90vw" : "(min-width: 1024px) 38vw, 45vw"}
-                    className={`object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105 ${lead ? "" : "object-[50%_25%]"}`}
-                  />
-                </div>
+                {/* The photo grows into the first photo of the project page. */}
+                <ViewTransition name={`projekt-${slug}`} share={{ photo: "photo", default: "none" }} default="none">
+                  <div className={`relative overflow-hidden bg-white/10 ${lead ? "aspect-square sm:aspect-[4/3] lg:aspect-auto lg:flex-1" : "aspect-square sm:aspect-[4/3] lg:aspect-video"}`}>
+                    <Image
+                      src={project.gallery[photo]}
+                      alt={project.imageAlt}
+                      fill
+                      sizes={lead ? "(min-width: 1024px) 55vw, 90vw" : "(min-width: 1024px) 38vw, 45vw"}
+                      className={`object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105 ${lead ? "" : "object-[50%_25%]"}`}
+                    />
+                  </div>
+                </ViewTransition>
                 <p className="mt-3 text-sm text-ink-muted max-[360px]:text-xs sm:mt-4">{project.location} · {project.year}</p>
                 <h3 className={`mt-1 font-display leading-tight font-bold tracking-tight name-link [overflow-wrap:anywhere] ${lead ? "text-[1.4rem]" : "text-[1.0625rem] sm:text-[1.4rem]"}`}>
                   {project.title}
                 </h3>
-              </Link>
+              </ProjectLink>
             );
           })}
         </div>

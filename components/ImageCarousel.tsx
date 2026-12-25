@@ -1,18 +1,25 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, ViewTransition } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { useImageSwipe } from "@/hooks/use-image-swipe";
 import { ArrowLeft, ArrowRight, ArrowsOut, X } from "@phosphor-icons/react";
+import { pressedPhoto } from "@/components/ProjectLink";
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 export type CarouselImage = { src: string; alt: string };
 
-export function ImageCarousel({ images, label }: { images: CarouselImage[]; label: string }) {
+export function ImageCarousel({ images, label, transitionName }: {
+  images: CarouselImage[];
+  label: string;
+  /** The photo grows out of the one with the same name on the page before. */
+  transitionName?: string;
+}) {
   const multiple = images.length > 1;
   const [viewport, api] = useEmblaCarousel({ loop: multiple, watchDrag: multiple });
   const [current, setCurrent] = useState(0);
+  const [underlay] = useState(() => pressedPhoto(images[0].src));
   const swipe = useImageSwipe(step => step === 1 ? api?.scrollNext(true) : api?.scrollPrev(true));
   useEffect(() => {
     if (!api) return;
@@ -38,20 +45,23 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
   return (
     <Dialog>
       <section aria-label={label} onKeyDown={navigate} className="min-w-0">
-        <div className="relative overflow-hidden bg-stone-200" ref={viewport}>
-          <div className="flex touch-pan-y touch-pinch-zoom">
-            {images.map((image, index) => (
-              <div key={image.src} className="relative aspect-[5/4] min-w-0 shrink-0 basis-full sm:aspect-[3/2] lg:aspect-[5/4]" aria-hidden={current !== index}>
-                <Image {...image} alt={image.alt} fill loading={index === 0 ? "eager" : "lazy"} sizes={sizes} className="object-cover" />
-              </div>
-            ))}
+        <ViewTransition name={transitionName} share={{ photo: "photo", default: "none" }} default="none">
+          <div className="relative overflow-hidden bg-stone-200" ref={viewport}>
+            <div className="flex touch-pan-y touch-pinch-zoom">
+              {images.map((image, index) => (
+                <div key={image.src} className="relative aspect-[5/4] min-w-0 shrink-0 basis-full bg-cover bg-center sm:aspect-[3/2] lg:aspect-[5/4]" aria-hidden={current !== index}
+                  style={index === 0 && underlay ? { backgroundImage: `url("${underlay}")` } : undefined}>
+                  <Image {...image} alt={image.alt} fill loading={index === 0 ? "eager" : "lazy"} sizes={sizes} className="object-cover" />
+                </div>
+              ))}
+            </div>
+            <DialogTrigger aria-label="Visa större bild" className="absolute inset-0 flex touch-pan-y touch-pinch-zoom cursor-zoom-in items-end justify-end p-3 focus-visible:outline-2 focus-visible:-outline-offset-4">
+              <span className="grid size-11 place-items-center rounded-full bg-white text-ink shadow">
+                <ArrowsOut size={21} />
+              </span>
+            </DialogTrigger>
           </div>
-          <DialogTrigger aria-label="Visa större bild" className="absolute inset-0 flex touch-pan-y touch-pinch-zoom cursor-zoom-in items-end justify-end p-3 focus-visible:outline-2 focus-visible:-outline-offset-4">
-            <span className="grid size-11 place-items-center rounded-full bg-white text-ink shadow">
-              <ArrowsOut size={21} />
-            </span>
-          </DialogTrigger>
-        </div>
+        </ViewTransition>
         {multiple && <Previews images={images} current={current} show={(index) => api?.scrollTo(index)} arrow={arrow} />}
         {multiple && <p className="sr-only" aria-live="polite">{current + 1} / {images.length}</p>}
       </section>
