@@ -3,12 +3,11 @@
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
-  ArrowRight, Bathtub, Check, SealCheck, CookingPot, GridFour,
-  Hammer, HouseLine, SpinnerGap, TreeEvergreen, User, Buildings, Briefcase,
+  Bathtub, Check, SealCheck, CookingPot, GridFour,
+  Hammer, HouseLine, SpinnerGap, TreeEvergreen,
 } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { QuoteReceipt, type SubmittedQuote } from "@/components/QuoteReceipt";
 import { ProjectPhotos } from "@/components/ProjectPhotos";
@@ -16,8 +15,6 @@ import { company } from "@/data/company";
 import { audiences, getAudience } from "@/data/audiences";
 import type { Service } from "@/data/services";
 import { getContactErrors, MAX_MESSAGE_LENGTH, MIN_MESSAGE_LENGTH } from "@/lib/contact-mail";
-
-const audienceIcons = { privat: User, brf: Buildings, foretag: Briefcase };
 
 const categories = [
   { slug: "koksrenovering", label: "Kök", icon: CookingPot, example: "Vi vill byta köksluckor och bänkskiva i vår lägenhet i Haninge." },
@@ -36,11 +33,11 @@ const details = [
 
 const emptyForm = { name: "", email: "", phone: "", message: "", website: "" };
 const fieldStyle = "scroll-mt-32 rounded-lg border-stone-300 bg-white px-3.5 text-base placeholder:text-stone-500 focus-visible:border-ink focus-visible:ring-ink/10 md:text-base";
-const panelStyle = "min-w-0 scroll-mt-[calc(var(--header-height)+0.75rem)] rounded-2xl border border-stone-200 bg-white p-4 max-sm:-mx-2 shadow-[0_12px_42px_-22px_rgba(54,44,28,0.22)] sm:p-8 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:py-[clamp(1.25rem,calc(10vh-3.5rem),2.5rem)] xl:px-10";
+const panelStyle = "min-w-0 scroll-mt-[calc(var(--header-height)+1rem)] lg:col-start-1 lg:row-start-2";
 
 type OnSent = (receipt: SubmittedQuote) => void;
 
-export function ContactForm({ children }: { children: React.ReactNode }) {
+export function ContactForm({ header, aside }: { header: React.ReactNode; aside: React.ReactNode }) {
   const [receipt, setReceipt] = useState<SubmittedQuote | null>(null);
 
   if (receipt) {
@@ -52,8 +49,9 @@ export function ContactForm({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      {children}
+      {header}
       <EnquiryForm onSent={setReceipt} />
+      {aside}
     </>
   );
 }
@@ -77,7 +75,6 @@ function LinkedChoices({ setSelected, setAudience }: {
 
 function EnquiryForm({ onSent }: { onSent: OnSent }) {
   const [audience, setAudience] = useState(() => getAudience(null));
-  const AudienceIcon = audienceIcons[audience.key];
   const [selected, setSelected] = useState<string[]>([]);
   const [form, setForm] = useState(emptyForm);
   const [photos, setPhotos] = useState<Blob[]>([]);
@@ -196,61 +193,24 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
       <Suspense><LinkedChoices setSelected={setSelected} setAudience={setAudience} /></Suspense>
       <fieldset disabled={sending} className="grid min-w-0 gap-4 sm:gap-5 lg:gap-[clamp(0.875rem,calc(5vh-1.5rem),1.375rem)]">
         <div className="@container">
-          <div className="flex flex-col-reverse items-start justify-between gap-4 sm:@min-[26rem]:flex-row sm:@min-[26rem]:items-center">
-            <h2 id="project-question" className="font-display text-xl leading-tight font-bold tracking-tight sm:text-3xl">
-              {audience.key === "privat" ? "Vad vill du göra?" : "Vad vill ni göra?"}
-            </h2>
-            <div role="group" aria-label="Jag gör förfrågan som"
-              className="grid w-full grid-cols-[1.4fr_0.8fr_1fr] rounded-xl bg-stone-100 p-1 sm:hidden">
+          <div className="flex flex-col-reverse gap-x-6 gap-y-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="shrink-0">
+              <h2 id="project-question" className="font-display text-xl leading-tight font-bold tracking-tight sm:text-2xl">
+                {audience.key === "privat" ? "Vad vill du göra?" : "Vad vill ni göra?"}
+              </h2>
+              <p className="mt-0.5 text-sm text-stone-600">{audience.key === "privat" ? "Valfritt. Du kan välja flera." : "Valfritt. Ni kan välja flera."}</p>
+            </div>
+            <div role="group" aria-label="Jag gör förfrågan som" className="grid grid-cols-[1.4fr_0.8fr_1fr] rounded-lg bg-stone-100 p-1 sm:w-80 sm:min-w-0">
               {audiences.map(({ key, label }) => (
                 <button key={key} type="button" aria-pressed={key === audience.key}
                   onClick={() => chooseAudience(key)}
-                  className="min-h-11 rounded-lg text-[13px] font-medium text-stone-600 aria-pressed:bg-white aria-pressed:font-semibold aria-pressed:text-ink aria-pressed:shadow-sm aria-pressed:ring-1 aria-pressed:ring-stone-200">
+                  className="min-h-11 cursor-pointer rounded-md text-[13px] font-medium text-stone-600 hover:text-ink aria-pressed:bg-white aria-pressed:font-semibold aria-pressed:text-ink aria-pressed:shadow-sm aria-pressed:ring-1 aria-pressed:ring-stone-300">
                   {label}
                 </button>
               ))}
             </div>
-            <Select
-              disabled={sending}
-              value={audience.key}
-              // Radix reports an empty value when a linked customer type is set before its options exist.
-              onValueChange={(key) => key && chooseAudience(key)}
-            >
-              <SelectTrigger
-                aria-label="Jag gör förfrågan som"
-                className="hidden min-h-11 cursor-pointer gap-3 rounded-full sm:flex border-stone-200 bg-stone-50 px-3.5 font-medium text-stone-800 hover:border-stone-400 hover:bg-white focus-visible:ring-stone-300/60 data-[state=open]:border-stone-400 data-[state=open]:bg-white [&>svg]:transition-transform [&[data-state=open]>svg]:rotate-180"
-              >
-                <SelectValue>
-                  <AudienceIcon weight="duotone" className="size-[18px]" />
-                  {audience.label}
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent
-                position="popper"
-                align="end"
-                sideOffset={4}
-                collisionPadding={14}
-                className="min-w-52 rounded-2xl border border-stone-200 bg-white p-1.5 shadow-[0_12px_36px_-10px_rgba(30,26,18,0.22)] ring-0"
-              >
-                {audiences.map(({ key, label }) => {
-                  const Icon = audienceIcons[key];
-                  return (
-                    <SelectItem
-                      key={key}
-                      value={key}
-                      textValue={label}
-                      className="min-h-12 cursor-pointer rounded-xl pl-3 font-medium text-stone-700 focus:bg-stone-100 data-[state=checked]:bg-[#f7f5ef] data-[state=checked]:text-ink [&>span:first-child]:right-3"
-                    >
-                      <Icon weight="duotone" className="size-5" />
-                      {label}
-                    </SelectItem>
-                  );
-                })}
-              </SelectContent>
-            </Select>
           </div>
-          <p className="mt-1 text-sm text-stone-600">{audience.key === "privat" ? "Valfritt. Du kan välja flera." : "Valfritt. Ni kan välja flera."}</p>
-          <div role="group" aria-labelledby="project-question" className="mt-2.5 grid grid-cols-3 gap-2">
+          <div role="group" aria-labelledby="project-question" className="mt-3 grid grid-cols-3 gap-2">
             {categories.map(({ slug, icon: Icon, label }) => {
               const checked = selected.includes(slug);
               return (
@@ -333,6 +293,7 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
               <Input
                 {...props}
                 autoCapitalize={name === "name" ? "words" : "none"}
+                spellCheck={false}
                 inputMode={props.type}
                 enterKeyHint={name === "phone" ? "done" : "next"}
                 id={name}
@@ -352,12 +313,12 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
         <p className="text-sm leading-5 text-stone-600">
           Vi använder dina uppgifter och eventuella bilder för att bedöma projektet och svara på din förfrågan.{" "}
           <a href="/integritetspolicy" target="_blank" rel="noopener noreferrer"
-            className="font-medium text-ink underline underline-offset-4">
+            className="font-medium whitespace-nowrap text-ink underline underline-offset-4">
             Läs vår integritetspolicy<span className="sr-only"> (öppnas i ny flik)</span>
           </a>
         </p>
         <Button type="submit" disabled={preparing || sending} className="h-13 w-full cursor-pointer gap-3 rounded-lg text-base font-semibold">
-          {sending ? <>Skickar… <SpinnerGap className="size-5 motion-safe:animate-spin" /></> : preparing ? "Förbereder bilder…" : <>Skicka förfrågan <ArrowRight className="size-5" /></>}
+          {sending ? <>Skickar… <SpinnerGap className="size-5 motion-safe:animate-spin" /></> : preparing ? "Förbereder bilder…" : "Skicka förfrågan"}
         </Button>
       </fieldset>
       {status === "photoError" ? (
