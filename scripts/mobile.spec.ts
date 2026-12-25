@@ -204,9 +204,9 @@ test("project filter, area search and FAQ work at 320px", async ({page}) => {
   await page.getByRole("button",{name:"Rensa sökning"}).tap();
   await search.fill("nacka");
   await page.locator("main a[href='/omraden/nacka']").tap();
-  const question = page.locator("main button[aria-expanded]").first();
-  await question.tap();
-  await expect(question).toHaveAttribute("aria-expanded","true");
+  const question = page.locator("main details").first();
+  await question.locator("summary").tap();
+  await expect(question.locator("p")).toBeInViewport();
 });
 
 test("customer reviews are readable on a short screen", async ({page},info) => {

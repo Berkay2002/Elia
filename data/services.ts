@@ -29,6 +29,16 @@ export const services: Service[] = [
           "Det beror på vilka rum som berörs. Vi går igenom när du behöver tillgång till kök och badrum och om vi kan arbeta i ett rum i taget.",
       },
       {
+        question: "Vad påverkar priset på en lägenhetsrenovering?",
+        answer:
+          "Hur många rum som berörs, i vilket skick väggar och golv är och om kök eller badrum ingår. Material kan också skilja mycket i pris. Vid ett besök går vi igenom rummen med dig innan du får offerten.",
+      },
+      {
+        question: "Kan ni ta bort en vägg?",
+        answer:
+          "Först behöver vi veta om väggen är bärande och om det finns el eller rör i den. Är den bärande krävs styrelsens tillstånd i en bostadsrätt, och arbetet kan behöva anmälas till kommunen.",
+      },
+      {
         question: "Kan ni bygga om ett kontor medan vi arbetar där?",
         answer:
           "Visa oss vilka arbetsplatser och mötesrum ni behöver ha kvar. Vi går igenom vad vi kan göra i etapper och vilka moment som kan störa verksamheten.",
@@ -47,6 +57,11 @@ export const services: Service[] = [
         question: "Vad ingår i en totalentreprenad?",
         answer:
           "Vi ansvarar för projektering och utförande enligt avtalet. Vi håller byggmöten och följer upp arbetet med förbesiktningar och en slutbesiktning. I offerten ser du vad som ingår.",
+      },
+      {
+        question: "När passar en totalentreprenad?",
+        answer:
+          "När flera slags arbeten ska samordnas, till exempel vid en tillbyggnad eller en större ombyggnad. Då ansvarar ett företag för både projektering och utförande, och du slipper hålla ihop avtal med varje hantverkare.",
       },
       {
         question: "Vad händer om priset eller tidsplanen behöver ändras?",
@@ -83,6 +98,16 @@ export const services: Service[] = [
         answer:
           "Priset beror på badrummets storlek, vilka material du väljer och om du vill flytta dusch eller handfat. Vid ett platsbesök kan vi jämföra kostnaden för att behålla planlösningen med att ändra den.",
       },
+      {
+        question: "Kan jag flytta toaletten eller duschen?",
+        answer:
+          "Ofta går det, men avloppet måste luta rätt och golvet är inte alltid tillräckligt djupt. Vi kontrollerar det innan du bestämmer planlösningen. Sitter golvbrunn och toalett kvar blir det mindre att riva.",
+      },
+      {
+        question: "Behöver jag föreningens tillstånd?",
+        answer:
+          "Ja, om ledningar för vatten och avlopp eller ventilationen ska ändras. Fråga också vilka intyg styrelsen vill ha efteråt, så att det är klart innan vi börjar.",
+      },
     ],
   },
   {
@@ -109,6 +134,11 @@ export const services: Service[] = [
           "Det beror på leveranserna och om vi behöver flytta el, vatten eller avlopp. Vi går igenom när det gamla köket ska tas ur bruk och när du kan använda det nya.",
       },
       {
+        question: "Vad påverkar priset på ett nytt kök?",
+        answer:
+          "Skåp, luckor och bänkskiva kan kosta väldigt olika. Sedan beror priset på hur mycket som ska rivas, om vatten, avlopp och el ska flyttas och om golv och väggar ska göras om samtidigt.",
+      },
+      {
         question: "Kan vi behålla delar av köket?",
         answer:
           "Ja, om stommarna är i gott skick kan det räcka att byta luckor och bänkskiva. Vi tittar på måtten och skicket tillsammans innan du bestämmer dig.",
@@ -117,6 +147,11 @@ export const services: Service[] = [
         question: "Kan ni samordna el och VVS?",
         answer:
           "Ja. Om du till exempel vill flytta diskhon eller spisen planerar vi in rörarbeten och el i rätt ordning med köksmontaget.",
+      },
+      {
+        question: "Behöver jag föreningens tillstånd för ett nytt kök?",
+        answer:
+          "Ja, om du ändrar ledningar för vatten, avlopp eller gas, ändrar ventilationen eller öppnar en bärande vägg. Nya luckor på de gamla stommarna brukar du inte behöva fråga om. Vänta med att beställa köket tills styrelsen har svarat.",
       },
     ],
   },
@@ -134,6 +169,11 @@ export const services: Service[] = [
           "Vi kontrollerar underlaget och ser om det behöver jämnas ut. Vi mäter också vid dörrar och trösklar så att det nya golvet får rätt höjd.",
       },
       {
+        question: "Ska jag välja parkett, laminat eller klinker?",
+        answer:
+          "Parkett har ett ytskikt av trä och kan ofta slipas när det har blivit slitet. Laminat står emot repor bra men går inte att slipa. Klinker tål vatten och passar i hall och badrum, men känns kallt utan golvvärme.",
+      },
+      {
         question: "Kan ni lägga samma golv i flera rum?",
         answer:
           "Ja. Vi går igenom hur brädorna ska ligga och var skarvar och övergångar hamnar, särskilt i öppningarna mellan rummen.",
@@ -142,6 +182,11 @@ export const services: Service[] = [
         question: "Måste det gamla golvet bort först?",
         answer:
           "Ibland går det att lägga ett nytt golv ovanpå det gamla. Vi bedömer skicket på det befintliga golvet och kontrollerar att dörrarna får plats att öppnas.",
+      },
+      {
+        question: "Får jag lägga vilket golv som helst i en bostadsrätt?",
+        answer:
+          "Fråga föreningen först. Många har krav på hur mycket stegljud som får höras hos grannen under. Det kan avgöra vilket golv och underlag du kan välja.",
       },
     ],
   },
@@ -156,7 +201,12 @@ export const services: Service[] = [
       {
         question: "Behöver en altan bygglov?",
         answer:
-          "Kontrollera med kommunen vad som gäller för din altan. Om det behövs bygglov ansvarar du för att ordna det inför byggstart.",
+          "Ofta inte. Inom detaljplan får den vara högst 1,8 meter hög om den ligger inom 3,6 meter från huset, och högst 1,2 meter längre bort. Bygger du närmare tomtgränsen än 4,5 meter behövs grannens skriftliga medgivande. Kommunen kan ha andra regler för din tomt, så fråga där först. Behövs bygglov ordnar du det innan vi börjar.",
+      },
+      {
+        question: "Behöver jag bygglov för staket eller plank?",
+        answer:
+          "Ett vanligt staket kräver inte bygglov. Ett plank är högre och tätare. Inom detaljplan gäller samma höjder för plank som för altaner, och står planket på altanen räknas höjden från marken till plankets överkant.",
       },
       {
         question: "Vilket trä ska jag välja till altanen?",

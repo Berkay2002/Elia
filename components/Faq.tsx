@@ -1,14 +1,11 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { CaretDown } from "@phosphor-icons/react/ssr";
 import { JsonLd } from "@/components/JsonLd";
 import { buildFaqJsonLd } from "@/lib/seo";
 
+type FaqItem = { question: string; answer: string };
+
 type FaqProps = {
-  items: Array<{ question: string; answer: string }>;
+  items: FaqItem[];
   heading?: string;
 };
 
@@ -20,18 +17,30 @@ export function Faq({ items, heading = "Vanliga frågor" }: FaqProps) {
       <h2 className="section-title">
         {heading}
       </h2>
-      <Accordion type="single" collapsible className="w-full border-y border-stone-200">
-        {items.map((item, index) => (
-          <AccordionItem key={item.question} value={`item-${index}`}>
-            <AccordionTrigger className="min-w-0 cursor-pointer gap-3 px-4 py-5 text-left [overflow-wrap:anywhere] sm:gap-6 text-base font-semibold sm:text-lg">
-              {item.question}
-            </AccordionTrigger>
-            <AccordionContent className="h-auto pb-6 text-base leading-relaxed text-stone-700">
-              {item.answer}
-            </AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
+      <FaqList items={items} />
     </section>
+  );
+}
+
+/** <details> keeps the answers in the HTML, for search engines and for visitors without JavaScript. */
+export function FaqList({ items }: { items: FaqItem[] }) {
+  return (
+    <div className="divide-y divide-stone-200 self-start overflow-hidden rounded-2xl border border-stone-200">
+      {items.map((item) => (
+        <details
+          key={item.question}
+          name="faq"
+          className="group open:bg-muted/50 details-content:grid details-content:grid-rows-[0fr] details-content:transition-[grid-template-rows,content-visibility] details-content:transition-discrete details-content:duration-200 details-content:ease-out motion-reduce:details-content:transition-none open:details-content:grid-rows-[1fr]"
+        >
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-3 px-4 py-5 text-base font-semibold outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset sm:gap-6 sm:text-lg [&::-webkit-details-marker]:hidden">
+            <h3 className="min-w-0 [overflow-wrap:anywhere]">{item.question}</h3>
+            <CaretDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+          </summary>
+          <div className="min-h-0 overflow-hidden">
+            <p className="px-4 pb-6 leading-relaxed text-stone-700">{item.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
   );
 }
