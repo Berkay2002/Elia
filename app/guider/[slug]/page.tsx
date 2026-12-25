@@ -74,7 +74,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
                   {list.map((item) => <li key={item} className="pl-1">{item}</li>)}
                 </ul>
               )}
-              {link && <Link className="text-link mt-2 underline" href={link.href}>{link.label}</Link>}
+              {link && <Link className="text-link mt-2 text-ink underline" href={link.href}>{link.label}</Link>}
             </div>
           </section>
         ))}
