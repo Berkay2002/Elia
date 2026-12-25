@@ -29,6 +29,7 @@ const categories = [
 
 // Services with a page but no choice of their own in the form.
 const withoutChoice: Record<string, string> = { tillbyggnad: "totalentreprenad", takrenovering: "renovering-ombyggnad" };
+const roofExample = "Vi vill lägga om tegeltaket på vårt radhus i Huddinge. Det är cirka 90 m² och har två takfönster.";
 
 const details = [
   { name: "name", label: "Namn", type: "text", autoComplete: "name", placeholder: "För- och efternamn" },
@@ -114,13 +115,13 @@ function LinkedChoices({ setSelected, setAudience, setLinks }: {
   const customer = params.get("kund");
 
   useLayoutEffect(() => {
-    const link = `${service} ${customer}`;
+    const link = `${linked} ${customer}`;
     // Going back in the browser must not undo what the visitor has changed since.
     if (draft?.links.includes(link)) return;
     setLinks((prev) => [...prev, link]);
     if (service) setSelected((prev) => [...new Set([...prev, service])]);
     if (customer) setAudience(getAudience(customer));
-  }, [service, customer, setSelected, setAudience, setLinks]);
+  }, [linked, service, customer, setSelected, setAudience, setLinks]);
 
   return null;
 }
@@ -152,7 +153,7 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
   const messageLength = form.message.trim().length;
   const messageError = (showErrors || messageLength > available) && errors.message;
   const example = audience.key === "privat" && choices.length === 1
-    ? choices[0].example
+    ? choices[0].slug === "renovering-ombyggnad" && links.some((link) => link.startsWith("takrenovering")) ? roofExample : choices[0].example
     : audience.example;
 
   // Keep what was filled in before the page's JavaScript had loaded.
