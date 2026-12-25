@@ -53,6 +53,11 @@ export default function PrivacyPage() {
               för att se hur webbplatsen används. Du kan återkalla samtycket när som helst via
               Cookieinställningar i sidfoten. Det påverkar inte tidigare behandling.
               {" "}<Link href="/cookies">Läs om cookies och ändra ditt val</Link>.</p>
+            <p>Vi räknar även sidvisningar med Vercel Web Analytics, som inte använder cookies.
+              Där ser vi vilka sidor som besöks, vilken webbplats besökaren kom från, ungefärlig
+              ort samt typ av enhet och webbläsare. Besök hålls isär med en kod som skapas ur
+              anropet till webbplatsen och slängs efter 24 timmar. Vi har ett berättigat intresse
+              av att se hur webbplatsen används.</p>
           </section>
 
           <section>
