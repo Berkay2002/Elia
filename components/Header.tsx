@@ -228,7 +228,7 @@ export function Header() {
 
                 <div className="shrink-0 border-t border-stone-200 p-4">
                   <SheetClose asChild>
-                    <Button asChild variant="brand" size="lg" className="h-12 w-full text-base">
+                    <Button asChild variant="brand" size="lg" className="h-12 w-full rounded-lg text-base font-semibold">
                       {careers ? careerAction : <QuoteLink>Begär kostnadsfri offert</QuoteLink>}
                     </Button>
                   </SheetClose>

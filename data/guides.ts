@@ -119,7 +119,7 @@ export const guides: Guide[] = [
     ],
     localRules: true,
     checked: "2026-12-25",
-    services: ["altan-staket-uteplats", "totalentreprenad"],
+    services: ["altan-staket-uteplats", "tillbyggnad"],
     projects: ["altan-och-staket-vaxholm", "tillbyggnad-ingaro"],
   },
   {
