@@ -18,7 +18,7 @@ export default function ProjectsPage() {
       <PageHeader
         crumbs={[{ name: "Hem", path: "/" }, { name: "Projekt", path: "/projekt" }]}
         title="Genomförda projekt"
-        visual={<p className="lead lg:self-end">Hur får man plats med förvaring under ett snedtak? Hur bygger man en altan på en sluttande tomt? Se bilderna och läs hur vi löste det.</p>}
+        lead="Hur får man plats med förvaring under ett snedtak? Hur bygger man en altan på en sluttande tomt? Se bilderna och läs hur vi löste det."
       />
       <ProjectBrowser />
       <CtaBand title="Planerar du något liknande?" />

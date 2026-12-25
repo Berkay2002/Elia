@@ -26,9 +26,9 @@ export function ProjectShowcase() {
               <Link
                 key={slug}
                 href={`/projekt/${slug}`}
-                className={`group flex min-w-0 flex-col rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${lead ? "col-span-2 lg:col-span-7 lg:row-span-2" : "lg:col-span-5"}`}
+                className={`group flex min-w-0 flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${lead ? "col-span-2 lg:col-span-7 lg:row-span-2" : "lg:col-span-5"}`}
               >
-                <div className={`relative overflow-hidden rounded-xl bg-white/10 ${lead ? "aspect-square sm:aspect-[4/3] lg:aspect-auto lg:flex-1" : "aspect-square sm:aspect-[4/3] lg:aspect-video"}`}>
+                <div className={`relative overflow-hidden bg-white/10 ${lead ? "aspect-square sm:aspect-[4/3] lg:aspect-auto lg:flex-1" : "aspect-square sm:aspect-[4/3] lg:aspect-video"}`}>
                   <Image
                     src={project.gallery[photo]}
                     alt={project.imageAlt}

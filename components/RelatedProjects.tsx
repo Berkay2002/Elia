@@ -11,7 +11,8 @@ const previewIndex: Record<string, number> = {
   "tillbyggnad-ingaro": 2,
 };
 
-function cover(project: ProjectPreview, avoid?: string) {
+/** The photo that shows a project best. */
+export function cover(project: ProjectPreview, avoid?: string) {
   const preferred = project.gallery[previewIndex[project.slug] ?? 0];
   if (preferred && preferred !== avoid) return preferred;
   return project.gallery.find((src) => src !== avoid) ?? project.gallery[0];
@@ -26,8 +27,8 @@ export function ProjectGrid({ projects, avoidImage, listing = false }: {
   return (
     <div className={`grid gap-x-6 gap-y-10 sm:grid-cols-2 ${projects.length > 2 ? "lg:grid-cols-3" : ""}`}>
       {projects.map((project, index) => (
-        <Link key={project.slug} href={`/projekt/${project.slug}`} className="group min-w-0 rounded-xl">
-          <div className="relative aspect-[5/4] overflow-hidden rounded-xl bg-stone-100">
+        <Link key={project.slug} href={`/projekt/${project.slug}`} className="group min-w-0">
+          <div className="relative aspect-[5/4] overflow-hidden bg-stone-100">
             <Image
               src={cover(project, avoidImage)}
               alt={project.imageAlt}

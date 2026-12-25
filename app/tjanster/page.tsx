@@ -15,9 +15,8 @@ export default function ServicesPage() {
       <PageHeader
         title={route.h1}
         crumbs={[{ name: "Hem", path: "/" }, { name: "Tjänster", path: route.path }]}
-        visual={<AudienceGuide part="intro" />}
       >
-        <AudienceGuide part="selector" />
+        <AudienceGuide part="intro" />
       </PageHeader>
       <AudienceGuide part="services" />
       <AreaLinks />

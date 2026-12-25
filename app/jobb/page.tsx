@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "@phosphor-icons/react/ssr";
 import { PageHeader } from "@/components/PageHeader";
@@ -27,13 +26,12 @@ export default function JobsPage() {
     <main>
       <PageHeader
         crumbs={[{ name: "Hem", path: "/" }, { name: "Lediga jobb", path }]}
-        title="Jobba hos EA Bygg & Detalj"
+        title={`Jobba hos ${company.displayName.replaceAll(" ", "\u00a0")}`}
         lead="Hos oss kan du ena dagen passa in ett kök i en lägenhet och nästa dag bygga om ett kontor. Vi arbetar i hela Storstockholm, nära både kunder och kollegor."
-        visual={<Image src="/images/snickarhyvel.webp" width={1100} height={733} sizes="(min-width:1024px) 42vw, 80vw" priority alt="" className="mx-auto w-4/5 max-w-md mix-blend-multiply max-sm:max-w-56" />}
       >
-        <Link href="/om-oss" className="text-link mt-4">Lär känna oss <ArrowRight /></Link>
+        <Link href="/om-oss" className="text-link mt-3">Lär känna oss <ArrowRight /></Link>
       </PageHeader>
-      <section id="tjanster" aria-labelledby="open-roles-heading" className="site-width section-pad scroll-mt-[var(--header-height)]">
+      <section id="tjanster" aria-labelledby="open-roles-heading" className="site-width pt-3 pb-12 scroll-mt-[var(--header-height)] md:pb-18 xl:pb-22">
         <h2 id="open-roles-heading" className="section-title">Lediga jobb</h2>
         <div className="mt-8 divide-y divide-stone-300 border-y border-stone-300">
           {jobs.map((job) => (

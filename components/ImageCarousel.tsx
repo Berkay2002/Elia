@@ -41,7 +41,7 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
   return (
     <Dialog>
       <section aria-label={label} onKeyDown={navigate} className="min-w-0">
-        <div className="relative overflow-hidden rounded-xl bg-stone-200" ref={viewport}>
+        <div className="relative overflow-hidden bg-stone-200" ref={viewport}>
           <div className="flex touch-pan-y touch-pinch-zoom">
             {images.map((image, index) => (
               <div key={image.src} className="relative aspect-[5/4] min-w-0 shrink-0 basis-full sm:aspect-[3/2] lg:aspect-[5/4]" aria-hidden={current !== index}>
@@ -60,8 +60,8 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
             <div className="hidden flex-wrap gap-1 sm:flex">
               {images.map((image, index) => (
                 <button key={image.src} type="button" aria-label={`Visa bild ${index + 1}`} aria-pressed={current === index} onClick={() => api?.scrollTo(index)}
-                  className="size-11 cursor-pointer rounded-lg border-2 border-transparent p-0.5 opacity-60 hover:opacity-100 aria-pressed:border-brand aria-pressed:opacity-100 xl:size-13">
-                  <span className="relative block size-full overflow-hidden rounded">
+                  className="size-11 cursor-pointer border-2 border-transparent p-0.5 opacity-60 hover:opacity-100 aria-pressed:border-brand aria-pressed:opacity-100 xl:size-13">
+                  <span className="relative block size-full overflow-hidden">
                     <Image src={image.src} alt="" sizes="52px" fill className="object-cover" />
                   </span>
                 </button>

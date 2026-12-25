@@ -62,8 +62,8 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
   return (
     <main>
-      <header className="paper">
-        <div className="site-width pt-3 pb-7 sm:py-8 lg:pb-16">
+      <header>
+        <div className="site-width pt-4 sm:pt-8">
           <Breadcrumbs items={[
             { name: "Hem", path: "/" },
             { name: "Projekt", path: "/projekt" },

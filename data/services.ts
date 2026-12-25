@@ -26,6 +26,10 @@ export const services: Service[] = [
       "Vi renoverar lägenheter och anpassar kontor. Ibland räcker det med nya golv och snickerier. I andra fall behöver vi ändra planlösningen.",
     image: "/images/projects/lagenhetsrenovering-sickla/01.jpg",
     imageAlt: "Renoverad lägenhet med nya ytor och golv",
+    gallery: [
+      { src: "/images/projects/lagenhetsrenovering-sickla/03.jpg", alt: "Samma lägenhet under rivningen, med gamla tapeter på golvet" },
+      { src: "/images/projects/lagenhetsrenovering-sickla/02.jpg", alt: "Hall och kök med vita väggar och ljust trägolv" },
+    ],
     faqs: [
       {
         question: "Kan jag bo kvar under renoveringen?",
@@ -57,6 +61,10 @@ export const services: Service[] = [
       "Du har en kontaktperson för hela bygget. Vi planerar arbetet, samordnar hantverkarna och följer upp resultatet med dig.",
     image: "/images/projects/tillbyggnad-ingaro/04.jpg",
     imageAlt: "Trästomme och grund till en tillbyggnad på Ingarö",
+    gallery: [
+      { src: "/images/projects/tillbyggnad-ingaro/05.jpg", alt: "Tillbyggnadens stomme med tak och öppningar för fönster" },
+      { src: "/images/projects/tillbyggnad-ingaro/02.jpg", alt: "Tillbyggnadens vägg med vindskydd och spikläkt" },
+    ],
     faqs: [
       {
         question: "Vad ingår i en totalentreprenad?",
@@ -127,11 +135,11 @@ export const services: Service[] = [
     gallery: [
       {
         src: "/images/kitchen/kitchen-1.png",
-        alt: "Mörkt kök med köksö, ugn och nytt trägolv",
+        alt: "Mörkt hörnkök med ugn, trägolv och stor vit taklampa",
       },
       {
         src: "/images/kitchen/kitchen-3.png",
-        alt: "Mörkt kök med bänkskiva, diskho och integrerade vitvaror",
+        alt: "Mörkt kök med bänkskiva i trä, vitt kakel och vitrinskåp",
       },
     ],
     faqs: [
@@ -170,6 +178,7 @@ export const services: Service[] = [
       "Vi lägger parkett, laminat och klinker. Vi ser över underlaget och passar in socklar och lister där golvet möter väggar, karmar och andra rum.",
     image: "/images/projects/nytt-golv/04.jpg",
     imageAlt: "Nytt trägolv i hela bostaden",
+    gallery: [{ src: "/images/projects/nytt-golv/06.jpg", alt: "Trägolvet i samma bostad, fram till köket" }],
     faqs: [
       {
         question: "Vad gör ni innan ni lägger golvet?",
@@ -206,6 +215,10 @@ export const services: Service[] = [
       "Vi bygger altaner, trappor och staket i trä. Vi anpassar höjden efter dörren till huset och planerar stegen ner mot trädgården.",
     image: "/images/projects/altan-arbete/01.jpg",
     imageAlt: "Nybyggd altan i trä",
+    gallery: [
+      { src: "/images/projects/altan-arbete/02.jpg", alt: "Altanens svängda trappsteg sedda från gräset" },
+      { src: "/images/projects/altan-arbete/05.jpg", alt: "Altangolvet med trappstegen längst bort" },
+    ],
     faqs: [
       {
         question: "Behöver en altan bygglov?",

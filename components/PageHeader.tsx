@@ -5,21 +5,34 @@ type PageHeaderProps = {
   title: string;
   lead?: string;
   children?: React.ReactNode;
+  /** Photo beside the text, below it on phones. Without one, the lead stands beside the title. */
   visual?: React.ReactNode;
 };
 
 export function PageHeader({ crumbs, title, lead, children, visual }: PageHeaderProps) {
+  const text = (
+    <div className="min-w-0">
+      {lead && <p className="lead">{lead}</p>}
+      {children}
+    </div>
+  );
   return (
-    <header className="paper">
-      <div className="site-width grid grid-cols-1 items-center gap-5 py-5 sm:gap-6 sm:py-12 lg:grid-cols-2 lg:gap-[5vw] lg:py-16">
-        <div className="min-w-0">
-          <Breadcrumbs items={crumbs} />
-          <h1 className="page-title sm:mt-7">{title}</h1>
-          {lead && <p className="lead mt-3 sm:mt-5">{lead}</p>}
-          {children}
+    <header className="site-width pt-5 pb-7 sm:pt-8 sm:pb-10 lg:pb-12">
+      <Breadcrumbs items={crumbs} />
+      {visual ? (
+        <div className="grid grid-cols-1 gap-x-[5vw] gap-y-7 sm:mt-8 lg:grid-cols-2 lg:items-center">
+          <div className="min-w-0">
+            <h1 className="page-title mb-4 sm:mb-5">{title}</h1>
+            {text}
+          </div>
+          <div className="min-w-0">{visual}</div>
         </div>
-        {visual}
-      </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 sm:mt-8 lg:mt-12 lg:grid-cols-[1.3fr_1fr] lg:gap-x-[6vw]">
+          <h1 className="page-title">{title}</h1>
+          <div className="min-w-0 lg:self-end">{text}</div>
+        </div>
+      )}
     </header>
   );
 }

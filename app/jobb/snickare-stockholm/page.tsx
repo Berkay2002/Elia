@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { EnvelopeSimple, MapPin, Phone } from "@phosphor-icons/react/ssr";
 import { PageHeader } from "@/components/PageHeader";
+import { ProjectPhoto } from "@/components/PhotoCredit";
 import { company } from "@/data/company";
 import { buildRecruitmentMetadata } from "@/lib/seo";
 
@@ -49,11 +49,7 @@ export default function CarpenterJobPage() {
         ]}
         title={title}
         lead="Vi söker dig som vill arbeta med allt från köksmontage och altanbyggen till ombyggnad av lägenheter och kontor. Du har kontakt med kunden och samarbetar med andra hantverkare."
-        visual={
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-            <Image src="/images/projects/tillbyggnad-ingaro/05.jpg" alt="Trästomme under arbete vid en tillbyggnad på Ingarö" fill priority sizes="(min-width:1024px) 46vw, 90vw" className="object-cover" />
-          </div>
-        }
+        visual={<ProjectPhoto slug="tillbyggnad-ingaro" src="/images/projects/tillbyggnad-ingaro/05.jpg" alt="Trästomme med tak till en tillbyggnad på Ingarö" />}
       >
         <p className="mt-5 flex items-center gap-2 text-sm"><MapPin size={18} />Storstockholm · Bygg och renovering</p>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">

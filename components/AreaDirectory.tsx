@@ -13,13 +13,13 @@ export function AreaDirectory({ places }: { places: { name: string; slug: string
   const term = searchable(query);
   const matches = places.filter(({ name }) => searchable(name).includes(term));
   return (
-    <section className="site-width section-pad">
+    <section className="site-width pt-3 pb-12 md:pb-18 xl:pb-22">
       <div className="mb-7 flex flex-wrap items-center justify-between gap-5">
         <h2 className="section-title">Hitta ditt område</h2>
         <div className="relative w-full sm:max-w-sm">
           <MagnifyingGlass className="pointer-events-none absolute top-3.5 left-4 size-5" />
           <input inputMode="search" enterKeyHint="search" autoComplete="off" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Sök på ort eller kommun"
-            placeholder="Sök på ort eller kommun" className="h-12 w-full rounded-lg border border-stone-300 px-12 placeholder:text-stone-500 focus-visible:outline-2 focus-visible:outline-ink" />
+            placeholder="Sök på ort eller kommun" className="h-12 w-full rounded-lg border border-stone-300 px-12 placeholder-shown:pr-3 placeholder:text-stone-500 focus-visible:outline-2 focus-visible:outline-ink" />
           {query && <button aria-label="Rensa sökning" className="absolute top-0 right-0 grid size-12 cursor-pointer place-items-center" onClick={() => setQuery("")}><X size={20} /></button>}
         </div>
       </div>
