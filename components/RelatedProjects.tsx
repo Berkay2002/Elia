@@ -5,7 +5,7 @@ import { Images } from "@phosphor-icons/react/ssr";
 import { ProjectLink } from "@/components/ProjectLink";
 import type { Project } from "@/data/projects";
 
-type ProjectPreview = Pick<Project, "gallery" | "imageAlt" | "slug" | "title" | "location" | "year">;
+type ProjectPreview = Pick<Project, "gallery" | "imageAlt" | "slug" | "title" | "location" | "year" | "summary">;
 
 const previewIndex: Record<string, number> = {
   "altan-arbete": 3,
@@ -25,10 +25,12 @@ export function ProjectGrid({ projects, avoidImage, listing = false }: {
   listing?: boolean;
 }) {
   const Heading = listing ? "h2" : "h3";
+  // On wider screens a project on its own has its text beside the photo.
+  const alone = projects.length === 1;
   return (
     <div className={`grid gap-x-6 gap-y-10 sm:grid-cols-2 ${projects.length > 2 ? "lg:grid-cols-3" : ""}`}>
       {projects.map((project, index) => (
-        <ProjectLink key={project.slug} href={`/projekt/${project.slug}`} className="group min-w-0">
+        <ProjectLink key={project.slug} href={`/projekt/${project.slug}`} className={`group min-w-0 ${alone ? "grid gap-x-6 sm:col-span-2 sm:grid-cols-2 sm:items-end" : ""}`}>
           {/* The photo grows into the first photo of the project page. */}
           <ViewTransition name={`projekt-${project.slug}`} share={{ photo: "photo", default: "none" }} default="none">
             <div className="relative aspect-[5/4] overflow-hidden bg-stone-100">
@@ -45,10 +47,13 @@ export function ProjectGrid({ projects, avoidImage, listing = false }: {
               </span>
             </div>
           </ViewTransition>
-          <p className="mt-4 text-sm text-stone-600">{project.location} <span className="ml-2 inline-block">{project.year}</span></p>
-          <Heading className="mt-1 font-display text-[1.4rem] leading-tight font-bold tracking-tight name-link [overflow-wrap:anywhere]">
-            {project.title}
-          </Heading>
+          <div className={alone ? "lg:pl-[3vw]" : undefined}>
+            <p className="mt-4 text-sm text-stone-600">{project.location} <span className="ml-2 inline-block">{project.year}</span></p>
+            <Heading className="mt-1 font-display text-[1.4rem] leading-tight font-bold tracking-tight name-link [overflow-wrap:anywhere]">
+              {project.title}
+            </Heading>
+            {alone && <p className="lead mt-3 max-sm:hidden">{project.summary}</p>}
+          </div>
         </ProjectLink>
       ))}
     </div>
