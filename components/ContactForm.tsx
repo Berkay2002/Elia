@@ -16,6 +16,7 @@ import { audiences, getAudience } from "@/data/audiences";
 import type { Service } from "@/data/services";
 import { correctedEmail } from "@/lib/email-typo";
 import { getContactErrors, MAX_MESSAGE_LENGTH, MIN_MESSAGE_LENGTH } from "@/lib/contact-mail";
+import { sendForm } from "@/lib/send-form";
 
 const categories = [
   { slug: "koksrenovering", label: "Kök", icon: CookingPot, example: "Vi vill byta köksluckor och bänkskiva i vår lägenhet i Haninge." },
@@ -99,6 +100,7 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
   const [photos, setPhotos] = useState(() => draft?.photos ?? []);
   const [preparing, setPreparing] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "error" | "offline" | "photoError">("idle");
+  const [sent, setSent] = useState(0);
   const [showErrors, setShowErrors] = useState(false);
   const [checkedEmail, setCheckedEmail] = useState("");
   const suggestion = checkedEmail === form.email && correctedEmail(form.email);
@@ -176,6 +178,7 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
 
     inFlight.current = true;
     setStatus("sending");
+    setSent(0);
     try {
       const content = JSON.stringify([prefix, form]);
       // A retry of the same request keeps its idempotency key.
@@ -187,17 +190,12 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
       const body = new FormData();
       for (const [key, value] of Object.entries(fields)) body.append(key, value);
       photos.forEach((photo, i) => body.append("photos", photo, `bild-${i + 1}.jpg`));
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        body,
-        signal: AbortSignal.timeout(photos.length ? 60000 : 25000),
-      });
-      if (photos.length && (response.status === 413 || response.status === 422)) {
+      const { status: code, answer } = await sendForm("/api/contact", body, setSent);
+      if (photos.length && (code === 413 || code === 422)) {
         setStatus("photoError");
         return;
       }
-      const result = response.ok ? await response.json() : null;
-      if (!result?.id) {
+      if (!answer?.id) {
         setStatus("error");
         return;
       }
@@ -212,7 +210,7 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
         services: choices.map(({ label }) => label),
         photos,
         submittedAt: new Date(),
-        confirmationSent: result.confirmationSent === true,
+        confirmationSent: answer.confirmationSent === true,
       });
     } catch {
       setStatus(navigator.onLine ? "error" : "offline");
@@ -393,8 +391,8 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
             Läs vår integritetspolicy<span className="sr-only"> (öppnas i ny flik)</span>
           </a>
         </p>
-        <Button type="submit" disabled={preparing || sending} className="h-13 w-full cursor-pointer gap-3 rounded-lg text-base font-semibold">
-          {sending ? <>Skickar… <SpinnerGap className="size-5 motion-safe:animate-spin" /></> : preparing ? "Förbereder bilder…" : "Skicka förfrågan"}
+        <Button type="submit" disabled={preparing || sending} className={`h-13 w-full cursor-pointer gap-3 rounded-lg text-base font-semibold tabular-nums ${sending ? "disabled:opacity-100" : ""}`}>
+          {sending ? <>{photos.length > 0 && sent < 100 ? `Skickar bilder ${sent} %` : "Skickar…"} <SpinnerGap className="size-5 motion-safe:animate-spin" /></> : preparing ? "Förbereder bilder…" : "Skicka förfrågan"}
         </Button>
       </fieldset>
       {status !== "idle" && status !== "sending" ? (
