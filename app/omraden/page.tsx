@@ -10,11 +10,10 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Områden vi bygger i | Storstockholm",
   description:
     "EA Bygg & Detalj arbetar i hela Storstockholm, med fokus på Haninge och Söderort. Hitta din ort och se exempel på vad vi kan hjälpa dig med.",
-  keywords: ["byggföretag haninge", "renovering stockholm söderort"],
 });
 
 export default function OmradenPage() {
-  const places = areas.map(({ slug, name }) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name, "sv"));
+  const places = areas.map(({ slug, name, parts }) => ({ slug, name, parts })).sort((a, b) => a.name.localeCompare(b.name, "sv"));
   return (
     <main>
       <PageHeader

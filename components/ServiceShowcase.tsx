@@ -21,10 +21,10 @@ export function ServiceShowcase() {
       </div>
       <ul className="max-lg:divide-y max-lg:divide-stone-300 max-lg:border-y max-lg:border-stone-300 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:gap-y-10">
         {ordered.map((service, index) => (
-          <li key={service.slug} className={index < 2 ? "lg:col-span-6" : "lg:col-span-3"}>
+          <li key={service.slug} className={index < 2 ? "lg:col-span-6" : "lg:col-span-4"}>
             <Link href={`/tjanster/${service.slug}`} className="group grid grid-cols-[1fr_5.5rem] items-center gap-x-4 py-2 max-[359px]:grid-cols-[1fr_4.5rem] sm:grid-cols-[1fr_9rem] sm:gap-x-8 lg:block lg:py-0">
               <div className={`relative order-last aspect-[5/4] bg-stone-100 sm:aspect-[3/2] ${index < 2 ? "lg:aspect-[5/4]" : ""}`}>
-                <Image src={service.image} alt={service.imageAlt} fill sizes={`(min-width:1024px) ${index < 2 ? "45vw" : "23vw"}, (min-width:640px) 144px, 88px`} className="object-cover" />
+                <Image src={service.image} alt={service.imageAlt} fill sizes={`(min-width:1024px) ${index < 2 ? "45vw" : "30vw"}, (min-width:640px) 144px, 88px`} className="object-cover" />
               </div>
               <h3 className={`font-display text-xl leading-tight font-bold tracking-tight name-link [overflow-wrap:anywhere] sm:text-2xl lg:mt-4 ${index < 2 ? "lg:text-3xl" : "lg:text-xl"}`}>{service.title}</h3>
             </Link>

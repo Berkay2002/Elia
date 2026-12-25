@@ -18,11 +18,12 @@ datafilen.
 
 1. Skapa mappen `public/images/projects/<slug>/` och lägg in bilderna.
 2. Lägg till en post i `data/projects.ts` (se exemplet nedan).
-3. Lägg till projektet i `public/llms.txt` under "## Projekt" (filen är
+3. Beskriv varje bild i `data/photos.ts`: vad den visar, i några ord.
+4. Lägg till projektet i `public/llms.txt` under "## Projekt" (filen är
    handredigerad och uppdateras inte automatiskt).
-4. Kör `bun run verify`. Kontrollen `test:assets` misslyckas om en bild som
+5. Kör `bun run verify`. Kontrollen `test:assets` misslyckas om en bild som
    datafilen pekar på saknas på disk eller ligger utanför projektets mapp.
-5. Sidan och sitemap uppdateras vid nästa bygge.
+6. Sidan och sitemap uppdateras vid nästa bygge.
 
 ### Exempel
 
@@ -33,7 +34,8 @@ datafilen.
   category: "altan",
   location: "Tyresö",
   areaSlug: "tyreso",
-  serviceSlug: "altan-staket-uteplats",
+  serviceSlugs: ["altan-staket-uteplats"],
+  guideSlug: "bygglov-altan-plank-tillbyggnad",
   summary: "En altan i trä byggdes på en tomt i Tyresö, från underkonstruktion till färdigt trädeck.",
   description: [
     "Stycke ett om utgångsläget och vad kunden ville uppnå.",
@@ -53,8 +55,9 @@ datafilen.
 - Slugs utan å, ä, ö (skriv `tyreso`, `ingaro`).
 - Inga långa tankstreck (em dash) i texter. Använd kommatecken eller punkt.
 - All text på svenska.
-- `areaSlug` måste finnas i `data/areas.ts` och `serviceSlug` i
-  `data/services.ts`. Båda är valfria.
+- `areaSlug` måste finnas i `data/areas.ts` och `serviceSlugs` i
+  `data/services.ts`. `areaSlug` är valfri. `serviceSlugs` måste finnas men
+  får vara tom, om ingen tjänst passar.
 - Kategori måste vara ett av värdena i `projectCategories`.
 
 ## Källmaterial
@@ -64,7 +67,8 @@ Bilderna i de befintliga projekten kommer från företagets Instagram. Arkivet
 blir publikt nedladdningsbart). Zipens `metadata.json` innehåller text, datum
 och länk per inlägg.
 
-I `docs/bilder/nytt-golv/` ligger fyra bilder till av den möblerade bostaden.
+Bilderna `07.jpg` till `12.jpg` av den möblerade bostaden i `nytt-golv` kom från
+utvecklaren den 25 december 2026. Fyra av dem ligger i `docs/bilder/nytt-golv/`.
 De visas inte på sajten: `11.jpg` är ett sovrum och de andra liknar bilderna som
 redan visas.
 

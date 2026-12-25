@@ -5,17 +5,24 @@ export type Service = {
     | "badrumsrenovering"
     | "koksrenovering"
     | "golvlaggning"
-    | "altan-staket-uteplats";
+    | "altan-staket-uteplats"
+    | "tillbyggnad"
+    | "takrenovering";
   title: string;
   summary: string;
   image: string;
   imageAlt: string;
-  gallery?: Array<{ src: string; alt: string }>;
+  /** More photos of the service, described in photos.ts. */
+  gallery?: string[];
   faqs: Array<{ question: string; answer: string; link?: { label: string; href: string } }>;
 };
 
+const quoteGuide = { label: "Jämföra offerter", href: "/guider/jamfora-offerter" };
 const permitGuide = { label: "Bygglov för altan, plank och tillbyggnad", href: "/guider/bygglov-altan-plank-tillbyggnad" };
 const wallGuide = { label: "Ta bort en vägg", href: "/guider/ta-bort-vagg" };
+const floorGuide = { label: "Slipa eller byta golv", href: "/guider/slipa-eller-byta-golv" };
+const bathroomGuide = { label: "Så går en badrumsrenovering till", href: "/guider/renovera-badrum" };
+const atticGuide = { label: "Inreda vinden", href: "/guider/inreda-vind" };
 const cooperativeGuide = { label: "Renovera i bostadsrätt", href: "/guider/renovera-bostadsratt" };
 
 export const services: Service[] = [
@@ -27,8 +34,8 @@ export const services: Service[] = [
     image: "/images/projects/lagenhetsrenovering-sickla/01.jpg",
     imageAlt: "Renoverad lägenhet med nya ytor och golv",
     gallery: [
-      { src: "/images/projects/lagenhetsrenovering-sickla/03.jpg", alt: "Samma lägenhet under rivningen, med gamla tapeter på golvet" },
-      { src: "/images/projects/lagenhetsrenovering-sickla/02.jpg", alt: "Hall och kök med vita väggar och ljust trägolv" },
+      "/images/projects/lagenhetsrenovering-sickla/03.jpg",
+      "/images/projects/lagenhetsrenovering-sickla/02.jpg",
     ],
     faqs: [
       {
@@ -40,6 +47,7 @@ export const services: Service[] = [
         question: "Vad påverkar priset på en lägenhetsrenovering?",
         answer:
           "Hur många rum som berörs, i vilket skick väggar och golv är och om kök eller badrum ingår. Material kan också skilja mycket i pris. Vid ett besök går vi igenom rummen med dig innan du får offerten.",
+        link: quoteGuide,
       },
       {
         question: "Kan ni ta bort en vägg?",
@@ -62,8 +70,8 @@ export const services: Service[] = [
     image: "/images/projects/tillbyggnad-ingaro/04.jpg",
     imageAlt: "Trästomme och grund till en tillbyggnad på Ingarö",
     gallery: [
-      { src: "/images/projects/tillbyggnad-ingaro/05.jpg", alt: "Tillbyggnadens stomme med tak och öppningar för fönster" },
-      { src: "/images/projects/tillbyggnad-ingaro/02.jpg", alt: "Tillbyggnadens vägg med vindskydd och spikläkt" },
+      "/images/projects/tillbyggnad-ingaro/05.jpg",
+      "/images/projects/tillbyggnad-ingaro/02.jpg",
     ],
     faqs: [
       {
@@ -80,6 +88,7 @@ export const services: Service[] = [
         question: "Vad händer om priset eller tidsplanen behöver ändras?",
         answer:
           "Vi hör av oss, förklarar vad som behöver ändras och går igenom konsekvenserna för priset och slutdatumet. Vi gör ändringen först när vi är överens med dig.",
+        link: quoteGuide,
       },
       {
         question: "Vad ansvarar jag själv för?",
@@ -95,12 +104,13 @@ export const services: Service[] = [
     summary:
       "Vi renoverar badrum med plats för det du behöver i vardagen. Tillsammans går vi igenom var dusch, handfat och förvaring passar bäst.",
     image: "/images/bathroom.jpg",
-    imageAlt: "Nytt badrum med kakel och våtrumstätning",
+    imageAlt: "Fristående badkar framför en grå vägg med gröna växter",
     faqs: [
       {
         question: "Hur lång tid tar en badrumsrenovering?",
         answer:
           "Tiden beror bland annat på hur mycket vi behöver riva och om vatten eller avlopp ska flyttas. Inför byggstart går vi igenom tidsplanen och hur länge du behöver klara dig utan badrummet.",
+        link: bathroomGuide,
       },
       {
         question: "Vilken dokumentation får jag?",
@@ -133,14 +143,8 @@ export const services: Service[] = [
     image: "/images/kitchen/kitchen-2.png",
     imageAlt: "Ljust renoverat kök med nya skåp och bänkskiva",
     gallery: [
-      {
-        src: "/images/kitchen/kitchen-1.png",
-        alt: "Mörkt hörnkök med ugn, trägolv och stor vit taklampa",
-      },
-      {
-        src: "/images/kitchen/kitchen-3.png",
-        alt: "Mörkt kök med bänkskiva i trä, vitt kakel och vitrinskåp",
-      },
+      "/images/kitchen/kitchen-1.png",
+      "/images/kitchen/kitchen-3.png",
     ],
     faqs: [
       {
@@ -179,9 +183,9 @@ export const services: Service[] = [
     image: "/images/projects/nytt-golv/04.jpg",
     imageAlt: "Nytt trägolv i hela bostaden",
     gallery: [
-      { src: "/images/projects/nytt-golv/10.jpg", alt: "Samma golv när bostaden är möblerad, med matbordet vid köket" },
-      { src: "/images/projects/nytt-golv/07.jpg", alt: "Vardagsrummet i samma bostad" },
-      { src: "/images/projects/nytt-golv/06.jpg", alt: "Trägolvet fram till köket innan möblerna kom på plats" },
+      "/images/projects/nytt-golv/10.jpg",
+      "/images/projects/nytt-golv/07.jpg",
+      "/images/projects/nytt-golv/06.jpg",
     ],
     faqs: [
       {
@@ -203,6 +207,7 @@ export const services: Service[] = [
         question: "Måste det gamla golvet bort först?",
         answer:
           "Ibland går det att lägga ett nytt golv ovanpå det gamla. Vi bedömer skicket på det befintliga golvet och kontrollerar att dörrarna får plats att öppnas.",
+        link: floorGuide,
       },
       {
         question: "Får jag lägga vilket golv som helst i en bostadsrätt?",
@@ -220,8 +225,8 @@ export const services: Service[] = [
     image: "/images/projects/altan-arbete/01.jpg",
     imageAlt: "Nybyggd altan i trä",
     gallery: [
-      { src: "/images/projects/altan-arbete/02.jpg", alt: "Altanens svängda trappsteg sedda från marken" },
-      { src: "/images/projects/altan-arbete/05.jpg", alt: "Altangolvet med trappstegen längst bort" },
+      "/images/projects/altan-arbete/02.jpg",
+      "/images/projects/altan-arbete/05.jpg",
     ],
     faqs: [
       {
@@ -245,6 +250,88 @@ export const services: Service[] = [
         question: "Kan ni bygga en altan på en sluttande tomt?",
         answer:
           "Ja. Vi mäter nivåskillnaden mellan huset och trädgården och går igenom var trappstegen passar bäst. Ibland är det bättre att dela upp altanen i flera nivåer.",
+      },
+    ],
+  },
+  {
+    slug: "tillbyggnad",
+    title: "Tillbyggnad",
+    summary:
+      "Vi bygger ut villor och fritidshus när ett rum till behövs. Vi planerar hur golv, tak och fasad ska möta huset som redan står där.",
+    image: "/images/projects/tillbyggnad-ingaro/05.jpg",
+    imageAlt: "Väggreglar och tak på plats i en tillbyggnad på Ingarö",
+    gallery: [
+      "/images/projects/tillbyggnad-ingaro/04.jpg",
+      "/images/projects/tillbyggnad-ingaro/02.jpg",
+      "/images/projects/tillbyggnad-ingaro/03.jpg",
+    ],
+    faqs: [
+      {
+        question: "Behöver en tillbyggnad bygglov?",
+        answer:
+          "Ofta inte vid ett småhus. Tillbyggnaden får vara högst 30 kvadratmeter och inte högre än husets taknock, och den ska stå minst 4,5 meter från tomtgränsen om grannen inte har godkänt något annat skriftligt. Det som tidigare har byggts till utan lov räknas in. Fråga kommunen vad som gäller hos dig. Behövs bygglov ordnar du det innan vi börjar.",
+        link: permitGuide,
+      },
+      {
+        question: "Behöver jag anmäla tillbyggnaden till kommunen?",
+        answer:
+          "Ja, om du drar in vatten och avlopp, sätter in en eldstad eller ändrar ventilationen. Det kan också behövas när husets bärande delar eller brandskydd påverkas. Anmälan ska vara klar innan arbetet börjar.",
+      },
+      {
+        question: "Kan vi bo kvar medan ni bygger?",
+        answer:
+          "Mycket av arbetet sker utanför huset. Det märks mest när vi öppnar ytterväggen mot den nya delen. Vi går igenom när det ska ske och vilka rum som berörs.",
+      },
+      {
+        question: "Vad påverkar priset på en tillbyggnad?",
+        answer:
+          "Storleken, marken och grunden, antalet fönster och om rummet ska ha vatten och avlopp. Det spelar också roll hur mycket av det gamla huset som behöver ändras där delarna möts.",
+      },
+      {
+        question: "Tar ni hand om hela bygget?",
+        answer:
+          "Ja, vi kan göra tillbyggnaden som en totalentreprenad. Då ansvarar vi för projektering och utförande enligt avtalet, och du har en kontaktperson.",
+        link: { label: "Totalentreprenad", href: "/tjanster/totalentreprenad" },
+      },
+    ],
+  },
+  {
+    slug: "takrenovering",
+    title: "Takrenovering",
+    summary:
+      "Vi lägger om tak med tegelpannor. Vi går igenom läkten och pappen under pannorna och passar in taket runt kupor, fönster och skorsten.",
+    image: "/images/projects/takrenovering-lidingo/01.jpg",
+    imageAlt: "Rött tegeltak på ett radhus med byggställning",
+    gallery: [
+      "/images/projects/takrenovering-lidingo/03.jpg",
+      "/images/projects/takrenovering-lidingo/02.jpg",
+    ],
+    faqs: [
+      {
+        question: "Hur ser jag att taket behöver läggas om?",
+        answer:
+          "Titta efter pannor som är spruckna eller har glidit isär och efter fläckar på undersidan av taket uppe på vinden. Pappen och läkten under pannorna kan vara slitna även när pannorna ser hela ut.",
+      },
+      {
+        question: "Kan de gamla pannorna läggas tillbaka?",
+        answer:
+          "Ibland. Tegelpannor kan hålla längre än pappen och läkten under. Vi lyfter av pannorna, ser vilka som är hela och går igenom med dig om de räcker eller om taket behöver nya.",
+      },
+      {
+        question: "Behövs bygglov för att byta tak?",
+        answer:
+          "Normalt inte på ett småhus, inte ens om du byter material eller färg. Kommunen kan ha andra regler där husen är särskilt värdefulla, så fråga där först. Väger det nya taket mer än det gamla måste vi veta att stommen klarar vikten.",
+      },
+      {
+        question: "Kan vi sätta in takfönster samtidigt?",
+        answer:
+          "Ja, det är ett bra tillfälle eftersom pannorna ändå är borta. Ett fönster som får plats mellan två takstolar är enklast. Behöver en takstol kapas ska en konstruktör räkna på det först.",
+        link: atticGuide,
+      },
+      {
+        question: "Vad påverkar priset på ett nytt tak?",
+        answer:
+          "Takets yta, lutning och höjd, och hur många kupor, fönster och skorstenar som pannorna ska passas in mot. Priset beror också på vad vi hittar under pannorna och på om de gamla går att använda igen.",
       },
     ],
   },

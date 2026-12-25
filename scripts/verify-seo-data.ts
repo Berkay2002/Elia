@@ -1,3 +1,5 @@
+import { getGuide } from "../data/guides";
+import { projects } from "../data/projects";
 import { routeSeo } from "../data/routes";
 import { buildCanonical, buildLocalBusinessJsonLd, buildMetadata } from "../lib/seo";
 
@@ -18,6 +20,12 @@ for (const route of routeSeo) {
   }
   if (!metadata.description || metadata.description.length < 120) {
     throw new Error(`Description too short for ${route.path}`);
+  }
+}
+
+for (const { slug, guideSlug } of projects) {
+  if (guideSlug && !getGuide(guideSlug)) {
+    throw new Error(`Unknown guide on project ${slug}: ${guideSlug}`);
   }
 }
 

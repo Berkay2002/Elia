@@ -26,15 +26,17 @@ export type Project = {
   location: string;
   /** Must exist in data/areas.ts. */
   areaSlug?: string;
-  /** Must exist in data/services.ts. */
-  serviceSlug?: Service["slug"];
+  /** The services that show the project, none if no service fits. The project page links to the first one. */
+  serviceSlugs: Service["slug"][];
+  /** The guide in data/guides.ts about the same kind of work. */
+  guideSlug?: string;
   /** 120 to 180 characters. Used on cards and as the meta description. */
   summary: string;
   description: string[];
   year: string;
   /** All images, cover first. */
   gallery: string[];
-  /** Base alt text. Gallery alts are derived as `${imageAlt}, bild N`. */
+  /** Alt text on the project cards. The gallery uses data/photos.ts. */
   imageAlt: string;
   testimonial?: { quote: string; author: string; context?: string };
 };
@@ -50,7 +52,8 @@ export const projects: Project[] = [
     title: "Nytt golv i hela bostaden",
     category: "golv",
     location: "Storstockholm",
-    serviceSlug: "golvlaggning",
+    serviceSlugs: ["golvlaggning"],
+    guideSlug: "slipa-eller-byta-golv",
     summary:
       "Vi bytte det slitna golvet mot ett nytt trägolv i hela bostaden. Bilderna visar hur golvet löper genom rummen och möter köksinredningen.",
     description: [
@@ -75,7 +78,8 @@ export const projects: Project[] = [
     title: "Ny altan i trä",
     category: "altan",
     location: "Storstockholm",
-    serviceSlug: "altan-staket-uteplats",
+    serviceSlugs: ["altan-staket-uteplats"],
+    guideSlug: "bygglov-altan-plank-tillbyggnad",
     summary:
       "Vi byggde en altan i flera nivåer och anpassade trappan till tomtens lutning. På bilderna syns hur trappstegen följer trädäckets vinklar.",
     description: [
@@ -98,7 +102,8 @@ export const projects: Project[] = [
     title: "Parkett med vita golvsocklar",
     category: "golv",
     location: "Storstockholm",
-    serviceSlug: "golvlaggning",
+    serviceSlugs: ["golvlaggning"],
+    guideSlug: "slipa-eller-byta-golv",
     summary:
       "Vi lade parkett och monterade vita golvsocklar mot mörka väggar. Här syns hur socklarna möter dörrkarmarna och följer golvet runt rummet.",
     description: [
@@ -118,7 +123,7 @@ export const projects: Project[] = [
     title: "Återställning efter fuktskada",
     category: "renovering",
     location: "Storstockholm",
-    serviceSlug: "renovering-ombyggnad",
+    serviceSlugs: ["renovering-ombyggnad"],
     summary:
       "Vi återställde ett rum efter en fuktskada. På bilden syns hur golvet och väggen byggs upp på nytt, innan de får sina färdiga ytskikt.",
     description: [
@@ -135,7 +140,8 @@ export const projects: Project[] = [
     category: "renovering",
     location: "Sickla, Nacka",
     areaSlug: "nacka",
-    serviceSlug: "renovering-ombyggnad",
+    serviceSlugs: ["renovering-ombyggnad"],
+    guideSlug: "renovera-bostadsratt",
     summary:
       "I Sickla i Nacka renoverade vi en hel lägenhet. Se hur rummen förändrades från rivningen till de färdiga golven, de målade väggarna och snickerierna.",
     description: [
@@ -157,7 +163,8 @@ export const projects: Project[] = [
     title: "Trägolv med övergångar mellan rum",
     category: "golv",
     location: "Storstockholm",
-    serviceSlug: "golvlaggning",
+    serviceSlugs: ["golvlaggning"],
+    guideSlug: "slipa-eller-byta-golv",
     summary:
       "Vi lade ett nytt trägolv och anpassade det till golven som låg kvar i angränsande rum. Här syns hur brädornas skarvar fördelar sig över ytan.",
     description: [
@@ -177,7 +184,8 @@ export const projects: Project[] = [
     category: "staket",
     location: "Vaxholm",
     areaSlug: "vaxholm",
-    serviceSlug: "altan-staket-uteplats",
+    serviceSlugs: ["altan-staket-uteplats"],
+    guideSlug: "bygglov-altan-plank-tillbyggnad",
     summary:
       "Vi byggde ett vitt trästaket med grindar vid infarten till en tomt i Vaxholm. På bilderna ser du hur grindarna ser ut från båda sidor.",
     description: [
@@ -197,7 +205,8 @@ export const projects: Project[] = [
     category: "renovering",
     location: "Lidingö",
     areaSlug: "lidingo",
-    serviceSlug: "renovering-ombyggnad",
+    serviceSlugs: ["renovering-ombyggnad"],
+    guideSlug: "inreda-vind",
     summary:
       "På Lidingö gjorde vi om en vind till sovrum. För att få plats med förvaring byggde vi in byråer där snedtaket lämnar minst ståhöjd.",
     description: [
@@ -217,7 +226,8 @@ export const projects: Project[] = [
     category: "altan",
     location: "Vaxholm",
     areaSlug: "vaxholm",
-    serviceSlug: "altan-staket-uteplats",
+    serviceSlugs: ["altan-staket-uteplats"],
+    guideSlug: "bygglov-altan-plank-tillbyggnad",
     summary:
       "På en tomt i Vaxholm byggde vi en altan med ett staket längs sidan. Vi anpassade stommen efter markens lutning och lät staketet följa trädäcket.",
     description: [
@@ -237,6 +247,7 @@ export const projects: Project[] = [
     category: "tak",
     location: "Lidingö",
     areaSlug: "lidingo",
+    serviceSlugs: ["takrenovering"],
     summary:
       "På Lidingö renoverade vi ett tak med lertegel. Här syns hur taket är uppbyggt under pannorna och hur takkuporna bryter av takytan.",
     description: [
@@ -257,7 +268,8 @@ export const projects: Project[] = [
     category: "tillbyggnad",
     location: "Ingarö, Värmdö",
     areaSlug: "varmdo",
-    serviceSlug: "totalentreprenad",
+    serviceSlugs: ["tillbyggnad", "totalentreprenad"],
+    guideSlug: "bygglov-altan-plank-tillbyggnad",
     summary:
       "På Ingarö byggde vi till ett hus tillsammans med Asbb AB. Bilderna visar hur trästommen växte fram intill den befintliga fasaden.",
     description: [
@@ -281,7 +293,7 @@ export function getProject(slug: string) {
 }
 
 export function getProjectsByService(slug: Service["slug"]) {
-  return projects.filter((project) => project.serviceSlug === slug);
+  return projects.filter((project) => project.serviceSlugs.includes(slug));
 }
 
 export function getProjectsByArea(slug: string) {

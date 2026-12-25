@@ -88,7 +88,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
             <p className="mt-5 text-stone-700">
               Vi jämförde texten med källorna den{" "}
               <time dateTime={guide.checked}>{new Date(guide.checked).toLocaleDateString("sv-SE", { day: "numeric", month: "long", year: "numeric" })}</time>.
-              Kommunen eller föreningen kan svara på vad som gäller hos dig.
+              {guide.localRules && " Kommunen eller föreningen kan svara på vad som gäller hos dig."}
             </p>
             <ul className="mt-2">
               {guide.sources.map(({ label, href }) => (

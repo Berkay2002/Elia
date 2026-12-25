@@ -7,6 +7,8 @@ export type Area = {
   heading?: string;
   /** Two or three sentence intro with genuinely local context. */
   intro: string;
+  /** Parts of the area that have no page of their own. The search on /omraden finds them. */
+  parts?: string[];
   /** Typical projects in this area. */
   highlights: string[];
   /** Work elsewhere that suits this page. Shown after the projects we have done in the area. */
@@ -15,6 +17,11 @@ export type Area = {
   context: string;
   /** Area-specific FAQ. Feeds on-page content and FAQPage schema. */
   faqs: Array<{ question: string; answer: string; link?: { label: string; href: string } }>;
+};
+
+const haningeAdvice = {
+  label: "Haninge kommun: råd för äldre hus (pdf)",
+  href: "https://www.haninge.se/contentassets/44e92cc3b6374ed186a0e26c7b1c1509/haninges-karaktarsmiljoer.pdf",
 };
 
 // Local examples describe possible jobs. Only refer to completed work from the portfolio.
@@ -49,6 +56,7 @@ export const areas: Area[] = [
   {
     slug: "haninge",
     name: "Haninge",
+    parts: ["Handen", "Vendelsö", "Vendelsömalm", "Dalarö", "Muskö"],
     title: "Byggföretag i Haninge | Renovering för villa, BRF och lokal",
     intro:
       "I Haninge renoverar vi bostäder, bygger till villor och anpassar lokaler. Vid större arbeten kan vi samordna hela bygget som totalentreprenör.",
@@ -76,6 +84,7 @@ export const areas: Area[] = [
   {
     slug: "stockholm",
     name: "Stockholm",
+    parts: ["Södermalm", "Östermalm", "Vasastan", "Kungsholmen", "Norrmalm", "Gamla stan", "Hammarby sjöstad", "Enskede", "Årsta", "Älvsjö", "Bandhagen", "Högdalen", "Hägersten", "Liljeholmen", "Aspudden", "Skarpnäck", "Bagarmossen", "Johanneshov", "Bromma", "Vällingby", "Hässelby", "Spånga", "Kista"],
     title: "Renovering i Söderort och Stockholms innerstad",
     heading: "Renovering och bygg i Söderort och innerstan",
     intro:
@@ -90,9 +99,20 @@ export const areas: Area[] = [
       "När huset är i bruk planerar vi in leveranser och rivning med hänsyn till boende och verksamheter. Vi går igenom vilka tider som fungerar och vilka ytor som måste vara tillgängliga under arbetet.",
     faqs: [
       {
-        question: "Tar ni uppdrag i innerstan?",
+        question: "Var i Stockholm arbetar ni?",
         answer:
-          "Ja, vi tar även uppdrag i centrala Stockholm. Ange adress och våningsplan och berätta gärna om det finns hiss och var vi kan lasta av material.",
+          "Vi tar uppdrag i hela staden: i innerstan, i Söderort som Enskede, Älvsjö och Hägersten och i Västerort som Bromma, Vällingby och Kista.",
+      },
+      {
+        question: "Vad behöver ni veta om en lägenhet i innerstan?",
+        answer:
+          "Ange adress och våningsplan och berätta om det finns hiss och var det går att lasta av material. Fråga också föreningen vilka tider det är tillåtet att arbeta i huset.",
+      },
+      {
+        question: "Måste föreningen godkänna renoveringen?",
+        answer:
+          "Ja, om arbetet rör en bärande vägg, ledningar för vatten, avlopp eller värme, ventilationen eller något annat som förändrar lägenheten väsentligt. Du söker tillståndet hos styrelsen innan vi börjar.",
+        link: { label: "Renovera i bostadsrätt", href: "/guider/renovera-bostadsratt" },
       },
       {
         question: "Vem söker bygglov vid totalentreprenad?",
@@ -104,6 +124,7 @@ export const areas: Area[] = [
   {
     slug: "vasterhaninge",
     name: "Västerhaninge",
+    parts: ["Krigslida", "Ribby"],
     title: "Byggföretag i Västerhaninge | Renovering och tillbyggnad",
     intro:
       "Behöver ni ett rum till eller bättre kontakt med trädgården? I Västerhaninge bygger vi till villor och radhus och hjälper till med altaner och uterum.",
@@ -117,9 +138,10 @@ export const areas: Area[] = [
       "Vid en tillbyggnad börjar vi med övergången mellan huset och den nya delen. Var ska öppningen sitta? Hur ska golven mötas? De svaren hjälper oss att planera arbetet innan vi börjar bygga.",
     faqs: [
       {
-        question: "Kan ni ta hand om hela tillbyggnaden?",
+        question: "Var på tomten passar en tillbyggnad bäst?",
         answer:
-          "Ja. Vi går igenom ritningarna, planerar arbetet och samordnar hantverkarna. På byggmötena stämmer vi av hur långt vi har kommit.",
+          "Haninge kommun råder till att inte bygga till mot gatan när huset är från 1940- till 1980-talet. Ett uterum eller ett extra rum får ofta plats åt trädgården i stället. Vi tittar på tomten och huset tillsammans med dig vid besöket.",
+        link: haningeAdvice,
       },
       {
         question: "Vem söker bygglov i Västerhaninge?",
@@ -133,7 +155,7 @@ export const areas: Area[] = [
     name: "Jordbro",
     title: "Byggföretag i Jordbro | Renovering av lägenhet och radhus",
     intro:
-      "I Jordbro renoverar vi lägenheter och radhus åt boende, föreningar och fastighetsägare. Vi tar ett enskilt rum eller hela ombyggnaden.",
+      "I Jordbro renoverar vi lägenheter, radhus och kedjehus åt boende, föreningar och fastighetsägare. Vi tar ett enskilt rum eller hela ombyggnaden.",
     highlights: [
       "Badrum och våtrum",
       "Köksrenovering i lägenheter och radhus",
@@ -141,7 +163,7 @@ export const areas: Area[] = [
     ],
     projects: ["lagenhetsrenovering-sickla", "parkett-och-golvsockling", "aterstallning-fuktskada"],
     context:
-      "Om kök och badrum ska renoveras samtidigt behöver vi veta när bostaden ska användas. Vi planerar i vilken ordning rummen ska bli klara och går igenom när vatten och el behöver stängas av.",
+      "Radhusen och kedjehusen i norra Jordbro är från 1970- och 1980-talet. Ska både kök och badrum renoveras i ett sådant hus behöver vi veta om ni bor kvar under tiden. Vi planerar i vilken ordning rummen blir klara och när vatten och el behöver stängas av.",
     faqs: [
       {
         question: "Kan ni renovera badrummet i min lägenhet?",
@@ -151,7 +173,7 @@ export const areas: Area[] = [
       {
         question: "Vad behöver jag ordna om jag hyr bostaden?",
         answer:
-          "Stäm av dina planer med fastighetsägaren. Du ansvarar för att ha de godkännanden som behövs innan vi börjar.",
+          "De flesta lägenheter i centrala Jordbro är hyresrätter. Hyr du behöver du fastighetsägarens godkännande innan vi börjar. Fråga också vem som betalar, och om du måste återställa bostaden när du flyttar.",
       },
     ],
   },
@@ -168,12 +190,13 @@ export const areas: Area[] = [
     ],
     projects: ["lagenhetsrenovering-sickla", "nytt-golv", "golvlaggning-tragolv"],
     context:
-      "I ett mindre kök kan en flyttad skåprad ge mer arbetsyta utan att väggarna behöver flyttas. Vi tittar på hur dörrar och lådor öppnas och var det behövs fri passage när flera använder köket.",
+      "Bostäderna i Brandbergen byggdes till stor del mellan 1969 och 1976. Är köket kvar från den tiden kan en flyttad skåprad ge mer arbetsyta utan att väggarna behöver rivas. Vi tittar på hur dörrar och lådor öppnas och var ni behöver kunna gå förbi varandra.",
     faqs: [
       {
-        question: "Hur länge behöver jag vara utan badrum?",
+        question: "Kan det finnas asbest i lägenheten?",
         answer:
-          "Det beror på vad som ska rivas och vilka installationer som ska flyttas. Vi går igenom tidsplanen med dig innan arbetet börjar.",
+          "Ja, det är möjligt. Om huset byggdes eller renoverades mellan 1940 och 1980 kan det finnas asbest i till exempel kakelfix, fog och lim under mattor. Fråga föreningen eller fastighetsägaren vad de vet om huset. Bara ett prov ger säkert svar, och det ska tas innan något rivs.",
+        link: { label: "Boverket: asbest i byggnader", href: "https://www.boverket.se/sv/byggande/forebygg-fel-brister-skador/risker-byggande/asbest/" },
       },
       {
         question: "Kan ni hjälpa mig att välja material?",
@@ -195,7 +218,7 @@ export const areas: Area[] = [
     ],
     projects: ["tillbyggnad-ingaro", "takrenovering-lidingo", "altan-arbete"],
     context:
-      "Om du vill bygga både ett uterum och en altan är det bra att planera dem tillsammans. Då kan vi anpassa trappan, golvhöjden och dörröppningen efter hur du vill röra dig mellan huset och trädgården.",
+      "I Tungelsta finns villor från 1910- till 1940-talet, ofta med träpanel, spröjsade fönster och tegeltak. Ska ett sådant hus byggas till tittar vi först på takets lutning, panelen och golvhöjden, så att den nya delen passar ihop med huset.",
     faqs: [
       {
         question: "Kan ni samordna ett nybygge i Tungelsta?",
@@ -203,15 +226,17 @@ export const areas: Area[] = [
           "Ja, vi tar oss an nybyggen och tillbyggnader som totalentreprenör. Du ordnar eventuellt bygglov. Vi håller byggmöten och följer upp arbetet med besiktningar.",
       },
       {
-        question: "Behöver jag färdiga ritningar för att höra av mig?",
+        question: "Vad ska jag tänka på om jag bygger till ett äldre hus?",
         answer:
-          "Nej. För ett första samtal räcker det att beskriva tomten, ungefär hur stort du vill bygga och vad du vill använda ytan till.",
+          "Haninge kommun råder till att tillbyggnaden är mindre än huset och följer dess stil. Kommunen vill också helst slippa garage vid gatan och plank som stänger av tomten. Fråga bygglovsavdelningen tidigt om vad som gäller för ditt hus.",
+        link: haningeAdvice,
       },
     ],
   },
   {
     slug: "tyreso",
     name: "Tyresö",
+    parts: ["Bollmora", "Trollbäcken", "Krusboda", "Tyresö strand"],
     title: "Byggföretag i Tyresö | Renovering, altan och tillbyggnad",
     intro:
       "I Tyresö bygger vi altaner och uterum och renoverar villor och radhus. Vi hjälper dig även när projektet omfattar både huset och uteplatsen.",
@@ -239,6 +264,7 @@ export const areas: Area[] = [
   {
     slug: "huddinge",
     name: "Huddinge",
+    parts: ["Stuvsta", "Flemingsberg", "Segeltorp", "Skogås", "Trångsund", "Vårby", "Snättringe"],
     title: "Byggföretag i Huddinge | Renovering för villa och BRF",
     intro:
       "I Huddinge hjälper vi villaägare, bostadsrättsföreningar och företag att bygga om. Det kan gälla ett kök i Stuvsta eller flera lägenheter i Flemingsberg.",
@@ -266,9 +292,10 @@ export const areas: Area[] = [
   {
     slug: "nacka",
     name: "Nacka",
+    parts: ["Sickla", "Saltsjöbaden", "Saltsjö-Boo", "Älta", "Fisksätra", "Orminge", "Björknäs"],
     title: "Byggföretag i Nacka | Renovering av lägenhet och villa",
     intro:
-      "I Nacka renoverar vi lägenheter och villor och bygger till hus. I Sickla har vi renoverat en hel lägenhet med nya golv, målning och snickerier.",
+      "I Nacka renoverar vi lägenheter och bygger till villor. I Sickla har vi renoverat en hel lägenhet med nya golv, målning och snickerier.",
     highlights: [
       "Renovering av villor och lägenheter",
       "Tillbyggnad och fasadarbete",
@@ -293,6 +320,7 @@ export const areas: Area[] = [
   {
     slug: "farsta",
     name: "Farsta",
+    parts: ["Sköndal", "Hökarängen", "Gubbängen", "Larsboda", "Fagersjö"],
     title: "Byggföretag i Farsta | Renovering och ändrad planlösning",
     intro:
       "I Farsta renoverar vi lägenheter och radhus. Vi kan öppna mellan kök och vardagsrum, ändra planlösningen och bygga förvaring på plats.",
@@ -320,6 +348,7 @@ export const areas: Area[] = [
   {
     slug: "botkyrka",
     name: "Botkyrka",
+    parts: ["Tumba", "Tullinge", "Hallunda", "Norsborg", "Fittja", "Alby", "Grödinge"],
     title: "Byggföretag i Botkyrka | Renovering av bostad och lokal",
     intro:
       "I Botkyrka renoverar vi bostäder och lokaler, från enstaka rum till större ombyggnader, åt privatpersoner, föreningar och fastighetsägare.",
@@ -347,6 +376,7 @@ export const areas: Area[] = [
   {
     slug: "nynashamn",
     name: "Nynäshamn",
+    parts: ["Ösmo", "Sorunda", "Stora Vika", "Torö"],
     title: "Byggföretag i Nynäshamn | Renovering av villa och fritidshus",
     intro:
       "I Nynäshamn tar vi oss an renoveringar och tillbyggnader av villor och fritidshus. Vi bygger också altaner och staket som passar huset och tomten.",
@@ -374,6 +404,7 @@ export const areas: Area[] = [
   {
     slug: "solna",
     name: "Solna",
+    parts: ["Råsunda", "Huvudsta", "Hagalund", "Bergshamra", "Frösunda"],
     title: "Byggföretag i Solna | Renovering av kontor och lägenhet",
     intro:
       "I Solna anpassar vi kontor, renoverar lägenheter och bygger om gemensamma utrymmen. Vi planerar arbetet efter vad som behöver hållas öppet.",
@@ -401,6 +432,7 @@ export const areas: Area[] = [
   {
     slug: "sundbyberg",
     name: "Sundbyberg",
+    parts: ["Ursvik", "Hallonbergen", "Rissne", "Duvbo"],
     title: "Byggföretag i Sundbyberg | Renovering av lägenhet och lokal",
     intro:
       "I Sundbyberg renoverar vi lägenheter och bygger om lokaler, från centrum till Ursvik. Vi hjälper även föreningar när flera bostäder berörs.",
@@ -428,6 +460,7 @@ export const areas: Area[] = [
   {
     slug: "taby",
     name: "Täby",
+    parts: ["Näsbypark", "Roslags Näsby", "Viggbyholm", "Arninge", "Gribbylund", "Hägernäs"],
     title: "Byggföretag i Täby | Tillbyggnad och renovering av villa",
     intro:
       "I Täby bygger vi om och till villor och radhus. Vi kan hjälpa dig att få ett extra rum, ett större kök eller en uteplats med direkt utgång från huset.",
@@ -455,6 +488,7 @@ export const areas: Area[] = [
   {
     slug: "sollentuna",
     name: "Sollentuna",
+    parts: ["Edsberg", "Sjöberg", "Rotebro", "Tureberg", "Häggvik", "Helenelund", "Norrviken"],
     title: "Byggföretag i Sollentuna | Renovering, golv och tillbyggnad",
     intro:
       "I Sollentuna renoverar och bygger vi om åt villaägare, föreningar och företag. Det kan gälla ett nytt golv i lägenheten eller en tillbyggnad i etapper.",
@@ -482,6 +516,7 @@ export const areas: Area[] = [
   {
     slug: "lidingo",
     name: "Lidingö",
+    parts: ["Brevik", "Käppala", "Gåshaga", "Skärsätra", "Larsberg", "Torsvik"],
     title: "Byggföretag på Lidingö | Renovering av villa, vind och tak",
     intro:
       "På Lidingö renoverar vi villor och bygger till. Här har vi bland annat gjort om en vind till sovrum och renoverat ett tak med lertegel.",
@@ -509,6 +544,7 @@ export const areas: Area[] = [
   {
     slug: "jarfalla",
     name: "Järfälla",
+    parts: ["Jakobsberg", "Kallhäll", "Viksjö", "Barkarby"],
     title: "Byggföretag i Järfälla | Renovering av bostad och kontor",
     intro:
       "I Järfälla renoverar vi bostäder åt privatpersoner och fastighetsägare och bygger om kontor och gemensamma utrymmen åt företag och föreningar.",
@@ -536,9 +572,10 @@ export const areas: Area[] = [
   {
     slug: "vaxholm",
     name: "Vaxholm",
+    parts: ["Resarö", "Rindö", "Kullön"],
     title: "Byggföretag i Vaxholm | Altan, staket och renovering",
     intro:
-      "I Vaxholm har vi byggt altan, staket och grindar. Vi renoverar och bygger också till villor och fritidshus.",
+      "I Vaxholm har vi byggt altan, staket och grindar. Vi renoverar också villor och fritidshus, bygger till dem och lägger nya golv.",
     highlights: [
       "Altan och trädäck",
       "Staket och grindar",
@@ -567,6 +604,7 @@ export const areas: Area[] = [
   {
     slug: "varmdo",
     name: "Värmdö",
+    parts: ["Gustavsberg", "Ingarö", "Hemmesta", "Stavsnäs", "Djurö", "Mölnvik"],
     title: "Byggföretag på Värmdö | Tillbyggnad, altan och renovering",
     intro:
       "På Värmdö renoverar vi hus och fritidshus och bygger altaner. På Ingarö har vi varit med och byggt till ett hus, från grund till tak och fasad.",

@@ -289,6 +289,22 @@ body > header { view-transition-name: header; }
 }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
 
+/* High contrast in Windows removes background colours. Show in another way what they told. */
+@media (forced-colors: active) {
+  .action-link {
+    border: 1px solid;
+  }
+
+  .filter-button:is([aria-pressed="true"], [aria-current="page"]) {
+    text-decoration: underline;
+  }
+
+  .menu-icon > span {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 

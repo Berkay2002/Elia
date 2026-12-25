@@ -1,16 +1,11 @@
 Tack för din förfrågan!
 
-{{RECEIPT}}
+{{RECEIPT}} Vi hör normalt av oss inom ett dygn på vardagar.
 
-Vad händer nu?
-
-1. Vi läser igenom din förfrågan och hör normalt av oss inom ett dygn på vardagar.
-2. Om vi behöver se platsen bokar vi en tid tillsammans. Både besöket och offerten är kostnadsfria.
+Om vi behöver se platsen bokar vi en tid tillsammans. Både besöket och offerten är kostnadsfria.
 
 Vill du lägga till något?
-Svara direkt på det här mejlet om du vill skicka fler bilder, lägga till mått eller ställa en fråga.
+Svara på det här mejlet med fler bilder, mått eller frågor. Du kan också ringa {{PHONE}}.
 
 EA Bygg & Detalj AB
-{{EMAIL}}
-{{PHONE}}
 {{SITE}}

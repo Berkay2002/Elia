@@ -8,6 +8,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { getArea } from "@/data/areas";
 import { getProject, getProjectCategoryLabel, projects } from "@/data/projects";
+import { getGuide } from "@/data/guides";
+import { photoAlts } from "@/data/photos";
 import { getService } from "@/data/services";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -25,15 +27,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  const categoryLabel = getProjectCategoryLabel(project.category);
   return buildPageMetadata({
     path: `/projekt/${project.slug}`,
     title: project.title,
     description: project.summary,
-    keywords: categoryLabel
-      ? [`${categoryLabel.toLowerCase()} stockholm`, `byggprojekt ${project.location.toLowerCase()}`]
-      : undefined,
-    image: { url: project.gallery[0], alt: project.imageAlt },
+    image: { url: project.gallery[0], alt: photoAlts[project.gallery[0]] },
   });
 }
 
@@ -42,8 +40,9 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const project = getProject(slug);
   if (!project) notFound();
 
-  const service = project.serviceSlug ? getService(project.serviceSlug) : undefined;
+  const service = project.serviceSlugs.length ? getService(project.serviceSlugs[0]) : undefined;
   const area = project.areaSlug ? getArea(project.areaSlug) : undefined;
+  const guide = project.guideSlug && getGuide(project.guideSlug);
   const categoryLabel = getProjectCategoryLabel(project.category);
   // Related first: same category, then shared service or area. Ties keep
   // data order, so the section stays deterministic.
@@ -53,7 +52,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       item,
       score:
         (item.category === project.category ? 4 : 0) +
-        (item.serviceSlug !== undefined && item.serviceSlug === project.serviceSlug ? 2 : 0) +
+        (item.serviceSlugs.some((slug) => project.serviceSlugs.includes(slug)) ? 2 : 0) +
         (item.areaSlug !== undefined && item.areaSlug === project.areaSlug ? 2 : 0),
     }))
     .sort((a, b) => b.score - a.score)
@@ -104,11 +103,16 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               </figcaption>
             </figure>
           )}
-          {service && <p><Link className="text-link text-ink" href={`/tjanster/${service.slug}`}>{service.title}</Link></p>}
+          {(service || guide) && (
+            <p className="flex flex-wrap gap-x-6 text-ink">
+              {service && <Link className="text-link" href={`/tjanster/${service.slug}`}>{service.title}</Link>}
+              {guide && <Link className="text-link" href={`/guider/${guide.slug}`}>{guide.h1}</Link>}
+            </p>
+          )}
         </div>
       </section>
       <RelatedProjects projects={siblings} heading="Fler projekt" />
-      <CtaBand title="Vill du göra något liknande?" service={project.serviceSlug} />
+      <CtaBand title="Vill du göra något liknande?" service={project.serviceSlugs[0]} />
     </main>
   );
 }

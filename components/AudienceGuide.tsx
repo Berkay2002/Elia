@@ -43,11 +43,11 @@ function Guide({ part, audience }: { part: Part; audience: Audience }) {
   const first = featured[audience.key];
   const ordered = [first, ...services.filter((item) => item.slug !== first.slug)];
   return (
-    <section className="site-width section-pad grid gap-x-6 gap-y-8 pt-7 md:pt-4 xl:pt-4 sm:gap-y-10 sm:grid-cols-2 lg:grid-cols-3" aria-label="Alla tjänster">
+    <section className="site-width section-pad grid gap-x-6 gap-y-8 pt-7 md:pt-4 xl:pt-4 sm:gap-y-10 sm:grid-cols-2 xl:grid-cols-4" aria-label="Alla tjänster">
       {ordered.map((service, index) => (
         <Link key={service.slug} href={forAudience(`/tjanster/${service.slug}`, audience.key)} className="group min-w-0">
           <div className="relative aspect-[3/2] overflow-hidden bg-stone-100">
-            <Image src={service.image} alt={service.imageAlt} fill loading={index === 0 ? "eager" : "lazy"} sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 90vw" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
+            <Image src={service.image} alt={service.imageAlt} fill loading={index === 0 ? "eager" : "lazy"} sizes="(min-width:1280px) 23vw, (min-width:640px) 45vw, 90vw" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
           </div>
           <h2 className="mt-3 font-display text-2xl leading-tight font-bold tracking-tight sm:mt-5"><span className="name-link">{service.title}</span></h2>
           <p className="mt-2 leading-relaxed text-stone-600">{service.summary}</p>

@@ -1,5 +1,6 @@
 import { ImageCarousel } from "@/components/ImageCarousel";
 import { cover } from "@/components/RelatedProjects";
+import { photoAlts } from "@/data/photos";
 import type { Project } from "@/data/projects";
 
 export function ProjectGallery({ project }: { project: Project }) {
@@ -10,10 +11,7 @@ export function ProjectGallery({ project }: { project: Project }) {
     <ImageCarousel
       label="Projektbilder"
       transitionName={`projekt-${project.slug}`}
-      images={images.map((src, index) => ({
-        src,
-        alt: index === 0 ? project.imageAlt : `${project.imageAlt}, bild ${index + 1}`,
-      }))}
+      images={images.map((src) => ({ src, alt: photoAlts[src] }))}
     />
   );
 }

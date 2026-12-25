@@ -22,6 +22,8 @@
 - [Köksrenovering](https://www.eabyggdetalj.se/tjanster/koksrenovering): Nya skåp, bänkskivor, golv och samordnat el- och VVS-arbete med en kontakt genom projektet.
 - [Golvläggning och parkett](https://www.eabyggdetalj.se/tjanster/golvlaggning): Parkett, laminat och klinker med jämnt underlag, golvsocklar och övergångslister.
 - [Altan, staket och uteplats](https://www.eabyggdetalj.se/tjanster/altan-staket-uteplats): Trädäck, trappor, staket och räcken anpassade efter tomtens nivåer.
+- [Tillbyggnad](https://www.eabyggdetalj.se/tjanster/tillbyggnad): Utbyggnad av villor och fritidshus, med en tillbyggnad på Ingarö som exempel.
+- [Takrenovering](https://www.eabyggdetalj.se/tjanster/takrenovering): Omläggning av tak med tegelpannor, med ett tak på Lidingö som exempel.
 - [Alla tjänster](https://www.eabyggdetalj.se/tjanster)
 
 ## Områden
@@ -67,6 +69,9 @@
 - [Renovera i bostadsrätt](https://www.eabyggdetalj.se/guider/renovera-bostadsratt): Vad styrelsen måste godkänna enligt bostadsrättslagen och vad som är bra att ha klart före byggstart.
 - [Ta bort en vägg](https://www.eabyggdetalj.se/guider/ta-bort-vagg): Hur man tar reda på om en vägg är bärande och när arbetet kräver anmälan eller styrelsens tillstånd.
 - [Inreda vinden](https://www.eabyggdetalj.se/guider/inreda-vind): Ståhöjd, takstolar, fukt, takfönster och anmälan, med ett vindsprojekt på Lidingö som exempel.
+- [Jämföra offerter](https://www.eabyggdetalj.se/guider/jamfora-offerter): Vad som bör stå i en offert, vad fast och ungefärligt pris betyder och när tillägg får tas ut enligt konsumenttjänstlagen.
+- [Slipa eller byta golv](https://www.eabyggdetalj.se/guider/slipa-eller-byta-golv): Hur tjockt träskiktet måste vara för att ett parkettgolv ska gå att slipa och när golvet behöver bytas.
+- [Renovera badrum](https://www.eabyggdetalj.se/guider/renovera-badrum): Ordningen från rivning till inredning, torktider och vilka intyg som behövs till försäkringen.
 
 ## Övrigt
 - [Om oss](https://www.eabyggdetalj.se/om-oss): Hur företaget tar vara på kundens önskemål och följer upp arbetet med byggmöten och besiktningar.

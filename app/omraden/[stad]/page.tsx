@@ -37,17 +37,10 @@ export async function generateMetadata({
   const { stad } = await params;
   const area = getArea(stad);
   if (!area) return {};
-  const name = area.name.toLowerCase();
   const metadata = buildPageMetadata({
     path: `/omraden/${area.slug}`,
     title: area.title,
     description: area.intro,
-    keywords: [
-      `byggföretag ${name}`,
-      `renovering ${name}`,
-      `totalentreprenad ${name}`,
-      `hantverkare ${name}`,
-    ],
   });
   return { ...metadata, title: { absolute: area.title } };
 }

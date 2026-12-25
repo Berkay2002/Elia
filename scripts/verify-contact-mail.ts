@@ -43,7 +43,7 @@ const escaped = await buildContactEmailPayload({
   message: 'Projekt: Kök, Badrum\n\nHej!\n<img src="x"> {{NAME}} $&',
 }, { from: "from@example.com", to: "to@example.com" });
 assert.match(escaped.html, /Kök och badrum/);
-assert.match(escaped.subject, /^Kök och badrum – offertförfrågan/);
+assert.match(escaped.subject, /^Kök och badrum: offertförfrågan/);
 assert.match(escaped.html, /O&#39;Neil &amp; &lt;Anna&gt;/);
 assert.ok(escaped.html.includes("Hej!<br>&lt;img src=&quot;x&quot;&gt; {{NAME}} $&amp;"));
 assert.doesNotMatch(escaped.html, /tel:|<img src="x">/);

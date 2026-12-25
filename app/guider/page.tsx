@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/guider",
   title: "Guider om bygglov och renovering",
   description:
-    "Korta guider inför bygget: vad du får bygga utan bygglov, vad som gäller i en bostadsrätt, hur du tar bort en vägg och hur en vind blir sovrum.",
+    "Korta guider inför bygget: när du behöver bygglov eller styrelsens tillstånd, hur du tar bort en vägg eller inreder vinden och vad en offert bör innehålla.",
 });
 
 export default function GuidesPage() {

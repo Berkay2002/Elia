@@ -11,6 +11,7 @@ import { QuoteLink } from "@/components/QuoteLink";
 import { RelatedProjects } from "@/components/RelatedProjects";
 import { FullReviews } from "@/components/FullReviews";
 import { GoogleRatingBadge } from "@/components/Testimonials";
+import { photoAlts } from "@/data/photos";
 import { getProjectsByService } from "@/data/projects";
 import type { Service } from "@/data/services";
 import { buildServiceJsonLd } from "@/lib/seo";
@@ -26,7 +27,7 @@ type Props = {
 
 export function ServiceDetail({ service, title, scope, planning, faqHeading, projectsHeading }: Props) {
   const projects = getProjectsByService(service.slug);
-  const photos = [{ src: service.image, alt: service.imageAlt }, ...(service.gallery ?? [])];
+  const photos = [{ src: service.image, alt: service.imageAlt }, ...(service.gallery ?? []).map((src) => ({ src, alt: photoAlts[src] }))];
   return (
     <main>
       <JsonLd data={buildServiceJsonLd(service)} />

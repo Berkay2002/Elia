@@ -28,15 +28,13 @@ export async function buildConfirmationEmail(from: string, recipient: string, ph
     RECEIPT: `Vi har fått ditt meddelande${photos}.`,
     PHONE: company.phone,
     TEL: company.phoneHref,
-    EMAIL: company.email,
-    MAILTO: company.emailHref + "?subject=" + encodeURIComponent("Min offertförfrågan"),
     SITE: company.domain,
   };
   return {
     from,
     to: [recipient],
     replyTo: company.email,
-    subject: "Vi har fått din offertförfrågan – EA Bygg & Detalj",
+    subject: "Vi har fått din offertförfrågan",
     html: render(template.html, fields),
     text: render(template.text, fields),
     attachments: template.images,

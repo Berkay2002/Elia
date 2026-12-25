@@ -55,11 +55,9 @@ export function buildPageMetadata(args: {
   path: string;
   title: string;
   description: string;
-  keywords?: string[];
   image?: { url: string; alt: string };
 }): Metadata {
-  const base = buildMetadata(args, args.image ? { image: args.image } : undefined);
-  return args.keywords ? { ...base, keywords: args.keywords } : base;
+  return buildMetadata(args, { image: args.image });
 }
 
 export function buildRecruitmentMetadata(args: {
@@ -83,6 +81,7 @@ export function buildRecruitmentMetadata(args: {
   };
 }
 
+/** The company, once on every page. Only what a visitor can also read on the site. */
 export function buildLocalBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -92,11 +91,10 @@ export function buildLocalBusinessJsonLd() {
     alternateName: company.displayName,
     url: company.domain,
     logo: new URL(company.assets.logo, company.domain).toString(),
-    image: new URL(company.assets.hero, company.domain).toString(),
+    image: new URL("/images/projects/altan-arbete/04.jpg", company.domain).toString(),
     email: company.email,
-    telephone: company.phone,
+    telephone: company.phoneHref.slice(4),
     taxID: company.orgNumber,
-    priceRange: "$$",
     address: {
       "@type": "PostalAddress",
       streetAddress: company.address.street,
@@ -105,28 +103,7 @@ export function buildLocalBusinessJsonLd() {
       addressCountry: company.address.country,
     },
     areaServed,
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "07:00",
-      closes: "16:00",
-    },
-    sameAs: [company.instagram],
-  };
-}
-
-export function buildOrganizationJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${company.domain}/#organization`,
-    name: company.legalName,
-    alternateName: company.displayName,
-    url: company.domain,
-    logo: new URL(company.assets.logo, company.domain).toString(),
-    email: company.email,
-    telephone: company.phone,
-    sameAs: [company.instagram],
+    sameAs: [company.instagram, company.certificationUrl],
   };
 }
 
@@ -139,7 +116,7 @@ export function buildWebSiteJsonLd() {
     name: company.displayName,
     alternateName: company.legalName,
     inLanguage: "sv-SE",
-    publisher: { "@id": `${company.domain}/#organization` },
+    publisher: { "@id": `${company.domain}/#business` },
   };
 }
 
@@ -179,7 +156,7 @@ export function buildArticleJsonLd(args: {
   image: string;
   modified: string;
 }) {
-  const organization = { "@id": `${company.domain}/#organization` };
+  const organization = { "@id": `${company.domain}/#business` };
   return {
     "@context": "https://schema.org",
     "@type": "Article",
