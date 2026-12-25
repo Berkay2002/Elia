@@ -23,10 +23,10 @@ export function Faq({ items, heading = "Vanliga frågor" }: FaqProps) {
       <Accordion type="single" collapsible className="w-full border-y border-stone-200">
         {items.map((item, index) => (
           <AccordionItem key={item.question} value={`item-${index}`}>
-            <AccordionTrigger className="min-w-0 cursor-pointer gap-3 px-0 py-5 text-left [overflow-wrap:anywhere] sm:gap-6 sm:px-4 text-base font-semibold sm:text-lg">
+            <AccordionTrigger className="min-w-0 cursor-pointer gap-3 px-4 py-5 text-left [overflow-wrap:anywhere] sm:gap-6 text-base font-semibold sm:text-lg">
               {item.question}
             </AccordionTrigger>
-            <AccordionContent className="h-auto px-0 pb-6 text-base sm:px-4 leading-relaxed text-stone-700">
+            <AccordionContent className="h-auto pb-6 text-base leading-relaxed text-stone-700">
               {item.answer}
             </AccordionContent>
           </AccordionItem>
