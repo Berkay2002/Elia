@@ -259,7 +259,7 @@ test("project image opens, navigates and returns to selected slide", async ({pag
   await dialog.getByRole("button", {name:"Nästa bild"}).tap();
   await expect(dialog.getByText(/^2 \/ /)).toBeVisible();
   // Exercise the gesture handler separately from the native carousel.
-  await dialog.locator("img").evaluate(el => {
+  await dialog.locator('img:not([alt=""])').evaluate(el => {
     const point = (clientX:number) => ({clientX,clientY:180});
     el.dispatchEvent(Object.assign(new Event("touchstart",{bubbles:true}), {touches:[point(240)]}));
     el.dispatchEvent(Object.assign(new Event("touchend",{bubbles:true}), {touches:[],changedTouches:[point(60)]}));

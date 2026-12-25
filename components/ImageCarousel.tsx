@@ -26,6 +26,8 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
     if (event.key === "ArrowLeft") api?.scrollPrev();
   }
 
+  const sizes = "(min-width: 1440px) 680px, (min-width: 1024px) 48vw, 90vw";
+
   const controls = multiple && (
     <div className="flex items-center justify-center gap-2">
       <button type="button" className="grid size-11 cursor-pointer place-items-center rounded-full border border-current/30 transition-[background-color,scale] duration-150 ease-(--ease-press) hover:bg-stone-500/20 press" aria-label="Föregående bild" onClick={() => api?.scrollPrev()}>
@@ -45,7 +47,7 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
           <div className="flex touch-pan-y touch-pinch-zoom">
             {images.map((image, index) => (
               <div key={image.src} className="relative aspect-[5/4] min-w-0 shrink-0 basis-full sm:aspect-[3/2] lg:aspect-[5/4]" aria-hidden={current !== index}>
-                <Image {...image} alt={image.alt} fill loading={index === 0 ? "eager" : "lazy"} sizes="(min-width: 1440px) 680px, (min-width: 1024px) 48vw, 90vw" className="object-cover" />
+                <Image {...image} alt={image.alt} fill loading={index === 0 ? "eager" : "lazy"} sizes={sizes} className="object-cover" />
               </div>
             ))}
           </div>
@@ -78,7 +80,9 @@ export function ImageCarousel({ images, label }: { images: CarouselImage[]; labe
           <DialogClose aria-label="Stäng bildvisaren" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-white/40 hover:bg-white/10"><X size={21} /></DialogClose>
         </div>
         <div className="relative min-h-0 flex-1 touch-pan-y touch-pinch-zoom" {...swipe}>
-          <Image src={images[current].src} alt={images[current].alt} fill sizes="100vw" className="object-contain" />
+          {/* The size already on the page shows at once, until the large one has loaded over it. */}
+          <Image key={`${current}-small`} src={images[current].src} alt="" fill sizes={sizes} loading="eager" className="object-contain" />
+          <Image key={current} src={images[current].src} alt={images[current].alt} fill sizes="100vw" loading="eager" className="object-contain" />
         </div>
         {controls}
       </DialogContent>
