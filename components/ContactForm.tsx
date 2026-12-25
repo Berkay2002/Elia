@@ -4,7 +4,7 @@ import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   Bathtub, Check, SealCheck, CookingPot, GridFour,
-  Hammer, HouseLine, SpinnerGap, TreeEvergreen,
+  EnvelopeSimple, Hammer, HouseLine, Phone, SpinnerGap, TreeEvergreen,
 } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -79,12 +79,12 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
   const [form, setForm] = useState(emptyForm);
   const [photos, setPhotos] = useState<Blob[]>([]);
   const [preparing, setPreparing] = useState(false);
-  const [status, setStatus] = useState<"idle" | "sending" | "error" | "photoError">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "error" | "offline" | "photoError">("idle");
   const [showErrors, setShowErrors] = useState(false);
   const submissionId = useRef("");
   const inFlight = useRef(false);
   const formElement = useRef<HTMLFormElement>(null);
-  const failure = useRef<HTMLParagraphElement>(null);
+  const failure = useRef<HTMLDivElement>(null);
   const sending = status === "sending";
 
   const choices = categories.filter(({ slug }) => selected.includes(slug));
@@ -111,13 +111,13 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
   }, []);
 
   useEffect(() => {
-    if (status === "error" || status === "photoError") failure.current?.focus();
+    if (status !== "idle" && status !== "sending") failure.current?.focus();
   }, [status]);
 
   function edited() {
     // Retries of the same request keep their idempotency key.
     submissionId.current = "";
-    if (status === "error" || status === "photoError") setStatus("idle");
+    if (status !== "idle") setStatus("idle");
   }
 
   function chooseAudience(key: string) {
@@ -179,10 +179,16 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
         confirmationSent: result.confirmationSent === true,
       });
     } catch {
-      setStatus("error");
+      setStatus(navigator.onLine ? "error" : "offline");
     } finally {
       inFlight.current = false;
     }
+  }
+
+  function mailLink() {
+    const text = encodeURIComponent(`${prefix}${form.message.trim()}\n\n${form.name.trim()}\n${form.phone.trim()}`.trim());
+    // Some mail programs refuse long links, so a long description is left out.
+    return `${company.emailHref}?subject=${encodeURIComponent("Offertförfrågan")}${text.length < 1800 ? `&body=${text}` : ""}`;
   }
 
   return (
@@ -191,6 +197,12 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
     <form ref={formElement} id="offert" action={() => formElement.current?.requestSubmit()}
       onReset={(event) => event.preventDefault()} onSubmit={handleSubmit} noValidate aria-busy={sending} className={panelStyle}>
       <Suspense><LinkedChoices setSelected={setSelected} setAudience={setAudience} /></Suspense>
+      <noscript>
+        <p className="mb-5 border-l-4 border-ink pl-4">
+          Formuläret fungerar inte utan JavaScript. Mejla <a className="font-semibold underline underline-offset-4" href={company.emailHref}>{company.email}</a>{" "}
+          eller ring <a className="font-semibold whitespace-nowrap underline underline-offset-4" href={company.phoneHref}>{company.phone}</a>.
+        </p>
+      </noscript>
       <fieldset disabled={sending} className="grid min-w-0 gap-4 sm:gap-5 lg:gap-[clamp(0.875rem,calc(5vh-1.5rem),1.375rem)]">
         <div className="@container">
           <div className="flex flex-col-reverse gap-x-6 gap-y-5 sm:flex-row sm:items-center sm:justify-between">
@@ -262,6 +274,7 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
               aria-describedby={messageError ? "message-error" : "message-hint"}
               className={`${fieldStyle} max-h-64 min-h-28 resize-none rounded-xl py-3 leading-normal`}
             />
+            {messageError && <p id="message-error" className="-mt-1.5 text-sm text-destructive @min-[24rem]:col-start-1 @min-[24rem]:row-start-2">{messageError}</p>}
             <ProjectPhotos
               photos={photos}
               busy={preparing}
@@ -273,7 +286,6 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
               }}
             />
           </div>
-          {messageError && <p id="message-error" className="mt-1 text-sm text-destructive">{messageError}</p>}
           <p id="photo-privacy" className="mt-2 text-sm leading-5 text-stone-600">
             Undvik personer, dokument och portkoder i bilderna.{" "}
             <a href="/integritetspolicy#bilder" target="_blank" rel="noopener noreferrer"
@@ -321,15 +333,20 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
           {sending ? <>Skickar… <SpinnerGap className="size-5 motion-safe:animate-spin" /></> : preparing ? "Förbereder bilder…" : "Skicka förfrågan"}
         </Button>
       </fieldset>
-      {status === "photoError" ? (
-        <p ref={failure} tabIndex={-1} role="alert" className="mt-4 text-sm leading-6 text-destructive">
-          Bilderna kunde inte bifogas. Ta bort en bild eller välj andra bilder och försök igen.
-        </p>
-      ) : status === "error" ? (
-        <p ref={failure} tabIndex={-1} role="alert" className="mt-4 text-sm leading-6 text-destructive">
-          Vi kunde inte bekräfta att din förfrågan kom fram. Försök igen eller mejla oss på{" "}
-          <a className="underline" href={company.emailHref}>{company.email}</a>. Dina uppgifter finns kvar i formuläret.
-        </p>
+      {status !== "idle" && status !== "sending" ? (
+        <div ref={failure} tabIndex={-1} role="alert" className="mt-4 text-sm leading-6">
+          <p className="text-destructive">
+            {status === "photoError" ? "Bilderna kunde inte bifogas. Ta bort en bild eller välj andra bilder och försök igen."
+              : status === "offline" ? "Det verkar saknas internet. Texten finns kvar här. Försök igen när du är uppkopplad, eller ring oss."
+              : "Vi kunde inte bekräfta att förfrågan kom fram. Texten finns kvar här. Försök igen, eller kontakta oss direkt."}
+          </p>
+          {status !== "photoError" && (
+            <p className="mt-1 flex flex-wrap gap-x-6">
+              <a className="text-link" href={company.phoneHref}><Phone /> {company.phone}</a>
+              {status === "error" && <a className="text-link" href={mailLink()}><EnvelopeSimple /> Mejla förfrågan</a>}
+            </p>
+          )}
+        </div>
       ) : (
         <p className="mt-4 flex items-center justify-center gap-2 text-center text-sm text-stone-600">
           <SealCheck className="size-4 shrink-0" /> Platsbesök och offert är kostnadsfria.
