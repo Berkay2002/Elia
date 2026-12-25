@@ -3,8 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 import { getProject, projects } from "@/data/projects";
 
-// Photos that the service cards above do not use. The altan photo has black bars
-// above and below a square image, so its frame must never be taller than wide.
+// Photos that the service cards above do not use.
 const featured = [
   { slug: "altan-arbete", photo: 1 },
   { slug: "parkett-och-golvsockling", photo: 0 },
