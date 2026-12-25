@@ -246,7 +246,7 @@ export function Header() {
                         <Phone weight="fill" />
                       </span>
                       <span className="flex min-w-0 flex-col leading-tight wrap-anywhere">
-                        <span className="text-xs text-muted-foreground">Ring oss</span>
+                        <span className="text-xs text-stone-600">Ring oss</span>
                         <span className="font-medium">{company.phone}</span>
                       </span>
                     </a>
@@ -258,7 +258,7 @@ export function Header() {
                         <EnvelopeSimple weight="fill" />
                       </span>
                       <span className="flex min-w-0 flex-col leading-tight wrap-anywhere">
-                        <span className="text-xs text-muted-foreground">Mejla oss</span>
+                        <span className="text-xs text-stone-600">Mejla oss</span>
                         <span className="font-medium">{company.email}</span>
                       </span>
                     </a>
