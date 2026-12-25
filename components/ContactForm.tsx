@@ -27,6 +27,9 @@ const categories = [
   { slug: "totalentreprenad", label: "Hela bygget", icon: HouseLine, example: "Vi vill bygga ut villan i Vega med ett sovrum och behöver hjälp med hela bygget." },
 ] satisfies { slug: Service["slug"]; label: string; icon: typeof Hammer; example: string }[];
 
+// Services with a page but no choice of their own in the form.
+const withoutChoice: Record<string, string> = { tillbyggnad: "totalentreprenad", takrenovering: "renovering-ombyggnad" };
+
 const details = [
   { name: "name", label: "Namn", type: "text", autoComplete: "name", placeholder: "För- och efternamn" },
   { name: "email", label: "E-post", type: "email", autoComplete: "email", placeholder: "namn@exempel.se" },
@@ -105,7 +108,9 @@ function LinkedChoices({ setSelected, setAudience, setLinks }: {
   setAudience: (audience: ReturnType<typeof getAudience>) => void;
 }) {
   const params = useSearchParams();
-  const service = categories.find(({ slug }) => slug === params.get("tjanst"))?.slug;
+  const linked = params.get("tjanst");
+  const wanted = linked && (withoutChoice[linked] ?? linked);
+  const service = categories.find(({ slug }) => slug === wanted)?.slug;
   const customer = params.get("kund");
 
   useLayoutEffect(() => {
