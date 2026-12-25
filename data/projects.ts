@@ -36,7 +36,7 @@ export type Project = {
   year: string;
   /** All images, cover first. */
   gallery: string[];
-  /** Base alt text. Gallery alts are derived as `${imageAlt}, bild N`. */
+  /** Alt text on the project cards. The gallery uses data/photos.ts. */
   imageAlt: string;
   testimonial?: { quote: string; author: string; context?: string };
 };

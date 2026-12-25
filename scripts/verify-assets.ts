@@ -2,6 +2,7 @@ import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { about } from "../data/about";
 import { company } from "../data/company";
+import { photoAlts } from "../data/photos";
 import { projects } from "../data/projects";
 import { services } from "../data/services";
 
@@ -60,6 +61,9 @@ for (const project of projects) {
     assertAsset(ref, `project ${project.slug}`);
     if (!ref.startsWith(`/images/projects/${project.slug}/`)) {
       throw new Error(`Project image outside convention folder: ${ref} (${project.slug})`);
+    }
+    if (!photoAlts[ref]) {
+      throw new Error(`Missing description in data/photos.ts: ${ref}`);
     }
     projectImages += 1;
   }

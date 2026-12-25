@@ -9,6 +9,7 @@ import { ProjectGallery } from "@/components/ProjectGallery";
 import { getArea } from "@/data/areas";
 import { getProject, getProjectCategoryLabel, projects } from "@/data/projects";
 import { getGuide } from "@/data/guides";
+import { photoAlts } from "@/data/photos";
 import { getService } from "@/data/services";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -30,7 +31,7 @@ export async function generateMetadata({
     path: `/projekt/${project.slug}`,
     title: project.title,
     description: project.summary,
-    image: { url: project.gallery[0], alt: project.imageAlt },
+    image: { url: project.gallery[0], alt: photoAlts[project.gallery[0]] },
   });
 }
 
@@ -77,7 +78,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               <h1 className="page-title mt-3 sm:mt-5 lg:text-[min(3.65vw,3.8rem)]">{project.title}</h1>
             </div>
             <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center">
-              <ProjectGallery images={project.gallery} alt={project.imageAlt} />
+              <ProjectGallery images={project.gallery} />
             </div>
             <div className="lg:col-start-2 lg:row-start-2 lg:self-start">
               <p className="lead lg:mt-5">{project.summary}</p>

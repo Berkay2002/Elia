@@ -18,11 +18,12 @@ datafilen.
 
 1. Skapa mappen `public/images/projects/<slug>/` och lägg in bilderna.
 2. Lägg till en post i `data/projects.ts` (se exemplet nedan).
-3. Lägg till projektet i `public/llms.txt` under "## Projekt" (filen är
+3. Beskriv varje bild i `data/photos.ts`: vad den visar, i några ord.
+4. Lägg till projektet i `public/llms.txt` under "## Projekt" (filen är
    handredigerad och uppdateras inte automatiskt).
-4. Kör `bun run verify`. Kontrollen `test:assets` misslyckas om en bild som
+5. Kör `bun run verify`. Kontrollen `test:assets` misslyckas om en bild som
    datafilen pekar på saknas på disk eller ligger utanför projektets mapp.
-5. Sidan och sitemap uppdateras vid nästa bygge.
+6. Sidan och sitemap uppdateras vid nästa bygge.
 
 ### Exempel
 
