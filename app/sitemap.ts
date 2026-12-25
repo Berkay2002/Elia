@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { areas } from "@/data/areas";
+import { guides } from "@/data/guides";
 import { jobs } from "@/data/jobs";
 import { projects } from "@/data/projects";
 import { routeSeo } from "@/data/routes";
@@ -63,7 +64,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...core, ...areaIndex, ...areaPages, ...recruitment, ...projectPages,
+  const guidePages: MetadataRoute.Sitemap = ["/guider", ...guides.map(({ slug }) => `/guider/${slug}`)].map((path) => ({
+    url: buildCanonical(path),
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...core, ...areaIndex, ...areaPages, ...recruitment, ...projectPages, ...guidePages,
     { url: buildCanonical("/cookies"), lastModified, changeFrequency: "yearly", priority: 0.3 },
     { url: buildCanonical("/integritetspolicy"), lastModified, changeFrequency: "yearly", priority: 0.3 },
   ];

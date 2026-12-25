@@ -160,6 +160,28 @@ export function buildServiceJsonLd(
   };
 }
 
+export function buildArticleJsonLd(args: {
+  path: string;
+  title: string;
+  description: string;
+  image: string;
+  modified: string;
+}) {
+  const organization = { "@id": `${company.domain}/#organization` };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: args.title,
+    description: args.description,
+    image: new URL(args.image, company.domain).toString(),
+    mainEntityOfPage: buildCanonical(args.path),
+    inLanguage: "sv-SE",
+    dateModified: args.modified,
+    author: organization,
+    publisher: organization,
+  };
+}
+
 /** Service schema for a programmatic area page. */
 export function buildAreaServiceJsonLd(args: {
   name: string;

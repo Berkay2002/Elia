@@ -62,6 +62,10 @@
 - [Takrenovering i lertegel på Lidingö](https://www.eabyggdetalj.se/projekt/takrenovering-lidingo): Renovering av tegeltak med takfönster.
 - [Tillbyggnad på Ingarö](https://www.eabyggdetalj.se/projekt/tillbyggnad-ingaro): Tillbyggnad från grund och stomme till tak och fasad.
 
+## Guider
+- [Bygglov för altan, plank och tillbyggnad](https://www.eabyggdetalj.se/guider/bygglov-altan-plank-tillbyggnad): Mått och avstånd för det som får byggas utan bygglov vid ett småhus, enligt Boverket.
+- [Renovera i bostadsrätt](https://www.eabyggdetalj.se/guider/renovera-bostadsratt): Vad styrelsen måste godkänna enligt bostadsrättslagen och vad som är bra att ha klart före byggstart.
+
 ## Övrigt
 - [Om oss](https://www.eabyggdetalj.se/om-oss): Hur företaget tar vara på kundens önskemål och följer upp arbetet med byggmöten och besiktningar.
 - [Kontakt](https://www.eabyggdetalj.se/kontakt): Begär kostnadsfri offert. Svar normalt inom ett dygn på vardagar.
