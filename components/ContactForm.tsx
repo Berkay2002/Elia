@@ -221,10 +221,22 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
     }
   }
 
-  function mailLink() {
+  function mailWay() {
     const text = encodeURIComponent(`${prefix}${form.message.trim()}\n\n${form.name.trim()}\n${form.phone.trim()}`.trim());
     // Some mail programs refuse long links, so a long description is left out.
-    return `${company.emailHref}?subject=${encodeURIComponent("Offertförfrågan")}${text.length < 1800 ? `&body=${text}` : ""}`;
+    const short = text.length < 1800;
+    return (
+      <>
+        <a className="text-link" href={`${company.emailHref}?subject=${encodeURIComponent("Offertförfrågan")}${short ? `&body=${text}` : ""}`}>
+          <EnvelopeSimple /> Mejla förfrågan
+        </a>
+        {(!short || photos.length > 0) && (
+          <span className="basis-full text-stone-600">
+            Lägg själv till {[!short && "texten", photos.length > 0 && "bilderna"].filter(Boolean).join(" och ")} i mejlet.
+          </span>
+        )}
+      </>
+    );
   }
 
   return (
@@ -389,13 +401,13 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
         <div ref={failure} tabIndex={-1} role="alert" className="mt-4 text-sm leading-6">
           <p className="text-destructive">
             {status === "photoError" ? "Bilderna kunde inte bifogas. Ta bort en bild eller välj andra bilder och försök igen."
-              : status === "offline" ? "Det verkar saknas internet. Texten finns kvar här. Försök igen när du är uppkopplad, eller ring oss."
+              : status === "offline" ? "Det verkar saknas internet. Texten finns kvar här. Försök igen när internet fungerar, eller ring oss."
               : "Vi kunde inte bekräfta att förfrågan kom fram. Texten finns kvar här. Försök igen, eller kontakta oss direkt."}
           </p>
           {status !== "photoError" && (
-            <p className="mt-1 flex flex-wrap gap-x-6">
+            <p className="mt-1 flex flex-wrap items-center gap-x-6">
               <a className="text-link" href={company.phoneHref}><Phone /> {company.phone}</a>
-              {status === "error" && <a className="text-link" href={mailLink()}><EnvelopeSimple /> Mejla förfrågan</a>}
+              {status === "error" && mailWay()}
             </p>
           )}
         </div>
