@@ -84,6 +84,17 @@ test("page widths and mobile controls", async ({ page, request }, info) => {
   }
 });
 
+test("keyboard users can skip the menu", async ({page}) => {
+  await page.goto("/projekt", {waitUntil:"networkidle"});
+  const skip = page.getByRole("link", {name:"Hoppa till innehållet"});
+  await expect(skip).not.toBeInViewport();
+  await skip.focus();
+  await expect(skip).toBeInViewport({ratio:1});
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#innehall")).toBeFocused();
+  await expect(skip).not.toBeInViewport();
+});
+
 test("mobile visual samples", async ({ page }, info) => {
   test.skip(!process.env.MOBILE_PREVIEW, "Optional screenshots");
   for (const [name, path] of Object.entries({
