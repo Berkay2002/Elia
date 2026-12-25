@@ -17,6 +17,8 @@ export type Guide = {
   }>;
   /** Every rule in the guide must be found in one of these. */
   sources: Array<{ label: string; href: string }>;
+  /** True when the rules depend on the municipality or the housing association. */
+  localRules?: boolean;
   /** Day the text was last compared with the sources, YYYY-MM-DD. */
   checked: string;
   services: Array<Service["slug"]>;
@@ -102,6 +104,7 @@ export const guides: Guide[] = [
       { label: "Boverket: göra en tillbyggnad", href: `${boverket}/gora-en-tillbyggnad/` },
       { label: "Boverket: bygga en ny byggnad", href: `${boverket}/bygga-en-ny-byggnad/` },
     ],
+    localRules: true,
     checked: "2026-12-25",
     services: ["altan-staket-uteplats", "totalentreprenad"],
     projects: ["altan-och-staket-vaxholm", "tillbyggnad-ingaro"],
@@ -165,6 +168,7 @@ export const guides: Guide[] = [
       housingAct,
       { label: "Boverket: ändra fasad eller tak, om bärande delar", href: `${boverket}/andra-fasad-eller-tak/` },
     ],
+    localRules: true,
     checked: "2026-12-25",
     services: ["koksrenovering", "badrumsrenovering", "golvlaggning"],
     projects: ["lagenhetsrenovering-sickla", "nytt-golv"],
@@ -227,6 +231,7 @@ export const guides: Guide[] = [
       { label: "Boverket: ingrepp i husets bärande delar", href: `${boverket}/ingrepp-i-husets-barande-delar/` },
       housingAct,
     ],
+    localRules: true,
     checked: "2026-12-25",
     services: ["renovering-ombyggnad", "koksrenovering", "golvlaggning"],
     projects: ["lagenhetsrenovering-sickla", "nytt-golv"],
@@ -295,9 +300,67 @@ export const guides: Guide[] = [
       { label: "Boverket: när inredning kräver bygglov", href: "https://www.boverket.se/sv/PBL-kunskapsbanken/lov--byggande/anmalningsplikt/bygglovbefriade-atgarder/inreda-ytterligare-en-bostad/" },
       { label: "Boverket: utrymning via fönster", href: "https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/brandskydd/utrymning/antal-utrymningsvagar/" },
     ],
+    localRules: true,
     checked: "2026-12-25",
     services: ["renovering-ombyggnad", "golvlaggning"],
     projects: ["vind-till-sovrum-lidingo", "takrenovering-lidingo"],
+  },
+  {
+    slug: "jamfora-offerter",
+    title: "Jämföra offerter från byggföretag",
+    description:
+      "Den lägsta siffran är inte alltid lägsta priset. Se vad som bör stå i en offert, vad fast och ungefärligt pris betyder och när tillägg får tas ut.",
+    h1: "Jämföra offerter",
+    lead: "Två offerter på samma jobb kan skilja mycket och ändå vara rimliga, om de inte innehåller samma sak. Så här ser du vad du faktiskt får för pengarna.",
+    image: { src: "/images/projects/parkett-och-golvsockling/01.jpg", alt: "Nylagd parkett med vita golvsocklar mot mörka väggar" },
+    sections: [
+      {
+        heading: "Ge alla samma underlag",
+        text: [
+          "Skriv en kort beskrivning av jobbet och skicka den till alla du frågar, med samma bilder och mått. Berätta också vad du vill köpa själv, till exempel kakel eller vitvaror.",
+        ],
+      },
+      {
+        heading: "Det här bör stå i offerten",
+        list: [
+          "Vad som ska göras i varje rum, och vad som inte ingår.",
+          "Vem som köper materialet och i vilken prisklass det är räknat.",
+          "Om rivning, bortforsling och städning är med.",
+          "Om el och VVS ingår eller beställs för sig.",
+          "När arbetet kan börja och ungefär när det är klart.",
+          "Priset inklusive moms, och om det är fast eller ungefärligt.",
+          "Hur ni gör om något behöver ändras under arbetet.",
+        ],
+      },
+      {
+        heading: "Vad prisorden betyder",
+        facts: [
+          { title: "Fast pris", text: "Ni har kommit överens om en summa för det arbete som beskrivs. Därför är beskrivningen lika viktig som siffran." },
+          {
+            title: "Ungefärligt pris",
+            text: "Priset får normalt bli högst 15 procent högre, om ni inte har avtalat om en annan gräns.",
+          },
+          { title: "Löpande räkning", text: "Du betalar för den tid och det material som går åt. Be om ett takpris om du vill veta vad det som mest får kosta." },
+        ],
+      },
+      {
+        heading: "När något oväntat dyker upp",
+        text: [
+          "Bakom en vägg kan det finnas en skada som ingen kunde se. Behövs extra arbete ska företaget berätta det och fråga hur du vill göra. Det får bara sätta i gång utan ditt svar i särskilda fall, till exempel när det brådskar för att undvika en allvarlig skada.",
+          "Extra arbete som har utförts på rätt sätt får läggas till på priset. Be om priset skriftligt innan du säger ja.",
+        ],
+      },
+      {
+        heading: "Vår offert",
+        text: [
+          "Den är kostnadsfri. Vi kommer hem till dig, går igenom vad du vill ändra och tar fram en offert med tidsplan. Behöver priset eller tiden ändras under arbetet gör vi det först när vi är överens med dig.",
+        ],
+      },
+    ],
+    sources: [{ label: "Konsumenttjänstlagen, 8 och 36 till 38 §§", href: "https://lagen.nu/1985:716#P36" }],
+    checked: "2026-12-25",
+    services: ["renovering-ombyggnad", "totalentreprenad"],
+    projects: ["parkett-och-golvsockling", "altan-arbete"],
   },
 ];
 

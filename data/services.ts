@@ -14,6 +14,7 @@ export type Service = {
   faqs: Array<{ question: string; answer: string; link?: { label: string; href: string } }>;
 };
 
+const quoteGuide = { label: "Jämföra offerter", href: "/guider/jamfora-offerter" };
 const permitGuide = { label: "Bygglov för altan, plank och tillbyggnad", href: "/guider/bygglov-altan-plank-tillbyggnad" };
 const wallGuide = { label: "Ta bort en vägg", href: "/guider/ta-bort-vagg" };
 const cooperativeGuide = { label: "Renovera i bostadsrätt", href: "/guider/renovera-bostadsratt" };
@@ -40,6 +41,7 @@ export const services: Service[] = [
         question: "Vad påverkar priset på en lägenhetsrenovering?",
         answer:
           "Hur många rum som berörs, i vilket skick väggar och golv är och om kök eller badrum ingår. Material kan också skilja mycket i pris. Vid ett besök går vi igenom rummen med dig innan du får offerten.",
+        link: quoteGuide,
       },
       {
         question: "Kan ni ta bort en vägg?",
@@ -80,6 +82,7 @@ export const services: Service[] = [
         question: "Vad händer om priset eller tidsplanen behöver ändras?",
         answer:
           "Vi hör av oss, förklarar vad som behöver ändras och går igenom konsekvenserna för priset och slutdatumet. Vi gör ändringen först när vi är överens med dig.",
+        link: quoteGuide,
       },
       {
         question: "Vad ansvarar jag själv för?",
