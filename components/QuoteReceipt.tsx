@@ -79,8 +79,11 @@ export function QuoteReceipt({ quote, onNew }: { quote: SubmittedQuote; onNew: (
   const mailto = company.emailHref + "?subject=" + encodeURIComponent("Komplettering av offertförfrågan " + date);
 
   useEffect(() => {
+    const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
     heading.current?.focus({ preventScroll: true });
-    window.scrollTo({ top: 0, behavior: "instant" });
+    toTop();
+    // After the back button, the browser starts to glide down to where the visitor was in the form.
+    window.addEventListener("scroll", toTop, { once: true, signal: AbortSignal.timeout(500) });
   }, []);
 
   return (

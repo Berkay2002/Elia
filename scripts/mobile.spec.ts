@@ -246,6 +246,8 @@ test("leaving while a quote is sent still ends with a receipt", async ({page}) =
   await answered;
   await page.goBack();
   await expect(page.locator("#receipt-title")).toBeVisible();
+  await page.waitForTimeout(700);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
   await page.getByRole("button", {name:"Ny förfrågan"}).tap();
   await expect(page.locator("#message")).toHaveValue("");
 });
