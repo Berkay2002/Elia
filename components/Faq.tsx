@@ -34,7 +34,7 @@ export function FaqList({ items }: { items: FaqItem[] }) {
         >
           <summary className="flex cursor-pointer list-none items-start justify-between gap-3 px-4 py-5 text-base font-semibold outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset sm:gap-6 sm:text-lg [&::-webkit-details-marker]:hidden">
             <h3 className="min-w-0 [overflow-wrap:anywhere]">{item.question}</h3>
-            <CaretDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+            <CaretDown className="mt-1 size-4 shrink-0 sm:mt-1.5 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" />
           </summary>
           <div className="min-h-0 overflow-hidden">
             <p className="px-4 pb-6 leading-relaxed text-stone-700">{item.answer}</p>
