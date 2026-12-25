@@ -21,35 +21,39 @@ export default function ContactPage() {
     <main>
       <JsonLd data={buildBreadcrumbJsonLd([{ name: "Hem", path: "/" }, { name: "Kontakt", path: route.path }])} />
       <div className="site-width grid grid-cols-1 gap-y-7 pt-6 pb-14 sm:gap-y-10 sm:pt-10 lg:grid-cols-[1.3fr_1fr] lg:gap-x-[6vw] lg:gap-y-10 lg:pt-10 lg:pb-16">
-        <ContactForm>
-          <header className="contents">
-            <h1 className="page-title max-lg:-mb-4 max-sm:-mb-3 lg:self-end">{route.h1}</h1>
-            <div className="lg:self-end">
-              <p className="lead">Berätta vad du vill göra och var. Vi svarar normalt inom ett dygn på vardagar.</p>
-              <ContactDetails />
-            </div>
-          </header>
-          <aside aria-label="Omdömen och utfört arbete" className="order-last grid content-start gap-8 lg:col-start-2 lg:row-start-2 lg:gap-10">
-            <figure className="max-sm:-mx-5">
-              <Image
-                src={project.gallery[0]}
-                width={1206}
-                height={1608}
-                alt="Trätrappor på en ny altan, kapade runt en sten i marken"
-                sizes="(min-width: 1440px) 530px, (min-width: 1024px) 38vw, 100vw"
-                className="aspect-[4/3] w-full object-cover lg:aspect-[5/4]"
-              />
-              <figcaption className="mt-2 text-sm text-stone-600 max-sm:px-5">{project.title}, {project.location} {project.year}</figcaption>
-            </figure>
-            <div>
-              <figure>
-                <blockquote className="text-lg leading-snug font-medium tracking-tight text-pretty sm:text-xl">”{pullQuote(review.text)}”</blockquote>
-                <figcaption className="mt-2 text-sm text-stone-600">{review.author}, omdöme på Google</figcaption>
+        <ContactForm
+          header={
+            <header className="contents">
+              <h1 className="page-title max-lg:-mb-4 max-sm:-mb-3 lg:self-end">{route.h1}</h1>
+              <div className="lg:self-end">
+                <p className="lead">Berätta vad du vill göra och var. Vi svarar normalt inom ett dygn på vardagar.</p>
+                <ContactDetails />
+              </div>
+            </header>
+          }
+          aside={
+            <aside aria-label="Omdömen och utfört arbete" className="grid content-start gap-8 lg:col-start-2 lg:row-start-2 lg:gap-10">
+              <figure className="max-sm:-mx-5">
+                <Image
+                  src={project.gallery[0]}
+                  width={1206}
+                  height={1608}
+                  alt="Trätrappor på en ny altan, kapade runt en sten i marken"
+                  sizes="(min-width: 1440px) 530px, (min-width: 1024px) 38vw, 100vw"
+                  className="aspect-[4/3] w-full object-cover lg:aspect-[5/4]"
+                />
+                <figcaption className="mt-2 text-sm text-stone-600 max-sm:px-5">{project.title}, {project.location} {project.year}</figcaption>
               </figure>
-              <div className="mt-4 flex flex-wrap items-center gap-x-6"><GoogleRatingBadge /><FullReviews current={0} /></div>
-            </div>
-          </aside>
-        </ContactForm>
+              <div>
+                <figure>
+                  <blockquote className="text-lg leading-snug font-medium tracking-tight text-pretty sm:text-xl">”{pullQuote(review.text)}”</blockquote>
+                  <figcaption className="mt-2 text-sm text-stone-600">{review.author}, omdöme på Google</figcaption>
+                </figure>
+                <div className="mt-4 flex flex-wrap items-center gap-x-6"><GoogleRatingBadge /><FullReviews current={0} /></div>
+              </div>
+            </aside>
+          }
+        />
       </div>
     </main>
   );

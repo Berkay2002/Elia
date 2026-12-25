@@ -37,7 +37,7 @@ const panelStyle = "min-w-0 scroll-mt-[calc(var(--header-height)+1rem)] lg:col-s
 
 type OnSent = (receipt: SubmittedQuote) => void;
 
-export function ContactForm({ children }: { children: React.ReactNode }) {
+export function ContactForm({ header, aside }: { header: React.ReactNode; aside: React.ReactNode }) {
   const [receipt, setReceipt] = useState<SubmittedQuote | null>(null);
 
   if (receipt) {
@@ -49,8 +49,9 @@ export function ContactForm({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      {children}
+      {header}
       <EnquiryForm onSent={setReceipt} />
+      {aside}
     </>
   );
 }

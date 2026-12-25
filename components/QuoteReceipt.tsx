@@ -70,7 +70,7 @@ export function QuoteReceipt({ quote, onNew }: { quote: SubmittedQuote; onNew: (
   const greeting = personal && /^[\p{L}'’-]{2,20}$/u.test(firstName)
     ? `Tack, ${firstName}!`
     : personal ? "Tack för din förfrågan!" : "Tack för er förfrågan!";
-  const longMessage = message.length > 200 || message.split("\n").length > 4;
+  const longMessage = message.length > 300 || message.split("\n").length > 6;
   const date = quote.submittedAt.toLocaleString("sv-SE", {
     timeZone: "Europe/Stockholm", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit",
   });
@@ -91,7 +91,7 @@ export function QuoteReceipt({ quote, onNew }: { quote: SubmittedQuote; onNew: (
         id="receipt-title"
         aria-describedby="receipt-summary"
         tabIndex={-1}
-        className="page-title max-lg:-mb-5 outline-none lg:self-end print:text-3xl"
+        className="page-title max-lg:-mb-5 outline-none lg:self-end print:mb-3 print:text-3xl"
       >
         {greeting}
       </h1>
@@ -155,7 +155,7 @@ export function QuoteReceipt({ quote, onNew }: { quote: SubmittedQuote; onNew: (
           <button type="button" onClick={onNew} className="text-link cursor-pointer">Ny förfrågan</button>
         </div>
       </div>
-      <p className="mt-5 hidden text-sm print:block">{company.legalName} · {company.email} · {company.phone}</p>
+      <p className="mt-5 hidden text-sm print:block">{company.legalName}, {company.email}, {company.phone}</p>
     </section>
   );
 }
