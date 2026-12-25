@@ -54,6 +54,13 @@ assert.equal(validateContactRequest({ ...validRequest, email: "ada+golv@example.
 assert.equal(validateContactRequest({ ...validRequest, website: "spam.example" }).ok, false);
 assert.equal(validateContactRequest({ ...validRequest, message: "short" }).ok, false);
 
+const disguised = validateContactRequest({
+  ...validRequest, name: "Ada\r\nBcc: x@example.com\u202e\u0000", submissionId: "x".repeat(300),
+});
+assert.ok(disguised.ok);
+assert.equal(disguised.value.name, "Ada Bcc: x@example.com");
+assert.equal(disguised.value.submissionId, undefined);
+
 for (const length of [9, 10, 2000, 2001]) {
   const request = { ...validRequest, phone: "", message: "x".repeat(length) };
   const accepted = length === 10 || length === 2000;
@@ -71,8 +78,8 @@ assert.equal(validateContactRequest({ ...full, message: prefix + full.message })
 const jpeg = await sharp({ create: { width: 30, height: 20, channels: 3, background: "green" } })
   .withMetadata({ orientation: 6 }).jpeg().toBuffer();
 const file = new File([new Uint8Array(jpeg)], "personal-name.jpg", { type: "image/jpeg" });
-function submit(body: FormData | string) {
-  return POST(new Request("http://localhost/api/contact", { method: "POST", body }));
+function submit(body: FormData | string, headers?: HeadersInit) {
+  return POST(new Request("http://localhost/api/contact", { method: "POST", body, headers }));
 }
 function multipart(files: File[]) {
   const form = new FormData();
@@ -106,11 +113,16 @@ globalThis.fetch = (async (_url, init) => {
 }) as typeof fetch;
 try {
   const request = JSON.stringify({ ...validRequest, submissionId: "test-request" });
-  const success = await submit(request);
+  assert.equal((await submit(request, { "sec-fetch-site": "cross-site" })).status, 403);
+  assert.equal(sent.length, 0);
+  const success = await submit(request, { "sec-fetch-site": "same-origin" });
   assert.equal(success.status, 200);
   assert.deepEqual(await success.json(), { id: "mock-id", confirmationSent: true });
-  assert.deepEqual(keys, ["contact-form/test-request", "contact-confirmation/mock-id"]);
+  assert.equal(keys[0], "contact-form/test-request");
+  assert.match(keys[1], /^contact-confirmation\/[0-9a-f]{64}\/0\/\d+$/);
   assert.equal((await submit(multipart([]))).status, 200);
+  assert.notEqual(keys[2], keys[0]);
+  assert.equal(keys[3], keys[1], "a second enquiry from the same address must not send a second confirmation");
   for (const email of sent) {
     assert.ok(email.attachments.every((file) => file.content_id));
     assert.doesNotMatch(email.html, /cid:project-preview/);
