@@ -55,12 +55,6 @@
       "skillPath": "skills/gsap-utils/SKILL.md",
       "computedHash": "72af4a036d417d6eaef7478eca2f28e760631fb78db822ba34a9c706797aab62"
     },
-    "mapcn": {
-      "source": "ferminrp/agent-skills",
-      "sourceType": "github",
-      "skillPath": "skills/mapcn/SKILL.md",
-      "computedHash": "baabba8aa49b2486ea2854dbd2f134ba8494380f59421d283ed3ee02041711a5"
-    },
     "pwa-development": {
       "source": "alinaqi/claude-bootstrap",
       "sourceType": "github",

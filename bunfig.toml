@@ -1,0 +1,3 @@
+[install]
+# Skip versions published less than 7 days ago: hijacked releases are usually found and withdrawn within days.
+minimumReleaseAge = 604800
