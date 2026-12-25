@@ -9,7 +9,9 @@ datafilen.
 - Lägg bilder i `public/images/projects/<slug>/01.jpg`, `02.jpg`, `03.jpg` ...
 - Nollställda tvåsiffriga nummer, gemener, filformat `.jpg`.
 - Den första bilden i `gallery` är omslaget. Den visas först på projektsidan
-  och när sidan delas.
+  och när sidan delas. Vill du visa en annan bild först på webbplatsen anger du
+  den i `previewIndex` i `components/RelatedProjects.tsx`, som för
+  `altan-arbete` och `tillbyggnad-ingaro`.
 - JPEG i sRGB, högst cirka 2000 pixlar på långsidan, helst under 1 MB per bild.
 - Bilder nedladdade från Instagram (cirka 1080 pixlar breda) fungerar som de
   är: byt bara namn.
