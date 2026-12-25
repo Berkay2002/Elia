@@ -8,8 +8,8 @@ datafilen.
 
 - Lägg bilder i `public/images/projects/<slug>/01.jpg`, `02.jpg`, `03.jpg` ...
 - Nollställda tvåsiffriga nummer, gemener, filformat `.jpg`.
-- `01.jpg` är alltid omslagsbilden (visas på kortet, först i galleriet och som
-  delningsbild).
+- Den första bilden i `gallery` är omslaget. Den visas först på projektsidan
+  och när sidan delas.
 - JPEG i sRGB, högst cirka 2000 pixlar på långsidan, helst under 1 MB per bild.
 - Bilder nedladdade från Instagram (cirka 1080 pixlar breda) fungerar som de
   är: byt bara namn.
@@ -63,6 +63,10 @@ Bilderna i de befintliga projekten kommer från företagets Instagram. Arkivet
 `eabyggdetalj_posts.zip` ligger i repo-roten (inte i `public/`, så att det inte
 blir publikt nedladdningsbart). Zipens `metadata.json` innehåller text, datum
 och länk per inlägg.
+
+I `docs/bilder/nytt-golv/` ligger fyra bilder till av den möblerade bostaden.
+De visas inte på sajten: `11.jpg` är ett sovrum och de andra liknar bilderna som
+redan visas.
 
 ## Att bekräfta med kunden
 
