@@ -55,6 +55,9 @@ test("page widths and mobile controls", async ({ page, request }, info) => {
   const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => new URL(match[1]).pathname);
   expect(paths.length).toBeGreaterThan(40);
   const widths = info.project.name === "webkit" ? [390, 430] : [320, 360, 768];
+  // The pages reserve room for every photo, so the server need not scale hundreds of them for this.
+  await page.route("**/_next/image?**", route =>
+    route.fulfill({contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'}));
   for (const path of paths) {
     await page.goto(path, {waitUntil: "domcontentloaded"});
     await page.locator("main h1").waitFor();
