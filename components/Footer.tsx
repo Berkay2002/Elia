@@ -7,6 +7,8 @@ import { areas } from "@/data/areas";
 import { company } from "@/data/company";
 import { services } from "@/data/services";
 
+const places = [...areas].sort((a, b) => a.name.localeCompare(b.name, "sv"));
+
 export function Footer() {
   return (
     <footer className="bg-ink text-ink-foreground">
@@ -19,7 +21,7 @@ export function Footer() {
           <p className="mt-6 text-sm text-ink-muted">Org.nr {company.orgNumber}</p>
           <Link
             href="/jobb"
-            className="mt-1 inline-flex min-h-11 items-center text-sm sm:mt-4 sm:min-h-0 font-medium text-ink-foreground hover:underline"
+            className="mt-4 text-sm font-medium text-ink-foreground hover:underline hidden sm:inline-block"
           >
             Jobba hos oss
           </Link>
@@ -31,6 +33,8 @@ export function Footer() {
             ["/projekt", "Projekt"],
             ["/omraden", "Områden"],
             ["/om-oss", "Om oss"],
+            ["/guider", "Guider"],
+            ["/jobb", "Jobb"],
           ].map(([href, label]) => (
             <Link key={href} href={href} className="flex min-h-11 items-center text-sm font-medium">
               {label}
@@ -40,7 +44,7 @@ export function Footer() {
 
         <div className="hidden sm:block">
           <p className="text-sm font-semibold">Tjänster</p>
-          <ul className="mt-3 flex flex-col gap-2 text-sm text-ink-muted">
+          <ul className="mt-2 flex flex-col text-sm text-ink-muted [&_a]:inline-block [&_a]:py-1.5">
             {services.map((service) => (
               <li key={service.slug}>
                 <Link href={`/tjanster/${service.slug}`} className="hover:text-ink-foreground">
@@ -62,8 +66,8 @@ export function Footer() {
 
         <div className="hidden sm:block">
           <p className="text-sm font-semibold">Områden</p>
-          <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-ink-muted">
-            {areas.map((area) => (
+          <ul className="mt-2 grid grid-cols-2 gap-x-4 text-sm text-ink-muted [&_a]:inline-block [&_a]:py-1.5">
+            {places.map((area) => (
               <li key={area.slug}>
                 <Link href={`/omraden/${area.slug}`} className="hover:text-ink-foreground">
                   {area.name}
@@ -75,16 +79,16 @@ export function Footer() {
 
         <div>
           <p className="text-sm font-semibold">Kontakt</p>
-          <ul className="mt-1 flex flex-col text-sm text-ink-muted sm:mt-3 sm:gap-2 max-sm:[&_a]:flex max-sm:[&_a]:min-h-11 max-sm:[&_a]:items-center">
+          <ul className="mt-1 flex flex-col text-sm text-ink-muted sm:mt-2 max-sm:[&_a]:flex max-sm:[&_a]:min-h-11 max-sm:[&_a]:items-center sm:[&_a]:inline-block sm:[&_a]:py-1.5">
             <li><a href={company.phoneHref} className="hover:text-ink-foreground">{company.phone}</a></li>
             <li><a href={company.emailHref} className="hover:text-ink-foreground">{company.email}</a></li>
             <li><a href={company.instagram} className="hover:text-ink-foreground">Instagram</a></li>
-            <li className="pt-1"><QuoteLink className="font-medium text-ink-foreground">Begär offert</QuoteLink></li>
+            <li><QuoteLink className="font-medium text-ink-foreground">Begär offert</QuoteLink></li>
           </ul>
         </div>
       </div>
       <div className="border-t border-ink-border pb-[env(safe-area-inset-bottom)]">
-        <div className="site-width flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="site-width flex flex-col gap-x-8 gap-y-3 py-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <p className="text-xs text-ink-muted">
             {company.address.street}, {company.address.postalCode} {company.address.locality}
           </p>
