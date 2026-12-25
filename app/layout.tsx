@@ -13,7 +13,8 @@ import {
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+// Only a few counters use it, so pages without them do not fetch it.
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", preload: false });
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-display",
