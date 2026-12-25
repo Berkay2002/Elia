@@ -79,8 +79,6 @@ export function ServiceShowcase() {
           >
             <AreaPreview />
           </div>
-          <div className="absolute inset-0 hidden lg:block bg-gradient-to-b from-secondary via-secondary/30 to-secondary/10" />
-          <div className="absolute inset-x-0 bottom-0 hidden lg:block h-20 bg-gradient-to-t from-secondary to-transparent" />
           <h3 className="relative max-w-sm font-display text-xl font-bold leading-snug md:text-2xl">
             Vi bygger i hela Storstockholm
           </h3>
