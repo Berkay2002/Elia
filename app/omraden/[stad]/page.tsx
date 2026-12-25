@@ -64,6 +64,7 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
   const pool = local.length ? local : projects;
   const shown = pool.find(({ slug }) => showpieces.includes(slug)) ?? pool[0];
   const photo = cover(shown);
+  const others = projects.filter((project) => project !== shown);
 
   return (
     <main>
@@ -115,7 +116,7 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
           ))}
         </div>
       </section>
-      <RelatedProjects projects={projects} heading={projectsHeading} avoidImage={photo} />
+      <RelatedProjects projects={others.length > 1 ? others : projects} heading={projectsHeading} avoidImage={photo} />
       <Faq items={area.faqs} heading={`Frågor om renovering ${areaPhrase(area)}`} />
       <AreaLinks heading="Fler områden där vi bygger" current={area.slug} map />
       <CtaBand title={`Planerar du ett projekt ${areaPhrase(area)}?`} />
