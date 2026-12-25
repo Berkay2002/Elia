@@ -305,9 +305,7 @@ test("project filter, area search and FAQ work at 320px", async ({page}) => {
 test("customer reviews are readable on a short screen", async ({page},info) => {
   await page.setViewportSize({width:320,height:568});
   await page.goto("/",{waitUntil:"networkidle"});
-  await page.getByRole("button",{name:"Visa områdeslistan"}).tap();
-  await expect(page.locator("main a[href='/omraden/nacka']")).toBeVisible();
-  await page.getByRole("button",{name:"Dölj områden"}).tap();
+  await expect(page.locator("main a[href='/omraden']")).toBeVisible();
   await page.getByRole("button",{name:"Nästa omdöme"}).tap();
   await page.getByRole("button",{name:"Läs omdömen"}).tap();
   const dialog = page.getByRole("dialog");
