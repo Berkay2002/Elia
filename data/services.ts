@@ -11,8 +11,11 @@ export type Service = {
   image: string;
   imageAlt: string;
   gallery?: Array<{ src: string; alt: string }>;
-  faqs: Array<{ question: string; answer: string }>;
+  faqs: Array<{ question: string; answer: string; link?: { label: string; href: string } }>;
 };
+
+const permitGuide = { label: "Bygglov för altan, plank och tillbyggnad", href: "/guider/bygglov-altan-plank-tillbyggnad" };
+const cooperativeGuide = { label: "Renovera i bostadsrätt", href: "/guider/renovera-bostadsratt" };
 
 export const services: Service[] = [
   {
@@ -37,6 +40,7 @@ export const services: Service[] = [
         question: "Kan ni ta bort en vägg?",
         answer:
           "Först behöver vi veta om väggen är bärande och om det finns el eller rör i den. Är den bärande krävs styrelsens tillstånd i en bostadsrätt, och arbetet kan behöva anmälas till kommunen.",
+        link: cooperativeGuide,
       },
       {
         question: "Kan ni bygga om ett kontor medan vi arbetar där?",
@@ -72,6 +76,7 @@ export const services: Service[] = [
         question: "Vad ansvarar jag själv för?",
         answer:
           "Du ordnar bygglov om det behövs. Om styrelsen i din bostadsrättsförening eller fastighetsägaren behöver godkänna arbetet ansöker du om det inför byggstart.",
+        link: permitGuide,
       },
     ],
   },
@@ -107,6 +112,7 @@ export const services: Service[] = [
         question: "Behöver jag föreningens tillstånd?",
         answer:
           "Ja, om ledningar för vatten och avlopp eller ventilationen ska ändras. Fråga också vilka intyg styrelsen vill ha efteråt, så att det är klart innan vi börjar.",
+        link: cooperativeGuide,
       },
     ],
   },
@@ -152,6 +158,7 @@ export const services: Service[] = [
         question: "Behöver jag föreningens tillstånd för ett nytt kök?",
         answer:
           "Ja, om du ändrar ledningar för vatten, avlopp eller gas, ändrar ventilationen eller öppnar en bärande vägg. Nya luckor på de gamla stommarna brukar du inte behöva fråga om. Vänta med att beställa köket tills styrelsen har svarat.",
+        link: cooperativeGuide,
       },
     ],
   },
@@ -187,6 +194,7 @@ export const services: Service[] = [
         question: "Får jag lägga vilket golv som helst i en bostadsrätt?",
         answer:
           "Fråga föreningen först. Många har krav på hur mycket stegljud som får höras hos grannen under. Det kan avgöra vilket golv och underlag du kan välja.",
+        link: cooperativeGuide,
       },
     ],
   },
@@ -201,12 +209,14 @@ export const services: Service[] = [
       {
         question: "Behöver en altan bygglov?",
         answer:
-          "Ofta inte. Inom detaljplan får den vara högst 1,8 meter hög om den ligger inom 3,6 meter från huset, och högst 1,2 meter längre bort. Bygger du närmare tomtgränsen än 4,5 meter behövs grannens skriftliga medgivande. Kommunen kan ha andra regler för din tomt, så fråga där först. Behövs bygglov ordnar du det innan vi börjar.",
+          "Ofta inte. Inom detaljplan får den utan bygglov vara högst 1,8 meter hög om den ligger inom 3,6 meter från huset, och högst 1,2 meter längre bort. Bygger du närmare tomtgränsen än 4,5 meter behövs grannens skriftliga medgivande. Kommunen kan ha andra regler för din tomt, så fråga där först. Behövs bygglov ordnar du det innan vi börjar.",
+        link: permitGuide,
       },
       {
         question: "Behöver jag bygglov för staket eller plank?",
         answer:
-          "Ett vanligt staket kräver inte bygglov. Ett plank är högre och tätare. Inom detaljplan får det vara högst 1,8 meter högt inom 3,6 meter från huset, och högst 1,2 meter längre bort. Står det närmare tomtgränsen än 4,5 meter behövs grannens skriftliga medgivande. Fråga kommunen vad som gäller på din tomt.",
+          "Ett vanligt staket kräver inte bygglov. Ett plank är högre och tätare. Inom detaljplan får det utan bygglov vara högst 1,8 meter högt inom 3,6 meter från huset, och högst 1,2 meter längre bort. Står det närmare tomtgränsen än 4,5 meter behövs grannens skriftliga medgivande. Fråga kommunen vad som gäller på din tomt.",
+        link: permitGuide,
       },
       {
         question: "Vilket trä ska jag välja till altanen?",

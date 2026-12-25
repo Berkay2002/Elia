@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
+import { areas } from "@/data/areas";
 import { company } from "@/data/company";
 import type { RouteSeo } from "@/data/routes";
-import type { Service } from "@/data/services";
+import { services, type Service } from "@/data/services";
+
+const areaServed = ["Stockholms län", ...areas.map(({ name }) => name)].map((name) => ({ "@type": "Place", name }));
 
 export function buildCanonical(path: string) {
   const normalizedPath = path === "/" ? "/" : `/${path.replace(/^\/+/, "").replace(/\/+$/, "")}`;
   return new URL(normalizedPath, company.domain).toString();
+}
+
+/** The photo at the width link previews use. Some originals are over 10 MB, more than chat apps will load. */
+function buildShareImage(path: string) {
+  return new URL(`/_next/image?url=${encodeURIComponent(path)}&w=1200&q=75`, company.domain).toString();
 }
 
 export function buildMetadata(
@@ -14,10 +22,11 @@ export function buildMetadata(
 ): Metadata {
   const canonical = buildCanonical(route.path);
   const socialTitle = social?.title ?? route.title;
-  const image = social?.image ?? {
-    url: company.assets.hero,
-    alt: "EA Bygg & Detalj byggprojekt och inomhusmiljö",
-  };
+  const service = services.find(({ slug }) => route.path === `/tjanster/${slug}`);
+  const photo = social?.image
+    ?? (service && { url: service.image, alt: service.imageAlt })
+    ?? { url: "/images/projects/altan-arbete/04.jpg", alt: "Trädäck i flera nivåer där brädorna följer trappans vinklar" };
+  const image = { url: buildShareImage(photo.url), alt: photo.alt };
 
   return {
     title: route.title,
@@ -95,7 +104,7 @@ export function buildLocalBusinessJsonLd() {
       addressLocality: company.address.locality,
       addressCountry: company.address.country,
     },
-    areaServed: company.serviceAreas.map((name) => ({ "@type": "Place", name })),
+    areaServed,
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -127,7 +136,8 @@ export function buildWebSiteJsonLd() {
     "@type": "WebSite",
     "@id": `${company.domain}/#website`,
     url: company.domain,
-    name: company.legalName,
+    name: company.displayName,
+    alternateName: company.legalName,
     inLanguage: "sv-SE",
     publisher: { "@id": `${company.domain}/#organization` },
   };
@@ -147,7 +157,7 @@ export function buildBreadcrumbJsonLd(items: Array<{ name: string; path: string 
 }
 
 export function buildServiceJsonLd(
-  service: Pick<Service, "title" | "summary" | "slug">,
+  service: Pick<Service, "title" | "summary" | "slug" | "image">,
 ) {
   return {
     "@context": "https://schema.org",
@@ -155,8 +165,32 @@ export function buildServiceJsonLd(
     "@id": `${company.domain}/tjanster/${service.slug}#service`,
     name: service.title,
     description: service.summary,
+    url: buildCanonical(`/tjanster/${service.slug}`),
+    image: new URL(service.image, company.domain).toString(),
     provider: { "@id": `${company.domain}/#business` },
-    areaServed: company.serviceAreas.map((name) => ({ "@type": "Place", name })),
+    areaServed,
+  };
+}
+
+export function buildArticleJsonLd(args: {
+  path: string;
+  title: string;
+  description: string;
+  image: string;
+  modified: string;
+}) {
+  const organization = { "@id": `${company.domain}/#organization` };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: args.title,
+    description: args.description,
+    image: new URL(args.image, company.domain).toString(),
+    mainEntityOfPage: buildCanonical(args.path),
+    inLanguage: "sv-SE",
+    dateModified: args.modified,
+    author: organization,
+    publisher: organization,
   };
 }
 

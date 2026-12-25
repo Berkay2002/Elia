@@ -1,70 +1,32 @@
 import type { MetadataRoute } from "next";
 import { areas } from "@/data/areas";
+import { company } from "@/data/company";
+import { guides } from "@/data/guides";
 import { jobs } from "@/data/jobs";
 import { projects } from "@/data/projects";
 import { routeSeo } from "@/data/routes";
 import { buildCanonical } from "@/lib/seo";
 
+// No lastModified: the build time says nothing about when a page changed, and search engines ignore dates they cannot trust.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
-  const core: MetadataRoute.Sitemap = routeSeo.map((route) => ({
-    url: buildCanonical(route.path),
-    lastModified,
-    changeFrequency: route.path === "/" ? "monthly" : "yearly",
-    priority: route.path === "/" ? 1 : 0.8,
-  }));
-
-  const areaIndex: MetadataRoute.Sitemap = [
-    {
-      url: buildCanonical("/omraden"),
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
+  const paths = [
+    ...routeSeo.map(({ path }) => path),
+    "/omraden",
+    ...areas.map(({ slug }) => `/omraden/${slug}`),
+    "/projekt",
+    "/guider",
+    "/jobb",
+    ...jobs.map(({ slug }) => `/jobb/${slug}`),
+    "/cookies",
+    "/integritetspolicy",
   ];
 
-  const areaPages: MetadataRoute.Sitemap = areas.map((area) => ({
-    url: buildCanonical(`/omraden/${area.slug}`),
-    lastModified,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
-
-  const jobPages: MetadataRoute.Sitemap = jobs.map((job) => ({
-    url: buildCanonical(`/jobb/${job.slug}`),
-    lastModified,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
-  const recruitment: MetadataRoute.Sitemap = [
-    {
-      url: buildCanonical("/jobb"),
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    ...jobPages,
-  ];
-
-  const projectPages: MetadataRoute.Sitemap = [
-    {
-      url: buildCanonical("/projekt"),
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    ...projects.map((project) => ({
-      url: buildCanonical(`/projekt/${project.slug}`),
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
+  return [
+    ...paths.map((path) => ({ url: buildCanonical(path) })),
+    ...projects.map(({ slug, gallery }) => ({
+      url: buildCanonical(`/projekt/${slug}`),
+      images: gallery.map((src) => `${company.domain}${src}`),
     })),
-  ];
-
-  return [...core, ...areaIndex, ...areaPages, ...recruitment, ...projectPages,
-    { url: buildCanonical("/cookies"), lastModified, changeFrequency: "yearly", priority: 0.3 },
-    { url: buildCanonical("/integritetspolicy"), lastModified, changeFrequency: "yearly", priority: 0.3 },
+    ...guides.map(({ slug, checked }) => ({ url: buildCanonical(`/guider/${slug}`), lastModified: checked })),
   ];
 }

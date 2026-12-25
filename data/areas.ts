@@ -133,7 +133,7 @@ export const areas: Area[] = [
     name: "Jordbro",
     title: "Byggföretag i Jordbro | Renovering av lägenhet och radhus",
     intro:
-      "I Jordbro renoverar vi lägenheter och radhus åt boende, föreningar och fastighetsägare. Vi hjälper till med ett enskilt rum eller tar hand om hela ombyggnaden.",
+      "I Jordbro renoverar vi lägenheter och radhus åt boende, föreningar och fastighetsägare. Vi tar ett enskilt rum eller hela ombyggnaden.",
     highlights: [
       "Badrum och våtrum",
       "Köksrenovering i lägenheter och radhus",
@@ -268,7 +268,7 @@ export const areas: Area[] = [
     name: "Nacka",
     title: "Byggföretag i Nacka | Renovering av lägenhet och villa",
     intro:
-      "I Nacka renoverar vi lägenheter och villor och bygger till befintliga hus. I Sickla har vi bland annat renoverat en hel lägenhet med nya golv, målning och snickerier.",
+      "I Nacka renoverar vi lägenheter och villor och bygger till hus. I Sickla har vi renoverat en hel lägenhet med nya golv, målning och snickerier.",
     highlights: [
       "Renovering av villor och lägenheter",
       "Tillbyggnad och fasadarbete",
@@ -295,7 +295,7 @@ export const areas: Area[] = [
     name: "Farsta",
     title: "Byggföretag i Farsta | Renovering och ändrad planlösning",
     intro:
-      "Vill du öppna upp mellan kök och vardagsrum eller få mer plats för förvaring? Vi renoverar lägenheter och radhus i Farsta och hjälper till med både planlösning och snickerier.",
+      "I Farsta renoverar vi lägenheter och radhus. Vi kan öppna mellan kök och vardagsrum, ändra planlösningen och bygga förvaring på plats.",
     highlights: [
       "Köks- och badrumsrenovering",
       "Renovering av bostadsrätter",
@@ -322,7 +322,7 @@ export const areas: Area[] = [
     name: "Botkyrka",
     title: "Byggföretag i Botkyrka | Renovering av bostad och lokal",
     intro:
-      "Vi renoverar bostäder och lokaler i Botkyrka, från enstaka rum till större ombyggnader. Vi tar uppdrag åt privatpersoner, bostadsrättsföreningar och fastighetsägare.",
+      "I Botkyrka renoverar vi bostäder och lokaler, från enstaka rum till större ombyggnader, åt privatpersoner, föreningar och fastighetsägare.",
     highlights: [
       "Lägenhets- och villarenovering",
       "Stambyte och badrumsrenovering",
@@ -376,7 +376,7 @@ export const areas: Area[] = [
     name: "Solna",
     title: "Byggföretag i Solna | Renovering av kontor och lägenhet",
     intro:
-      "I Solna anpassar vi kontor, renoverar lägenheter och bygger om gemensamma utrymmen. Vi planerar arbetet utifrån vilka delar av lokalen eller huset som behöver vara öppna.",
+      "I Solna anpassar vi kontor, renoverar lägenheter och bygger om gemensamma utrymmen. Vi planerar arbetet efter vad som behöver hållas öppet.",
     highlights: [
       "Lägenhets- och kontorsrenovering",
       "Köks- och badrumsrenovering",
@@ -403,7 +403,7 @@ export const areas: Area[] = [
     name: "Sundbyberg",
     title: "Byggföretag i Sundbyberg | Renovering av lägenhet och lokal",
     intro:
-      "Vi renoverar lägenheter och bygger om lokaler i Sundbyberg, från de centrala kvarteren till Ursvik. Vi hjälper även föreningar med arbeten som berör flera bostäder.",
+      "I Sundbyberg renoverar vi lägenheter och bygger om lokaler, från centrum till Ursvik. Vi hjälper även föreningar när flera bostäder berörs.",
     highlights: [
       "Köks- och badrumsrenovering",
       "Lägenhetsrenovering i bostadsrätter",
@@ -457,7 +457,7 @@ export const areas: Area[] = [
     name: "Sollentuna",
     title: "Byggföretag i Sollentuna | Renovering, golv och tillbyggnad",
     intro:
-      "Vi hjälper villaägare, föreningar och företag i Sollentuna med renovering och ombyggnad. Vi tar oss an allt från ett nytt golv i en lägenhet till en tillbyggnad i flera etapper.",
+      "I Sollentuna renoverar och bygger vi om åt villaägare, föreningar och företag. Det kan gälla ett nytt golv i lägenheten eller en tillbyggnad i etapper.",
     highlights: [
       "Villa- och lägenhetsrenovering",
       "Tillbyggnad och fasadarbete",
@@ -484,7 +484,7 @@ export const areas: Area[] = [
     name: "Lidingö",
     title: "Byggföretag på Lidingö | Renovering av villa, vind och tak",
     intro:
-      "På Lidingö renoverar vi villor, bygger till och tar vara på outnyttjade ytor. Här har vi bland annat byggt om en vind till sovrum och renoverat ett tak i lertegel.",
+      "På Lidingö renoverar vi villor och bygger till. Här har vi bland annat gjort om en vind till sovrum och renoverat ett tak med lertegel.",
     highlights: [
       "Vindsrenovering och platsbyggd förvaring",
       "Takrenovering och tillbyggnad",
@@ -510,7 +510,7 @@ export const areas: Area[] = [
     name: "Järfälla",
     title: "Byggföretag i Järfälla | Renovering av bostad och kontor",
     intro:
-      "I Järfälla hjälper vi privatpersoner och fastighetsägare att renovera bostäder. Vi bygger också om kontor och gemensamma utrymmen åt företag och föreningar.",
+      "I Järfälla renoverar vi bostäder åt privatpersoner och fastighetsägare och bygger om kontor och gemensamma utrymmen åt företag och föreningar.",
     highlights: [
       "Lägenhets- och villarenovering",
       "Stambyte och badrumsrenovering",
@@ -568,7 +568,7 @@ export const areas: Area[] = [
     name: "Värmdö",
     title: "Byggföretag på Värmdö | Tillbyggnad, altan och renovering",
     intro:
-      "På Värmdö bygger vi till och renoverar hus och fritidshus och bygger altaner. På Ingarö har vi varit med och byggt till ett hus, från grund och stomme till tak och fasad.",
+      "På Värmdö renoverar vi hus och fritidshus och bygger altaner. På Ingarö har vi varit med och byggt till ett hus, från grund till tak och fasad.",
     highlights: [
       "Tillbyggnad av hus och fritidshus",
       "Altan, trappor och staket",

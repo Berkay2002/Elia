@@ -54,6 +54,9 @@ export function Footer() {
             <li>
               <Link href="/om-oss" className="hover:text-ink-foreground">Om oss</Link>
             </li>
+            <li>
+              <Link href="/guider" className="hover:text-ink-foreground">Guider</Link>
+            </li>
           </ul>
         </div>
 
