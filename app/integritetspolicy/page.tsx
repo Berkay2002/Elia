@@ -46,8 +46,7 @@ export default function PrivacyPage() {
               ställer en allmän fråga grundar vi behandlingen på vårt berättigade intresse
               av att besvara frågor och ha kontakt med den som beställer arbetet.</p>
             <p><strong>För att driva och skydda webbplatsen.</strong> Vår driftleverantör Vercel
-              hanterar tekniska uppgifter som IP-adress, tidpunkt och begärd sida. När kartan
-              på startsidan visas hämtar webbläsaren kartdata från CARTO, som då får din IP-adress.
+              hanterar tekniska uppgifter som IP-adress, tidpunkt och begärd sida.
               Vi har ett berättigat intresse av att visa webbplatsens innehåll, felsöka och förhindra missbruk.</p>
             <p><strong>För besöksstatistik.</strong> Om du samtycker använder vi Google Analytics
               för att se hur webbplatsen används. Du kan återkalla samtycket när som helst via
