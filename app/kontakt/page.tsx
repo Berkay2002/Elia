@@ -34,14 +34,17 @@ export default function ContactPage() {
           aside={
             <aside aria-label="Omdömen och utfört arbete" className="grid content-start gap-8 lg:col-start-2 lg:row-start-2 lg:gap-10">
               <figure className="max-sm:-mx-5">
-                <Image
-                  src={project.gallery[0]}
-                  width={1206}
-                  height={1608}
-                  alt="Trätrappor på en ny altan, kapade runt en sten i marken"
-                  sizes="(min-width: 1440px) 530px, (min-width: 1024px) 38vw, 100vw"
-                  className="aspect-[4/3] w-full object-cover lg:aspect-[5/4]"
-                />
+                {/* Cropped a little closer than the file, past a post and a hose. */}
+                <div className="overflow-hidden">
+                  <Image
+                    src={project.gallery[0]}
+                    width={1206}
+                    height={1608}
+                    alt="Trätrappor på en ny altan, kapade runt en sten i marken"
+                    sizes="(min-width: 1440px) 600px, (min-width: 1024px) 44vw, 114vw"
+                    className="aspect-[4/3] w-full origin-[0%_68%] scale-114 object-cover lg:aspect-[5/4]"
+                  />
+                </div>
                 <figcaption className="mt-2 text-sm text-stone-600 max-sm:px-5">{project.title}, {project.location} {project.year}</figcaption>
               </figure>
               <div>

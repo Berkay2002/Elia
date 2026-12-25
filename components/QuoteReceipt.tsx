@@ -71,6 +71,8 @@ export function QuoteReceipt({ quote, onNew }: { quote: SubmittedQuote; onNew: (
     ? `Tack, ${firstName}!`
     : personal ? "Tack för din förfrågan!" : "Tack för er förfrågan!";
   const longMessage = message.length > 300 || message.split("\n").length > 6;
+  const start = message.split("\n").slice(0, 4).join("\n").trimEnd();
+  const beginning = start.length > 200 ? start.slice(0, 200).replace(/\s+\S*$/, "") : start;
   const date = quote.submittedAt.toLocaleString("sv-SE", {
     timeZone: "Europe/Stockholm", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit",
   });
@@ -124,7 +126,7 @@ export function QuoteReceipt({ quote, onNew }: { quote: SubmittedQuote; onNew: (
         <p id="receipt-message" className={`${services.length ? "mt-1" : "mt-5"} max-w-2xl leading-relaxed wrap-anywhere whitespace-pre-wrap text-stone-700`}>
           {longMessage && !expanded ? (
             <>
-              <span className="print:hidden">{message.split("\n").slice(0, 4).join("\n").slice(0, 200).replace(/\s+\S*$/, "")}…</span>
+              <span className="print:hidden">{beginning}…</span>
               <span className="hidden print:inline">{message}</span>
             </>
           ) : message}
