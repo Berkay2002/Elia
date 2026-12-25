@@ -117,7 +117,7 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
       </section>
       <RelatedProjects projects={projects} heading={projectsHeading} avoidImage={photo} />
       <Faq items={area.faqs} heading={`Frågor om renovering ${areaPhrase(area)}`} />
-      <AreaLinks heading="Fler områden där vi bygger" exclude={area.slug} />
+      <AreaLinks heading="Fler områden där vi bygger" current={area.slug} map />
       <CtaBand title={`Planerar du ett projekt ${areaPhrase(area)}?`} />
     </main>
   );

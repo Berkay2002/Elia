@@ -47,7 +47,7 @@ export default function HomePage() {
       <ProjectShowcase />
       <ProcessStory />
       <HomeReviews />
-      <AreaLinks />
+      <AreaLinks map />
       <Faq items={homeFaq} />
       <CtaBand />
     </main>

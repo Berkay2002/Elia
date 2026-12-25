@@ -33,9 +33,9 @@ const positions: Record<string, [number, number, ("left" | "above" | "below")?]>
 /** Shows where the places are. The same links stand in the list beside it, so the map is hidden from screen readers and the Tab key. */
 export function AreaMap({ places, marked, onPoint, className }: {
   places: { name: string; slug: string }[];
-  /** Slug of the place that is pointed at in the list. */
-  marked: string | null;
-  onPoint: (slug: string | null) => void;
+  /** Slug of the place that the page is about, or that is pointed at in the list. */
+  marked?: string | null;
+  onPoint?: (slug: string | null) => void;
   className?: string;
 }) {
   return (
@@ -52,14 +52,14 @@ export function AreaMap({ places, marked, onPoint, className }: {
               href={`/omraden/${slug}`}
               tabIndex={-1}
               data-marked={slug === marked || undefined}
-              onMouseEnter={() => onPoint(slug)}
-              onMouseLeave={() => onPoint(null)}
+              onMouseEnter={onPoint && (() => onPoint(slug))}
+              onMouseLeave={onPoint && (() => onPoint(null))}
               style={{ left: `${(longitude - west) / (east - west) * 100}%`, top: `${(north - latitude) / (north - south) * 100}%` }}
               className="group absolute size-0 text-xs leading-none font-semibold whitespace-nowrap text-ink data-marked:z-10 max-[359px]:text-[11px] sm:text-[15px]"
             >
-              <span className="absolute -top-1 -left-1 size-2 rounded-full bg-ink transition-transform duration-150 group-data-marked:scale-150 sm:-top-[5px] sm:-left-[5px] sm:size-2.5" />
+              <span className="absolute -top-1 -left-1 size-2 rounded-full bg-ink transition-transform duration-150 group-hover:scale-150 group-data-marked:scale-150 group-data-marked:bg-[#886039] sm:-top-[5px] sm:-left-[5px] sm:size-2.5" />
               <span className={cn(
-                "absolute p-2 underline-offset-4 [text-shadow:0_0_2px_#f3f3ef,0_0_2px_#f3f3ef,0_0_4px_#f3f3ef] group-data-marked:underline",
+                "absolute p-2 underline-offset-4 [text-shadow:0_0_2px_#f3f3ef,0_0_2px_#f3f3ef,0_0_4px_#f3f3ef] group-hover:underline group-data-marked:text-[#886039]",
                 side === "above" && "bottom-0 left-0 -translate-x-1/2",
                 side === "below" && "top-0 left-0 -translate-x-1/2",
                 side === "left" && "top-0 right-0 -translate-y-1/2 sm:pr-3",
