@@ -4,7 +4,7 @@ import { company } from "@/data/company";
 
 export function CtaBand({ title = "Ska vi prata om ditt projekt?" }: { title?: string }) {
   return (
-    <section className="paper border-t border-stone-200">
+    <section className="border-t border-stone-200">
       <div className="site-width flex flex-col gap-7 py-12 md:py-16 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h2 className="section-title">{title}</h2>

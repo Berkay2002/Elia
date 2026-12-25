@@ -12,9 +12,9 @@ export const metadata = buildPageMetadata({
 export default function PrivacyPage() {
   const { street, postalCode, locality } = company.address;
   return (
-    <main className="paper">
+    <main>
       <article className="site-width section-pad">
-        <div className="mx-auto max-w-2xl space-y-9 leading-relaxed text-stone-700 [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4 [&_p]:mt-3">
+        <div className="max-w-2xl space-y-9 leading-relaxed text-stone-700 [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4 [&_p]:mt-3">
           <header>
             <h1 className="page-title text-ink">Integritetspolicy</h1>
             <p>{company.legalName}, org.nr {company.orgNumber}, är personuppgiftsansvarig för
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
               eller godkänna besöksstatistik.</p>
           </header>
 
-          <section id="bilder" className="scroll-mt-28 rounded-2xl border border-stone-300 bg-white p-5 sm:p-7">
+          <section id="bilder" className="scroll-mt-28">
             <h2 className="section-title text-ink">Bilder i din förfrågan</h2>
             <p>Du kan bifoga upp till {MAX_PHOTOS} bilder för att visa vad du vill ha hjälp med.
               Ta gärna en bild av själva arbetsytan. Beskär eller dölj ansikten, brev,

@@ -10,9 +10,9 @@ export const metadata = buildPageMetadata({
 
 export default function CookiesPage() {
   return (
-    <main className="paper">
+    <main>
       <article className="site-width section-pad">
-        <div className="mx-auto max-w-2xl space-y-8 leading-relaxed text-stone-700">
+        <div className="max-w-2xl space-y-8 leading-relaxed text-stone-700">
           <header>
             <h1 className="page-title text-ink">Om cookies</h1>
             <p className="mt-4">

@@ -18,7 +18,6 @@ export function QuoteLink(props: Omit<LinkProps, "href">) {
   if (pathname === "/kontakt") return <Link {...props} href="#offert" />;
 
   const href = service ? `/kontakt?tjanst=${service}` : "/kontakt";
-  if (!pathname.startsWith("/tjanster")) return <Link {...props} href={href} />;
   return (
     <Suspense fallback={<Link {...props} href={href} />}>
       <AudienceLink {...props} href={href} />
