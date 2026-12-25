@@ -17,7 +17,7 @@ export function FullReviews({ current }: { current: number }) {
 
   return (
     <Dialog>
-      <DialogTrigger className="text-link cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4">
+      <DialogTrigger className="text-link cursor-pointer whitespace-nowrap">
         Läs omdömen
       </DialogTrigger>
       <DialogContent

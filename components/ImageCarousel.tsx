@@ -55,7 +55,7 @@ export function ImageCarousel({ images, label, transitionName }: {
                 </div>
               ))}
             </div>
-            <DialogTrigger aria-label="Visa större bild" className="absolute inset-0 flex touch-pan-y touch-pinch-zoom cursor-zoom-in items-end justify-end p-3 focus-visible:outline-2 focus-visible:-outline-offset-4">
+            <DialogTrigger aria-label="Visa större bild" className="absolute inset-0 flex touch-pan-y touch-pinch-zoom cursor-zoom-in items-end justify-end p-3 focus-visible:-outline-offset-4 focus-visible:shadow-[inset_0_0_0_2px_white]">
               <span className="grid size-11 place-items-center rounded-full bg-white text-ink shadow">
                 <ArrowsOut size={21} />
               </span>
@@ -160,7 +160,7 @@ function Previews({ images, current, show, next, previous }: {
       <div ref={strip} data-scroll-row className="relative flex min-w-0 flex-1 gap-1.5 overflow-x-auto overscroll-x-contain [scrollbar-width:none] sm:gap-2">
         {images.map((image, index) => (
           <button key={image.src} type="button" aria-label={`Visa bild ${index + 1}`} aria-pressed={current === index} onClick={() => show(index)}
-            className="group relative size-14 shrink-0 cursor-pointer bg-stone-200 focus-visible:outline-2 focus-visible:-outline-offset-2 sm:size-16">
+            className="group relative size-14 shrink-0 cursor-pointer bg-stone-200 focus-visible:-outline-offset-4 focus-visible:outline-white focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:border-2 focus-visible:after:border-ink sm:size-16">
             <Image src={image.src} alt="" sizes="64px" fill
               className="object-cover opacity-60 grayscale transition-[opacity,filter] duration-200 group-hover:opacity-100 group-aria-pressed:opacity-100 group-aria-pressed:grayscale-0" />
           </button>

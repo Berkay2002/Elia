@@ -21,7 +21,7 @@ export function AreaDirectory({ places }: { places: { name: string; slug: string
         <div className="relative w-full sm:max-w-sm">
           <MagnifyingGlass className="pointer-events-none absolute top-3.5 left-4 size-5" />
           <input inputMode="search" enterKeyHint="search" autoComplete="off" value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Sök på ort eller kommun"
-            placeholder="Sök på ort eller kommun" className="h-12 w-full rounded-lg border border-stone-300 px-12 placeholder-shown:pr-3 placeholder:text-stone-500 focus-visible:outline-2 focus-visible:outline-ink" />
+            placeholder="Sök på ort eller kommun" className="h-12 w-full rounded-lg border border-stone-300 px-12 placeholder-shown:pr-3 placeholder:text-stone-500" />
           {query && <button aria-label="Rensa sökning" className="absolute top-0 right-0 grid size-12 cursor-pointer place-items-center" onClick={() => setQuery("")}><X size={20} /></button>}
         </div>
       </div>

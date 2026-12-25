@@ -220,7 +220,7 @@ export const services: Service[] = [
     image: "/images/projects/altan-arbete/01.jpg",
     imageAlt: "Nybyggd altan i trä",
     gallery: [
-      { src: "/images/projects/altan-arbete/02.jpg", alt: "Altanens svängda trappsteg sedda från gräset" },
+      { src: "/images/projects/altan-arbete/02.jpg", alt: "Altanens svängda trappsteg sedda från marken" },
       { src: "/images/projects/altan-arbete/05.jpg", alt: "Altangolvet med trappstegen längst bort" },
     ],
     faqs: [

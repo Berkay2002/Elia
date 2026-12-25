@@ -145,7 +145,13 @@ img {
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+  /* Where the keyboard is. The dark line shows on light surfaces and the white one inside it on dark ones. */
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px white;
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
@@ -181,7 +187,7 @@ img {
   }
   .lead { @apply max-w-xl text-base leading-relaxed text-pretty text-stone-700 sm:text-lg; }
   .action-link {
-    @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand px-5 py-3 text-center text-[15px] font-semibold text-white transition-[background-color,scale] duration-150 ease-(--ease-press) hover:bg-stone-700 focus-visible:outline-2 focus-visible:outline-offset-4 press;
+    @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand px-5 py-3 text-center text-[15px] font-semibold text-white transition-[background-color,scale] duration-150 ease-(--ease-press) hover:bg-stone-700 press;
   }
   .text-link {
     @apply inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold underline decoration-current/35 underline-offset-4 transition-colors hover:decoration-current;

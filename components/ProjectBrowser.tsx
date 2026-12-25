@@ -35,7 +35,7 @@ function Browser({ type }: { type: string | null }) {
               window.history.replaceState(null, "", value ? `?typ=${value}` : "/projekt");
               startTransition(() => setPressed(true));
             }}
-            className="group min-h-11 cursor-pointer text-stone-600 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-pressed:text-ink"
+            className="group min-h-11 cursor-pointer text-stone-600 hover:text-ink aria-pressed:text-ink"
           >
             <span className="border-b-2 border-transparent pb-1 font-medium group-aria-pressed:border-ink">{label}</span>
             <span className="ml-1.5 text-sm tabular-nums" aria-hidden>{matches.length}</span>

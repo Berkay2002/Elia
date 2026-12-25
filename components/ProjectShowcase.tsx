@@ -17,7 +17,7 @@ export function ProjectShowcase() {
       <div className="site-width section-pad">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 md:mb-9">
           <h2 id="projects-title" className="section-title">Genomförda projekt</h2>
-          <Link href="/projekt" className="text-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Se alla {projects.length} projekt</Link>
+          <Link href="/projekt" className="text-link">Se alla {projects.length} projekt</Link>
         </div>
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-12 lg:gap-x-6">
           {featured.map(({ slug, photo }, index) => {
@@ -27,7 +27,7 @@ export function ProjectShowcase() {
               <ProjectLink
                 key={slug}
                 href={`/projekt/${slug}`}
-                className={`group flex min-w-0 flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${lead ? "col-span-2 lg:col-span-7 lg:row-span-2" : "lg:col-span-5"}`}
+                className={`group flex min-w-0 flex-col ${lead ? "col-span-2 lg:col-span-7 lg:row-span-2" : "lg:col-span-5"}`}
               >
                 {/* The photo grows into the first photo of the project page. */}
                 <ViewTransition name={`projekt-${slug}`} share={{ photo: "photo", default: "none" }} default="none">
