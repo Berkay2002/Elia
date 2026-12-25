@@ -247,7 +247,7 @@ export const projects: Project[] = [
     category: "tak",
     location: "Lidingö",
     areaSlug: "lidingo",
-    serviceSlugs: [],
+    serviceSlugs: ["takrenovering"],
     summary:
       "På Lidingö renoverade vi ett tak med lertegel. Här syns hur taket är uppbyggt under pannorna och hur takkuporna bryter av takytan.",
     description: [

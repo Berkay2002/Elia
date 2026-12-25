@@ -6,7 +6,8 @@ export type Service = {
     | "koksrenovering"
     | "golvlaggning"
     | "altan-staket-uteplats"
-    | "tillbyggnad";
+    | "tillbyggnad"
+    | "takrenovering";
   title: string;
   summary: string;
   image: string;
@@ -20,6 +21,7 @@ const permitGuide = { label: "Bygglov för altan, plank och tillbyggnad", href: 
 const wallGuide = { label: "Ta bort en vägg", href: "/guider/ta-bort-vagg" };
 const floorGuide = { label: "Slipa eller byta golv", href: "/guider/slipa-eller-byta-golv" };
 const bathroomGuide = { label: "Så går en badrumsrenovering till", href: "/guider/renovera-badrum" };
+const atticGuide = { label: "Inreda vinden", href: "/guider/inreda-vind" };
 const cooperativeGuide = { label: "Renovera i bostadsrätt", href: "/guider/renovera-bostadsratt" };
 
 export const services: Service[] = [
@@ -291,6 +293,46 @@ export const services: Service[] = [
         answer:
           "Ja, vi kan göra tillbyggnaden som en totalentreprenad. Då ansvarar vi för projektering och utförande enligt avtalet, och du har en kontaktperson.",
         link: { label: "Totalentreprenad", href: "/tjanster/totalentreprenad" },
+      },
+    ],
+  },
+  {
+    slug: "takrenovering",
+    title: "Takrenovering",
+    summary:
+      "Vi lägger om tak med tegelpannor. Vi går igenom läkten och pappen under pannorna och passar in taket runt kupor, fönster och skorsten.",
+    image: "/images/projects/takrenovering-lidingo/01.jpg",
+    imageAlt: "Rött tegeltak på ett radhus med byggställning",
+    gallery: [
+      { src: "/images/projects/takrenovering-lidingo/03.jpg", alt: "Ny takpapp läggs över det gamla underlaget på radhusets tak" },
+      { src: "/images/projects/takrenovering-lidingo/02.jpg", alt: "Takkupa och gammal papp när tegelpannorna är borta" },
+    ],
+    faqs: [
+      {
+        question: "Hur ser jag att taket behöver läggas om?",
+        answer:
+          "Titta efter pannor som är spruckna eller har glidit isär och efter fläckar på undersidan av taket uppe på vinden. Pappen och läkten under pannorna kan vara slitna även när pannorna ser hela ut.",
+      },
+      {
+        question: "Kan de gamla pannorna läggas tillbaka?",
+        answer:
+          "Ibland. Tegelpannor kan hålla längre än pappen och läkten under. Vi lyfter av pannorna, ser vilka som är hela och går igenom med dig om de räcker eller om taket behöver nya.",
+      },
+      {
+        question: "Behövs bygglov för att byta tak?",
+        answer:
+          "Normalt inte på ett småhus, inte ens om du byter material eller färg. Kommunen kan ha andra regler där husen är särskilt värdefulla, så fråga där först. Väger det nya taket mer än det gamla måste vi veta att stommen klarar vikten.",
+      },
+      {
+        question: "Kan vi sätta in takfönster samtidigt?",
+        answer:
+          "Ja, det är ett bra tillfälle eftersom pannorna ändå är borta. Ett fönster som får plats mellan två takstolar är enklast. Behöver en takstol kapas ska en konstruktör räkna på det först.",
+        link: atticGuide,
+      },
+      {
+        question: "Vad påverkar priset på ett nytt tak?",
+        answer:
+          "Takets yta, lutning och höjd, och hur många kupor, fönster och skorstenar som pannorna ska passas in mot. Priset beror också på vad vi hittar under pannorna och på om de gamla går att använda igen.",
       },
     ],
   },

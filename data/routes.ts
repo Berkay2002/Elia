@@ -91,6 +91,15 @@ export const routeSeo: RouteSeo[] = [
     schema: "Service",
   },
   {
+    path: "/tjanster/takrenovering",
+    primaryQuery: "takrenovering Stockholm",
+    title: "Takrenovering i Stockholm",
+    description:
+      "Behöver tegeltaket läggas om? Se bilder från ett tak vi renoverade på Lidingö, vad som påverkar priset och när de gamla pannorna kan användas igen.",
+    h1: "Takrenovering i Stockholm",
+    schema: "Service",
+  },
+  {
     path: "/om-oss",
     primaryQuery: "EA Bygg & Detalj AB",
     title: "Om oss",
