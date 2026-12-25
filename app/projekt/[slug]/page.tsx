@@ -25,14 +25,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  const categoryLabel = getProjectCategoryLabel(project.category);
   return buildPageMetadata({
     path: `/projekt/${project.slug}`,
     title: project.title,
     description: project.summary,
-    keywords: categoryLabel
-      ? [`${categoryLabel.toLowerCase()} stockholm`, `byggprojekt ${project.location.toLowerCase()}`]
-      : undefined,
     image: { url: project.gallery[0], alt: project.imageAlt },
   });
 }

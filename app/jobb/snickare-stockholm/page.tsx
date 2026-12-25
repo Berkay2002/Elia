@@ -20,7 +20,7 @@ export const metadata: Metadata = buildRecruitmentMetadata({
 });
 
 const applicationHref = `${company.emailHref}?subject=${encodeURIComponent(
-  "Ansökan – snickare",
+  "Ansökan som snickare",
 )}`;
 
 const qualities = [

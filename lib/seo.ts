@@ -55,11 +55,9 @@ export function buildPageMetadata(args: {
   path: string;
   title: string;
   description: string;
-  keywords?: string[];
   image?: { url: string; alt: string };
 }): Metadata {
-  const base = buildMetadata(args, args.image ? { image: args.image } : undefined);
-  return args.keywords ? { ...base, keywords: args.keywords } : base;
+  return buildMetadata(args, { image: args.image });
 }
 
 export function buildRecruitmentMetadata(args: {
