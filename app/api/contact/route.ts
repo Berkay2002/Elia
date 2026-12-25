@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { company } from "@/data/company";
@@ -7,7 +8,21 @@ import { readContactSubmission } from "@/lib/contact-submission";
 
 export const runtime = "nodejs";
 
+// Nobody has verified the address, so the form must not become a way to flood someone else's
+// inbox. The mail service sends each key only once, which gives one confirmation per address and
+// hour. The photo count is in the text, and the same key with another text would be an error.
+function confirmationKey(email: string, photoCount: number) {
+  const address = createHash("sha256").update(email).digest("hex");
+  const hour = Math.floor(Date.now() / 3_600_000);
+  return `contact-confirmation/${address}/${photoCount}/${hour}`;
+}
+
 export async function POST(request: Request) {
+  // Browsers tell when another website sends the form. Our own page is never "cross-site".
+  if (request.headers.get("sec-fetch-site") === "cross-site") {
+    return NextResponse.json({ error: "Forbidden." }, { status: 403 });
+  }
+
   if (!process.env.RESEND_API_KEY) {
     return NextResponse.json({ error: "Email service is not configured." }, { status: 500 });
   }
@@ -44,7 +59,7 @@ export async function POST(request: Request) {
   try {
     const receipt = await buildConfirmationEmail(payload.from, validated.value.email, validated.attachments.length);
     const result = await resend.emails.send(receipt, {
-      idempotencyKey: `contact-confirmation/${data.id}`,
+      idempotencyKey: confirmationKey(validated.value.email, validated.attachments.length),
     });
     confirmationSent = !!result.data?.id && !result.error;
     if (!confirmationSent) console.error("Contact confirmation failed", data.id, result.error?.name);

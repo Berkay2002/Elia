@@ -60,7 +60,8 @@ export function validateContactRequest(input: unknown): ValidationResult {
   const email = normalize(raw.email).toLowerCase();
   const phone = normalize(raw.phone);
   const message = normalizeMultiline(raw.message);
-  const submissionId = normalize(raw.submissionId);
+  // Used in a key of at most 256 characters, so drop anything our own form would not send.
+  const submissionId = normalize(raw.submissionId).match(/^[\w-]{8,64}$/)?.[0];
 
   const errors = getContactErrors({ name, email, phone, message });
   const firstError = Object.values(errors)[0];
@@ -78,8 +79,11 @@ export function validateContactRequest(input: unknown): ValidationResult {
   };
 }
 
+// Control characters and invisible direction marks can disguise a name in the subject line.
+const INVISIBLE = /[\p{Cc}\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu;
+
 function normalize(value: unknown) {
-  return typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
+  return typeof value === "string" ? value.replace(/\s+/g, " ").replace(INVISIBLE, "").trim() : "";
 }
 
 function normalizeMultiline(value: unknown) {
