@@ -184,94 +184,53 @@ export function Header() {
                 <Button
                   variant="ghost"
                   aria-label="Stäng meny"
-                  className="mobile-nav-toggle absolute right-[max(1rem,env(safe-area-inset-right))] top-[calc(0.625rem+env(safe-area-inset-top))] z-10 size-11 rounded-full bg-stone-100 text-ink hover:bg-stone-200 hover:text-ink md:right-6"
+                  className="absolute right-[max(0.75rem,env(safe-area-inset-right))] top-[calc(0.625rem+env(safe-area-inset-top))] z-10 size-11 text-ink hover:bg-stone-100 hover:text-ink"
                 >
                   <MenuIcon open />
                 </Button>
               </SheetClose>
-              <div className="mobile-nav-panel flex h-full min-h-0 flex-col border-l bg-popover pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] shadow-xl">
-                <div className="flex min-h-16 shrink-0 items-center gap-2 border-b border-border/70 py-3 pl-5 pr-16">
-                  <Image
-                    src={company.assets.smallLogo}
-                    alt=""
-                    width={64}
-                    height={45}
-                    className="h-auto w-10"
-                  />
-                  <SheetTitle className="font-heading text-base font-semibold tracking-tight">
-                    {company.displayName}
-                  </SheetTitle>
+              <div className="flex h-full min-h-0 flex-col border-l bg-popover pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] shadow-xl">
+                <div className="flex h-16 shrink-0 items-center pl-5">
+                  <SheetTitle className="text-sm font-medium text-stone-600">Meny</SheetTitle>
                   <SheetDescription className="sr-only">
                     Huvudnavigation och kontaktuppgifter
                   </SheetDescription>
                 </div>
 
-                <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 py-3">
-                  <nav className="flex flex-col gap-1" aria-label="Mobilmeny">
-                    {nav.map((item, i) => {
-                      const active = isActive(pathname, item.href);
-                      return (
-                        <SheetClose asChild key={item.href}>
-                          <Link
-                            href={item.href}
-                            aria-current={active ? "page" : undefined}
-                            style={{ animationDelay: `${i * 22}ms` }}
-                            className={cn(
-                              "relative flex min-h-12 items-center rounded-lg px-4 py-2 text-lg font-medium transition-colors",
-                              "duration-300 animate-in fade-in slide-in-from-right-3 fill-mode-both motion-reduce:animate-none",
-                              "before:absolute before:left-0 before:top-1/2 before:h-5 before:w-1 before:-translate-y-1/2 before:rounded-full before:bg-brand before:transition-opacity",
-                              active
-                                ? "bg-muted text-foreground before:opacity-100"
-                                : "text-foreground/75 before:opacity-0 hover:bg-muted/60 hover:text-foreground",
-                            )}
-                          >
-                            {item.label}
-                          </Link>
-                        </SheetClose>
-                      );
-                    })}
+                <div className="flex min-h-0 flex-1 flex-col justify-between gap-6 overflow-y-auto overscroll-contain px-5 pb-5">
+                  <nav aria-label="Mobilmeny">
+                    <ul className="divide-y divide-stone-200 border-y border-stone-200">
+                      {nav.map((item) => (
+                        <li key={item.href}>
+                          <SheetClose asChild>
+                            <Link
+                              href={item.href}
+                              aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                              className="flex min-h-14 items-center font-display text-2xl font-bold tracking-tight decoration-2 underline-offset-[0.25em] active:bg-stone-100 aria-[current=page]:underline [@media(max-height:680px)]:min-h-12 [@media(max-height:680px)]:text-xl"
+                            >
+                              {item.label}
+                            </Link>
+                          </SheetClose>
+                        </li>
+                      ))}
+                    </ul>
                   </nav>
-
-                  <div className="rounded-xl bg-[#f7f5ef] px-4 py-2">
-                    <p className="sr-only">
-                      Direktkontakt
-                    </p>
-                    <a
-                      href={company.phoneHref}
-                      className="flex items-center gap-3 rounded-lg py-2.5 transition-colors hover:text-brand"
-                    >
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-background text-brand">
-                        <Phone weight="fill" />
-                      </span>
-                      <span className="flex min-w-0 flex-col leading-tight wrap-anywhere">
-                        <span className="text-xs text-muted-foreground">Ring oss</span>
-                        <span className="font-medium">{company.phone}</span>
-                      </span>
+                  <address className="flex flex-col items-start text-base font-medium not-italic">
+                    <a href={company.phoneHref} className="flex min-h-11 items-center gap-3">
+                      <Phone className="size-5" />{company.phone}
                     </a>
-                    <a
-                      href={company.emailHref}
-                      className="flex items-center gap-3 rounded-lg py-2.5 transition-colors hover:text-brand"
-                    >
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-background text-brand">
-                        <EnvelopeSimple weight="fill" />
-                      </span>
-                      <span className="flex min-w-0 flex-col leading-tight wrap-anywhere">
-                        <span className="text-xs text-muted-foreground">Mejla oss</span>
-                        <span className="font-medium">{company.email}</span>
-                      </span>
+                    <a href={company.emailHref} className="flex min-h-11 items-center gap-3 wrap-anywhere">
+                      <EnvelopeSimple className="size-5 shrink-0" />{company.email}
                     </a>
-                  </div>
+                  </address>
                 </div>
 
-                <div className="flex shrink-0 flex-col gap-3 border-t border-border/70 p-4">
+                <div className="shrink-0 border-t border-stone-200 p-4">
                   <SheetClose asChild>
                     <Button asChild variant="brand" size="lg" className="h-12 w-full text-base">
                       {careers ? careerAction : <QuoteLink>Begär kostnadsfri offert</QuoteLink>}
                     </Button>
                   </SheetClose>
-                  <p className="text-center text-xs text-stone-600 [@media(max-height:680px)]:hidden">
-                    {company.legalName} · Org.nr {company.orgNumber}
-                  </p>
                 </div>
               </div>
             </SheetContent>
