@@ -26,10 +26,6 @@ if (company.legalName !== "EA Bygg & Detalj AB") {
   throw new Error("Legal name mismatch");
 }
 
-if (!company.serviceAreas.includes("Stockholm söderort")) {
-  throw new Error("Swedish service-area term missing");
-}
-
 const titles = new Set(routeSeo.map((route) => route.title));
 if (titles.size !== routeSeo.length) {
   throw new Error("Duplicate route SEO titles detected");

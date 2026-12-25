@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${company.displayName} | Byggföretag i Stockholm`,
     short_name: "EA Bygg",
     description:
-      "EA Bygg & Detalj AB – renovering, ombyggnad och totalentreprenad i hela Storstockholm.",
+      "Renovering, ombyggnad och totalentreprenad i hela Storstockholm.",
     id: "/",
     start_url: "/?source=pwa",
     scope: "/",
