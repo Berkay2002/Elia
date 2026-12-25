@@ -260,12 +260,18 @@ test("project image opens, navigates and returns to selected slide", async ({pag
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", {name:"Nästa bild"}).tap();
   await expect(dialog.getByText(/^2 \/ /)).toBeVisible();
-  // Exercise the gesture handler separately from the native carousel.
-  await dialog.locator('img:not([alt=""])').evaluate(el => {
-    const point = (clientX:number) => ({clientX,clientY:180});
-    el.dispatchEvent(Object.assign(new Event("touchstart",{bubbles:true}), {touches:[point(240)]}));
-    el.dispatchEvent(Object.assign(new Event("touchend",{bubbles:true}), {touches:[],changedTouches:[point(60)]}));
-  });
+  // The photo follows the finger before it is let go.
+  const photo = dialog.locator('div:not([aria-hidden="true"]) > img:not([alt=""])');
+  const left = async () => (await photo.boundingBox())!.x;
+  await expect.poll(left).toBeCloseTo(0, 0);
+  const touch = (type:string, x:number) => photo.evaluate((el, [type, x]) => {
+    const touches = type === "touchend" ? [] : [{clientX:x, clientY:300}];
+    el.dispatchEvent(Object.assign(new Event(type, {bubbles:true, cancelable:true}), {touches}));
+  }, [type, x] as const);
+  await touch("touchstart", 260);
+  for (let x = 250; x >= 40; x -= 10) await touch("touchmove", x);
+  await expect.poll(left).toBeLessThan(-80);
+  await touch("touchend", 40);
   await expect(dialog.getByText(/^3 \/ /)).toBeVisible();
   await dialog.getByRole("button", {name:"Stäng bildvisaren"}).tap();
   await expect(page.locator("main").getByText(/^3 \/ /)).toBeVisible();
