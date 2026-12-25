@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const project = getProject(slug);
   if (!project) notFound();
 
-  const service = project.serviceSlug ? getService(project.serviceSlug) : undefined;
+  const service = project.serviceSlugs.length ? getService(project.serviceSlugs[0]) : undefined;
   const area = project.areaSlug ? getArea(project.areaSlug) : undefined;
   const categoryLabel = getProjectCategoryLabel(project.category);
   // Related first: same category, then shared service or area. Ties keep
@@ -49,7 +49,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       item,
       score:
         (item.category === project.category ? 4 : 0) +
-        (item.serviceSlug !== undefined && item.serviceSlug === project.serviceSlug ? 2 : 0) +
+        (item.serviceSlugs.some((slug) => project.serviceSlugs.includes(slug)) ? 2 : 0) +
         (item.areaSlug !== undefined && item.areaSlug === project.areaSlug ? 2 : 0),
     }))
     .sort((a, b) => b.score - a.score)

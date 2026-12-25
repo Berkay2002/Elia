@@ -12,6 +12,7 @@ const expectedRoutes = [
   "/tjanster/koksrenovering",
   "/tjanster/golvlaggning",
   "/tjanster/altan-staket-uteplats",
+  "/tjanster/tillbyggnad",
   "/om-oss",
   "/kontakt",
 ];

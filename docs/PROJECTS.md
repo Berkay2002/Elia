@@ -33,7 +33,7 @@ datafilen.
   category: "altan",
   location: "Tyresö",
   areaSlug: "tyreso",
-  serviceSlug: "altan-staket-uteplats",
+  serviceSlugs: ["altan-staket-uteplats"],
   summary: "En altan i trä byggdes på en tomt i Tyresö, från underkonstruktion till färdigt trädeck.",
   description: [
     "Stycke ett om utgångsläget och vad kunden ville uppnå.",
@@ -53,7 +53,7 @@ datafilen.
 - Slugs utan å, ä, ö (skriv `tyreso`, `ingaro`).
 - Inga långa tankstreck (em dash) i texter. Använd kommatecken eller punkt.
 - All text på svenska.
-- `areaSlug` måste finnas i `data/areas.ts` och `serviceSlug` i
+- `areaSlug` måste finnas i `data/areas.ts` och `serviceSlugs` i
   `data/services.ts`. Båda är valfria.
 - Kategori måste vara ett av värdena i `projectCategories`.
 

@@ -82,6 +82,15 @@ export const routeSeo: RouteSeo[] = [
     schema: "Service",
   },
   {
+    path: "/tjanster/tillbyggnad",
+    primaryQuery: "tillbyggnad Stockholm",
+    title: "Tillbyggnad av villa och fritidshus i Stockholm",
+    description:
+      "Bygg ut villan eller fritidshuset i Storstockholm. Se hur vi byggde till på Ingarö, vad som påverkar priset och när en tillbyggnad kräver bygglov.",
+    h1: "Tillbyggnad i Stockholm",
+    schema: "Service",
+  },
+  {
     path: "/om-oss",
     primaryQuery: "EA Bygg & Detalj AB",
     title: "Om oss",

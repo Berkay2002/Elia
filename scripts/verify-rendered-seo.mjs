@@ -8,6 +8,7 @@ const routes = [
   "/tjanster/koksrenovering",
   "/tjanster/golvlaggning",
   "/tjanster/altan-staket-uteplats",
+  "/tjanster/tillbyggnad",
   "/projekt",
   "/projekt/lagenhetsrenovering-sickla",
   "/projekt/takrenovering-lidingo",

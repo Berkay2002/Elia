@@ -5,7 +5,8 @@ export type Service = {
     | "badrumsrenovering"
     | "koksrenovering"
     | "golvlaggning"
-    | "altan-staket-uteplats";
+    | "altan-staket-uteplats"
+    | "tillbyggnad";
   title: string;
   summary: string;
   image: string;
@@ -248,6 +249,48 @@ export const services: Service[] = [
         question: "Kan ni bygga en altan på en sluttande tomt?",
         answer:
           "Ja. Vi mäter nivåskillnaden mellan huset och trädgården och går igenom var trappstegen passar bäst. Ibland är det bättre att dela upp altanen i flera nivåer.",
+      },
+    ],
+  },
+  {
+    slug: "tillbyggnad",
+    title: "Tillbyggnad",
+    summary:
+      "Vi bygger ut villor och fritidshus när ett rum till behövs. Vi planerar hur golv, tak och fasad ska möta huset som redan står där.",
+    image: "/images/projects/tillbyggnad-ingaro/05.jpg",
+    imageAlt: "Väggreglar och tak på plats i en tillbyggnad på Ingarö",
+    gallery: [
+      { src: "/images/projects/tillbyggnad-ingaro/04.jpg", alt: "Golvbjälklag på plintar intill huset" },
+      { src: "/images/projects/tillbyggnad-ingaro/02.jpg", alt: "Tillbyggnadens vägg med vindskydd intill den gula fasaden" },
+      { src: "/images/projects/tillbyggnad-ingaro/03.jpg", alt: "Tillbyggnaden på plintar intill det befintliga huset" },
+    ],
+    faqs: [
+      {
+        question: "Behöver en tillbyggnad bygglov?",
+        answer:
+          "Ofta inte vid ett småhus. Tillbyggnaden får vara högst 30 kvadratmeter och inte högre än husets taknock, och den ska stå minst 4,5 meter från tomtgränsen om grannen inte har godkänt något annat skriftligt. Det som tidigare har byggts till utan lov räknas in. Fråga kommunen vad som gäller hos dig. Behövs bygglov ordnar du det innan vi börjar.",
+        link: permitGuide,
+      },
+      {
+        question: "Behöver jag anmäla tillbyggnaden till kommunen?",
+        answer:
+          "Ja, om du drar in vatten och avlopp, sätter in en eldstad eller ändrar ventilationen. Det kan också behövas när husets bärande delar eller brandskydd påverkas. Anmälan ska vara klar innan arbetet börjar.",
+      },
+      {
+        question: "Kan vi bo kvar medan ni bygger?",
+        answer:
+          "Mycket av arbetet sker utanför huset. Det märks mest när vi öppnar ytterväggen mot den nya delen. Vi går igenom när det ska ske och vilka rum som berörs.",
+      },
+      {
+        question: "Vad påverkar priset på en tillbyggnad?",
+        answer:
+          "Storleken, marken och grunden, antalet fönster och om rummet ska ha vatten och avlopp. Det spelar också roll hur mycket av det gamla huset som behöver ändras där delarna möts.",
+      },
+      {
+        question: "Tar ni hand om hela bygget?",
+        answer:
+          "Ja, vi kan göra tillbyggnaden som en totalentreprenad. Då ansvarar vi för projektering och utförande enligt avtalet, och du har en kontaktperson.",
+        link: { label: "Totalentreprenad", href: "/tjanster/totalentreprenad" },
       },
     ],
   },
