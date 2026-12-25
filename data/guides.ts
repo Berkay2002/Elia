@@ -27,6 +27,11 @@ export type Guide = {
 
 const boverket = "https://www.boverket.se/sv/byggande/bygglov-rivningslov-marklov-och-anmalan/vad-far-jag-bygga-utan-bygglov";
 
+const asbestos = {
+  label: "Boverket: asbest i byggnader",
+  href: "https://www.boverket.se/sv/byggande/forebygg-fel-brister-skador/risker-byggande/asbest/",
+};
+
 const housingAct = {
   label: "Bostadsrättslagen, 7 kap. 7 §",
   href: "https://lagen.nu/1991:614#K7P7",
@@ -397,14 +402,86 @@ export const guides: Guide[] = [
         heading: "Om du byter golv",
         text: [
           "Ibland går det att lägga det nya golvet ovanpå det gamla. Det beror på hur jämnt och helt det gamla är, och på om dörrarna fortfarande går att öppna när golvet blir högre.",
+          "Är huset byggt mellan 1940 och 1980 kan det finnas asbest i gamla plastmattor, golvplattor och limmet under dem. Beställ ett prov innan golvet rivs.",
           "I en bostadsrätt frågar du föreningen innan du köper golvet. Många har krav på hur mycket stegljud som får höras hos grannen under, och det påverkar både golv och underlag.",
         ],
       },
     ],
-    sources: [{ label: "Bygghemma, Slipa parkettgolv", href: "https://www.bygghemma.se/reportage-och-guider/slipa-parkettgolv/" }],
+    sources: [
+      { label: "Bygghemma, Slipa parkettgolv", href: "https://www.bygghemma.se/reportage-och-guider/slipa-parkettgolv/" },
+      asbestos,
+    ],
     checked: "2026-12-25",
     services: ["golvlaggning"],
     projects: ["nytt-golv", "parkett-och-golvsockling"],
+  },
+  {
+    slug: "renovera-badrum",
+    title: "Renovera badrum: ordning och intyg",
+    description:
+      "Så går en badrumsrenovering till, från rivning till färdig inredning. Läs vad du bör bestämma först och vilka intyg du ska spara till försäkringen.",
+    h1: "Renovera badrum",
+    lead: "Det som skyddar huset mot vatten syns inte när badrummet är klart. Därför är ordningen viktig, och därför ska du be om intyg på arbetet.",
+    image: { src: "/images/projects/aterstallning-fuktskada/01.jpg", alt: "Nya golvreglar och en öppen vägg i ett rum som byggs upp igen efter en fuktskada" },
+    sections: [
+      {
+        heading: "Bestäm det här först",
+        list: [
+          "Om dusch, toalett och handfat ska stå kvar. Flyttas de behöver golv och väggar oftast öppnas mer.",
+          "Om du vill ha kakel och klinker eller våtrumsmatta.",
+          "Var spegel, skåp, belysning och eluttag ska sitta. Väggen kan behöva förstärkas där något tungt ska hänga.",
+          "Om tvättmaskinen ska få plats.",
+        ],
+      },
+      {
+        heading: "Arbetet steg för steg",
+        text: ["Ordningen kan skilja lite mellan olika badrum, men i stora drag ser den ut så här."],
+        facts: [
+          { title: "1. Rivning", text: "Först nu syns det hur väggar, golv och rör mår. Dolda fuktskador måste åtgärdas innan något byggs upp igen." },
+          { title: "2. Rör och el", text: "Nya ledningar dras medan väggar och golv är öppna." },
+          { title: "3. Väggar och golv", text: "Väggarna byggs upp och golvet får lutning mot golvbrunnen." },
+          { title: "4. Tätskikt", text: "Tätskiktet hindrar vatten från att ta sig in i väggar och golv. Det måste vara tätt även i hörn, skarvar och runt rör." },
+          { title: "5. Kakel, klinker eller matta", text: "En våtrumsmatta är tätskikt och golv i ett. Under kakel och klinker behövs ett eget tätskikt." },
+          { title: "6. Inredning", text: "Sist monteras toalett, handfat, dusch, skåp och belysning." },
+        ],
+      },
+      {
+        heading: "Ta reda på om det finns asbest",
+        text: [
+          "I hus från 1940 till 1980 kan det finnas asbest i till exempel kakelfix, fog och lim under mattor. Det är farligt att andas in dammet när materialet rivs. Bara ett prov ger säkert svar, så beställ det innan rivningen börjar.",
+        ],
+      },
+      {
+        heading: "Räkna med torktid",
+        text: [
+          "Spackel, tätskikt, fästmassa och fog behöver torka så länge som tillverkaren anger. Vissa dagar kan det därför se ut som att inget händer.",
+          "Har du bara ett badrum behöver du ordna dusch och toalett någon annanstans under tiden.",
+        ],
+      },
+      {
+        heading: "Intyg och försäkring",
+        text: [
+          "Försäkringsbolagen kräver att arbetet är fackmässigt gjort. Det betyder att det följer byggreglerna, branschens regler för våtrum och tillverkarens anvisningar. Annars kan du bli utan ersättning vid en vattenskada.",
+          "Fråga före byggstart vilka branschregler arbetet ska följa och vilka intyg du får. Rören och tätskiktet har var sitt intyg. Behöver något avvika från reglerna ska du få veta det innan det görs. Spara intygen, för du kan behöva dem den dag du säljer.",
+        ],
+      },
+      {
+        heading: "I en bostadsrätt",
+        text: ["Du behöver styrelsens tillstånd om rör eller ventilation ska ändras. Många föreningar vill också se intygen när arbetet är klart."],
+        link: { label: "Läs om tillstånd i en bostadsrätt", href: "/guider/renovera-bostadsratt" },
+      },
+    ],
+    sources: [
+      { label: "Vägen till ett lyckat arbete, råd från branschen och försäkringsbolagen (pdf)", href: "https://sakervatten.se/wp-content/uploads/2024/02/vagen-till-ett-lyckat-arbete.pdf" },
+      { label: "Boverket: fuktsäkerhet", href: "https://www.boverket.se/sv/PBL-kunskapsbanken/regler-om-byggande/hygien-halsa-och-miljo/fuktsakerhet/" },
+      { label: "Bygghemma: renovering av badrum steg för steg", href: "https://www.bygghemma.se/reportage-och-guider/guide-renovering-av-badrum-steg-for-steg/" },
+      asbestos,
+      housingAct,
+    ],
+    localRules: true,
+    checked: "2026-12-25",
+    services: ["badrumsrenovering"],
+    projects: ["aterstallning-fuktskada", "lagenhetsrenovering-sickla"],
   },
 ];
 

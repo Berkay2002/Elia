@@ -18,6 +18,7 @@ const quoteGuide = { label: "Jämföra offerter", href: "/guider/jamfora-offerte
 const permitGuide = { label: "Bygglov för altan, plank och tillbyggnad", href: "/guider/bygglov-altan-plank-tillbyggnad" };
 const wallGuide = { label: "Ta bort en vägg", href: "/guider/ta-bort-vagg" };
 const floorGuide = { label: "Slipa eller byta golv", href: "/guider/slipa-eller-byta-golv" };
+const bathroomGuide = { label: "Så går en badrumsrenovering till", href: "/guider/renovera-badrum" };
 const cooperativeGuide = { label: "Renovera i bostadsrätt", href: "/guider/renovera-bostadsratt" };
 
 export const services: Service[] = [
@@ -99,12 +100,13 @@ export const services: Service[] = [
     summary:
       "Vi renoverar badrum med plats för det du behöver i vardagen. Tillsammans går vi igenom var dusch, handfat och förvaring passar bäst.",
     image: "/images/bathroom.jpg",
-    imageAlt: "Nytt badrum med kakel och våtrumstätning",
+    imageAlt: "Fristående badkar framför en grå vägg med gröna växter",
     faqs: [
       {
         question: "Hur lång tid tar en badrumsrenovering?",
         answer:
           "Tiden beror bland annat på hur mycket vi behöver riva och om vatten eller avlopp ska flyttas. Inför byggstart går vi igenom tidsplanen och hur länge du behöver klara dig utan badrummet.",
+        link: bathroomGuide,
       },
       {
         question: "Vilken dokumentation får jag?",
