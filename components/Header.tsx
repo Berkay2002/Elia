@@ -82,7 +82,8 @@ export function Header() {
     <header
       data-transparent={transparent}
       className={cn(
-        "sticky top-0 z-40 h-[var(--header-height)] border-b pt-[env(safe-area-inset-top)] transition-colors duration-300",
+        // On a low screen (a phone on its side, or a zoomed page) it scrolls away and leaves the room to the page.
+        "sticky top-0 z-40 [@media(height<30rem)]:relative h-[var(--header-height)] border-b pt-[env(safe-area-inset-top)] transition-colors duration-300",
         transparent
           ? "border-white/20 bg-transparent text-white"
           : "border-border/70 bg-background/95 text-foreground shadow-sm shadow-black/[0.03] backdrop-blur-md",
