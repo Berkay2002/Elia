@@ -151,6 +151,8 @@ test("mobile menu to company quote, validation, photos, retry and receipt", asyn
   });
   await submit.tap();
   await expect(form.getByRole("alert")).toBeVisible();
+  const mail = await form.getByRole("link", {name:"Mejla förfrågan"}).getAttribute("href");
+  expect(decodeURIComponent(mail!)).toContain(message);
   await expect(page.locator("#message")).toHaveValue(message);
   await submit.tap();
   await expect(page.locator("#receipt-title")).toBeVisible();
