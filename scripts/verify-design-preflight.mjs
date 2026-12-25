@@ -9,6 +9,7 @@ const bannedVisiblePatterns = [
   /Scroll to explore/i,
   /h-screen/,
   /lucide-react/,
+  /weight="(?:duotone|light|thin)"/, // Left out by scripts/icon-weights.js.
 ];
 
 function files(root) {
