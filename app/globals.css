@@ -15,6 +15,31 @@
   }
 }
 
+/* Stand-ins until the site's fonts have loaded, as wide and as tall as them so that no line moves. Measured on the
+   texts of this site. Arial is on iPhones and computers, Roboto on Android. */
+@font-face {
+  font-family: "Geist Arial";
+  src: local("Arial");
+  size-adjust: 104.7%; ascent-override: 96%; descent-override: 28.2%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Roboto";
+  src: local("Roboto");
+  size-adjust: 105.4%; ascent-override: 95.4%; descent-override: 28%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Bricolage Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 800;
+  size-adjust: 100.8%; ascent-override: 92.3%; descent-override: 26.8%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Bricolage Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 800;
+  size-adjust: 107.9%; ascent-override: 86.2%; descent-override: 25%; line-gap-override: 0%;
+}
+
 :root {
   --header-height: calc(4rem + env(safe-area-inset-top));
   --background: oklch(1 0 0);

@@ -12,12 +12,21 @@ import {
 } from "@/lib/seo";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+// The stand-in fonts are in globals.css.
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+  adjustFontFallback: false,
+  fallback: ["Geist Arial", "Geist Roboto", "sans-serif"],
+});
+// Few pages use it, so only they load it.
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", preload: false });
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-display",
   weight: ["600", "700", "800"],
+  adjustFontFallback: false,
+  fallback: ["Bricolage Arial", "Bricolage Roboto", "sans-serif"],
 });
 
 export const metadata: Metadata = {
