@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/utils";
 
 // The coast and lakes in karta-storstockholm.svg come from OpenStreetMap and cover exactly this rectangle.
@@ -7,7 +8,7 @@ const west = 17.66, east = 18.56, south = 58.865, north = 59.475;
 
 /** Latitude, longitude, and which side of the dot the name stands on so that names never meet. */
 const positions: Record<string, [number, number, ("left" | "above" | "below")?]> = {
-  botkyrka: [59.2006, 17.8343],
+  botkyrka: [59.2006, 17.8343, "below"],
   brandbergen: [59.17, 18.1688],
   farsta: [59.2453, 18.0884, "left"],
   haninge: [59.1676, 18.1409, "left"],
@@ -18,7 +19,7 @@ const positions: Record<string, [number, number, ("left" | "above" | "below")?]>
   nacka: [59.3099, 18.1677],
   nynashamn: [58.9056, 17.9471],
   sollentuna: [59.4293, 17.9501, "above"],
-  solna: [59.3614, 18.0014],
+  solna: [59.3614, 18.0014, "above"],
   stockholm: [59.3251, 18.0711, "above"],
   sundbyberg: [59.3629, 17.9681, "left"],
   taby: [59.4367, 18.0561],
@@ -72,7 +73,7 @@ export function AreaMap({ places, marked, onPoint, className }: {
         })}
       </div>
       <figcaption className="mt-2 text-xs text-stone-600">
-        Karta: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline underline-offset-2">© OpenStreetMap ↗</a>
+        Karta: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline underline-offset-2">© OpenStreetMap <ArrowUpRight className="inline size-3" /></a>
       </figcaption>
     </figure>
   );

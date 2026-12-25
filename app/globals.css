@@ -295,8 +295,14 @@ body > header { view-transition-name: header; }
     border: 1px solid;
   }
 
-  .filter-button:is([aria-pressed="true"], [aria-current="page"]) {
-    text-decoration: underline;
+  /* Transparent lines get a colour here, so without this every choice would look chosen. */
+  .border-b-2.border-transparent:not([aria-pressed="true"], [aria-current="page"], [aria-pressed="true"] > *) {
+    border-image: linear-gradient(transparent, transparent) 1;
+  }
+
+  header a[aria-current="page"]::after {
+    background: CanvasText;
+    forced-color-adjust: none;
   }
 
   .menu-icon > span {
