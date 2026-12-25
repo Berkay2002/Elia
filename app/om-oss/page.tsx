@@ -128,7 +128,7 @@ function CustomerQuestions() {
       <Accordion type="single" collapsible defaultValue="0" className="rounded-none border-x-0 border-stone-300">
         {questions.map(({ question, answer, link, action }, index) => (
           <AccordionItem key={question} value={String(index)} className="data-open:bg-transparent">
-            <AccordionTrigger className="min-w-0 cursor-pointer gap-3 px-0 py-5 text-left [overflow-wrap:anywhere] text-base font-semibold sm:text-lg">{question}</AccordionTrigger>
+            <AccordionTrigger className="min-w-0 cursor-pointer gap-3 px-4 py-5 text-left [overflow-wrap:anywhere] text-base font-semibold sm:text-lg">{question}</AccordionTrigger>
             <AccordionContent className="h-auto text-base leading-relaxed text-stone-700">
               <p>{answer}</p>
               <Link href={link} className="text-link text-ink">{action} <ArrowUpRight /></Link>
