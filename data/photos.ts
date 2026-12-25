@@ -1,4 +1,4 @@
-/** What each project photo shows, for screen readers and image search. */
+/** What each project and gallery photo shows, for screen readers and image search. */
 export const photoAlts: Record<string, string> = {
   "/images/projects/nytt-golv/07.jpg": "Möblerat vardagsrum med ljust trägolv, soffa och fönster mot balkongen",
   "/images/projects/nytt-golv/10.jpg": "Trägolvet fortsätter från vardagsrummet fram till matplatsen",
@@ -35,4 +35,6 @@ export const photoAlts: Record<string, string> = {
   "/images/projects/tillbyggnad-ingaro/03.jpg": "Tillbyggnaden på plintar intill det befintliga huset",
   "/images/projects/tillbyggnad-ingaro/04.jpg": "Golvbjälklag på plintar intill huset",
   "/images/projects/tillbyggnad-ingaro/05.jpg": "Väggreglar och tak på plats i tillbyggnaden",
+  "/images/kitchen/kitchen-1.png": "Mörkt hörnkök med ugn, trägolv och stor vit taklampa",
+  "/images/kitchen/kitchen-3.png": "Mörkt kök med bänkskiva i trä, vitt kakel och vitrinskåp",
 };

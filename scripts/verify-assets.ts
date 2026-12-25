@@ -34,6 +34,13 @@ function assertAsset(ref: string, context: string) {
   }
 }
 
+function assertDescribed(ref: string, context: string) {
+  assertAsset(ref, context);
+  if (!photoAlts[ref]) {
+    throw new Error(`Missing description in data/photos.ts: ${ref} (${context})`);
+  }
+}
+
 for (const asset of allowlist) {
   const path = join(process.cwd(), "public", "images", asset);
   if (!existsSync(path) || statSync(path).size < MIN_BYTES) {
@@ -50,6 +57,7 @@ for (const ref of Object.values(company.assets)) {
 
 for (const service of services) {
   assertAsset(service.image, `service ${service.slug}`);
+  for (const ref of service.gallery ?? []) assertDescribed(ref, `service ${service.slug}`);
 }
 
 let projectImages = 0;
@@ -58,12 +66,9 @@ for (const project of projects) {
     throw new Error(`Project without images: ${project.slug}`);
   }
   for (const ref of project.gallery) {
-    assertAsset(ref, `project ${project.slug}`);
+    assertDescribed(ref, `project ${project.slug}`);
     if (!ref.startsWith(`/images/projects/${project.slug}/`)) {
       throw new Error(`Project image outside convention folder: ${ref} (${project.slug})`);
-    }
-    if (!photoAlts[ref]) {
-      throw new Error(`Missing description in data/photos.ts: ${ref}`);
     }
     projectImages += 1;
   }

@@ -89,7 +89,7 @@ export function ServiceShowcase() {
       </Reveal>
 
       {rest.length > 0 ? (
-        <Reveal stagger className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+        <Reveal stagger className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {rest.map((service) => (
             <Link
               key={service.slug}
@@ -102,7 +102,7 @@ export function ServiceShowcase() {
                   src={service.image}
                   alt={service.imageAlt}
                   fill
-                  sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 28vw"
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 28vw"
                   className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
                 />
               </div>

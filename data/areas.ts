@@ -163,7 +163,7 @@ export const areas: Area[] = [
     ],
     projects: ["lagenhetsrenovering-sickla", "parkett-och-golvsockling", "aterstallning-fuktskada"],
     context:
-      "Radhusen och kedjehusen i norra Jordbro är från 1980-talet. Ska både kök och badrum renoveras i ett sådant hus behöver vi veta om ni bor kvar under tiden. Vi planerar i vilken ordning rummen blir klara och när vatten och el behöver stängas av.",
+      "Radhusen och kedjehusen i norra Jordbro är från 1970- och 1980-talet. Ska både kök och badrum renoveras i ett sådant hus behöver vi veta om ni bor kvar under tiden. Vi planerar i vilken ordning rummen blir klara och när vatten och el behöver stängas av.",
     faqs: [
       {
         question: "Kan ni renovera badrummet i min lägenhet?",
