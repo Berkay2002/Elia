@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { ArrowUpRight, Phone } from "@phosphor-icons/react/ssr";
+import { Phone } from "@phosphor-icons/react/ssr";
 import { AreaLinks } from "@/components/AreaLinks";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
@@ -86,7 +86,7 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
         visual={<ProjectPhoto slug={shown.slug} src={photo} alt={shown.imageAlt} />}
       >
         <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-7 sm:gap-x-6">
-          <Link className="action-link max-sm:px-3" href="/kontakt">Begär offert <ArrowUpRight /></Link>
+          <Link className="action-link max-sm:px-3" href="/kontakt">Begär offert</Link>
           <a className="text-link max-sm:text-sm" href={company.phoneHref}><Phone />{company.phone}</a>
         </div>
       </PageHeader>
@@ -102,7 +102,7 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
         <div>
           <h2 className="section-title">Renovera {areaPhrase(area)}</h2>
           <p className="lead mt-5">{area.context}</p>
-          <Link href="/tjanster" className="text-link mt-4">Se alla tjänster <ArrowUpRight /></Link>
+          <Link href="/tjanster" className="text-link mt-4">Se alla tjänster</Link>
         </div>
         <div className="grid gap-x-6 sm:grid-cols-2">
           {services.map((service) => (
@@ -110,8 +110,7 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
               <span className="relative size-14 shrink-0 overflow-hidden">
                 <Image src={service.image} alt="" fill sizes="64px" className="object-cover" />
               </span>
-              <span className="flex-1 [overflow-wrap:anywhere]">{service.title}</span>
-              <ArrowUpRight size={18} className="shrink-0 transition-transform motion-safe:group-hover:translate-x-1" />
+              <span className="name-link flex-1 [overflow-wrap:anywhere]">{service.title}</span>
             </Link>
           ))}
         </div>

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 import { Reveal } from "@/components/Reveal";
 import { AreaPreview } from "@/components/AreaPreview";
 import { services } from "@/data/services";
@@ -16,10 +15,10 @@ export function ServiceShowcase() {
         </h2>
         <div>
           <p className="leading-relaxed text-stone-600 md:text-lg">Se vilka tjänster som passar dig, din förening eller ditt företag.</p>
-          <nav aria-label="Tjänster för olika kunder" className="mt-2 flex flex-wrap justify-between gap-x-2 max-sm:[&_a]:gap-1 max-sm:[&_a]:text-sm max-sm:[&_svg]:size-4 sm:justify-start sm:gap-x-6">
-            <Link href="/tjanster" className="text-link">Privatperson <ArrowUpRight /></Link>
-            <Link href="/tjanster?kund=brf" className="text-link">BRF <ArrowUpRight /></Link>
-            <Link href="/tjanster?kund=foretag" className="text-link">Företag <ArrowUpRight /></Link>
+          <nav aria-label="Tjänster för olika kunder" className="mt-2 flex flex-wrap justify-between gap-x-2 max-sm:[&_a]:text-sm sm:justify-start sm:gap-x-6">
+            <Link href="/tjanster" className="text-link">Privatperson</Link>
+            <Link href="/tjanster?kund=brf" className="text-link">BRF</Link>
+            <Link href="/tjanster?kund=foretag" className="text-link">Företag</Link>
           </nav>
         </div>
       </div>
@@ -41,8 +40,8 @@ export function ServiceShowcase() {
           <div className="relative p-5 text-ink-foreground sm:p-7 md:p-9">
             <h3 className="font-display text-2xl font-bold md:text-3xl">{renovation.title}</h3>
             <p className="mt-3 max-w-lg text-sm leading-6 text-white/90">{renovation.summary}</p>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold">
-              Läs mer <ArrowUpRight weight="bold" />
+            <span className="mt-5 inline-block text-sm font-semibold name-link">
+              Läs mer
             </span>
           </div>
         </Link>
@@ -62,8 +61,8 @@ export function ServiceShowcase() {
           <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/45 to-transparent" />
           <div className="relative p-5 text-ink-foreground sm:p-7">
             <h3 className="font-display text-xl font-bold md:text-2xl">{contractor.title}</h3>
-            <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold">
-              Läs mer <ArrowUpRight weight="bold" />
+            <span className="mt-4 inline-block text-sm font-semibold name-link">
+              Läs mer
             </span>
           </div>
         </Link>
@@ -82,8 +81,8 @@ export function ServiceShowcase() {
           <h3 className="relative max-w-sm font-display text-xl font-bold leading-snug md:text-2xl">
             Vi bygger i hela Storstockholm
           </h3>
-          <span className="relative inline-flex items-center gap-1.5 text-sm font-semibold">
-            Se alla områden <ArrowUpRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
+          <span className="relative inline-block text-sm font-semibold name-link">
+            Se alla områden
           </span>
         </Link>
       </Reveal>
@@ -109,8 +108,8 @@ export function ServiceShowcase() {
               <div className="flex min-w-0 flex-1 flex-col p-3.5 sm:p-5">
                 <h3 className="font-display text-[clamp(1rem,4.6vw,1.25rem)] leading-tight font-bold tracking-tight wrap-anywhere sm:text-xl">{service.title}</h3>
                 <p className="mt-2 hidden flex-1 text-sm sm:block leading-6 text-stone-600">{service.summary}</p>
-                <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand sm:mt-5">
-                  Läs mer <ArrowUpRight weight="bold" className="transition-transform group-hover:translate-x-0.5" />
+                <span className="mt-2 inline-block text-sm font-semibold text-brand sm:mt-5 name-link">
+                  Läs mer
                 </span>
               </div>
             </Link>

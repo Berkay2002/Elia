@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MapPin } from "@phosphor-icons/react/ssr";
+import { MapPin } from "@phosphor-icons/react/ssr";
 import { PageHeader } from "@/components/PageHeader";
 import { company } from "@/data/company";
 import { jobs } from "@/data/jobs";
@@ -29,7 +29,7 @@ export default function JobsPage() {
         title={`Jobba hos ${company.displayName.replaceAll(" ", "\u00a0")}`}
         lead="Hos oss kan du ena dagen passa in ett kök i en lägenhet och nästa dag bygga om ett kontor. Vi arbetar i hela Storstockholm, nära både kunder och kollegor."
       >
-        <Link href="/om-oss" className="text-link mt-3">Lär känna oss <ArrowRight /></Link>
+        <Link href="/om-oss" className="text-link mt-3">Lär känna oss</Link>
       </PageHeader>
       <section id="tjanster" aria-labelledby="open-roles-heading" className="site-width pt-3 pb-12 scroll-mt-[var(--header-height)] md:pb-18 xl:pb-22">
         <h2 id="open-roles-heading" className="section-title">Lediga jobb</h2>
@@ -41,7 +41,7 @@ export default function JobsPage() {
                 <p className="mt-2 flex items-center gap-2 text-sm text-stone-700"><MapPin size={17} />{job.location}</p>
               </div>
               <p className="max-w-xl leading-relaxed text-stone-700">{job.summary}</p>
-              <span className="action-link justify-self-start group-hover:bg-stone-700">Läs mer och ansök <ArrowRight /></span>
+              <span className="action-link justify-self-start group-hover:bg-stone-700">Läs mer och ansök</span>
             </Link>
           ))}
         </div>

@@ -74,7 +74,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
                   {list.map((item) => <li key={item} className="pl-1">{item}</li>)}
                 </ul>
               )}
-              {link && <Link className="text-link mt-2 text-ink underline" href={link.href}>{link.label}</Link>}
+              {link && <Link className="text-link mt-2 text-ink" href={link.href}>{link.label}</Link>}
             </div>
           </section>
         ))}
@@ -83,7 +83,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
           <div className="max-w-2xl">
             <ul>
               {guide.services.map((slug) => (
-                <li key={slug}><Link className="text-link underline" href={`/tjanster/${slug}`}>{getService(slug).title}</Link></li>
+                <li key={slug}><Link className="text-link" href={`/tjanster/${slug}`}>{getService(slug).title}</Link></li>
               ))}
             </ul>
             <p className="mt-5 text-stone-700">

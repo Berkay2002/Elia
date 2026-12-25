@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Phone, SealCheck } from "@phosphor-icons/react/ssr";
+import { ArrowUpRight, Phone, SealCheck } from "@phosphor-icons/react/ssr";
 import { FullReviews } from "@/components/FullReviews";
 import { PageHeader } from "@/components/PageHeader";
 import { PhotoCredit } from "@/components/PhotoCredit";
@@ -57,7 +57,7 @@ function Introduction() {
         <a className="action-link" href={company.phoneHref} aria-label={`Ring ${company.displayName} på ${company.phone}`}>
           <Phone />{company.phone}
         </a>
-        <a href="#detaljer" className="text-link">Se vårt hantverk <ArrowDown /></a>
+        <a href="#detaljer" className="text-link">Se vårt hantverk</a>
       </div>
     </PageHeader>
   );
@@ -99,7 +99,7 @@ function CustomerQuestions() {
             <AccordionTrigger className="min-w-0 cursor-pointer gap-3 px-4 py-5 text-left [overflow-wrap:anywhere] text-base font-semibold sm:text-lg">{question}</AccordionTrigger>
             <AccordionContent className="h-auto text-base leading-relaxed text-stone-700">
               <p>{answer}</p>
-              <Link href={link} className="text-link text-ink">{action} <ArrowUpRight /></Link>
+              <Link href={link} className="text-link text-ink">{action}</Link>
             </AccordionContent>
           </AccordionItem>
         ))}
@@ -151,7 +151,7 @@ export default function AboutPage() {
         </div>
         <div className="flex flex-wrap items-center gap-x-7 gap-y-3 lg:justify-end">
           <a className="action-link" href={company.phoneHref}><Phone />{company.phone}</a>
-          <Link href="/kontakt" className="text-link">Skriv till oss <ArrowUpRight /></Link>
+          <Link href="/kontakt" className="text-link">Skriv till oss</Link>
         </div>
       </section>
     </main>

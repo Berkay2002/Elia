@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Check } from "@phosphor-icons/react/ssr";
+import { Check } from "@phosphor-icons/react/ssr";
 import { AreaLinks } from "@/components/AreaLinks";
 import { AudienceGuide } from "@/components/AudienceGuide";
 import { CtaBand } from "@/components/CtaBand";
@@ -44,9 +44,8 @@ export function ServiceDetail({ service, title, scope, planning, faqHeading, pro
           <QuoteLink className="action-link max-sm:px-4">
             <span className="sm:hidden">Begär offert</span>
             <span className="hidden sm:inline">Begär kostnadsfri offert</span>
-            <ArrowUpRight />
           </QuoteLink>
-          <Link className="text-link max-sm:text-sm" href={projects.length ? "#projekt" : "/projekt"}>Se projekt {projects.length ? <ArrowDown /> : <ArrowUpRight />}</Link>
+          <Link className="text-link max-sm:text-sm" href={projects.length ? "#projekt" : "/projekt"}>Se projekt</Link>
         </div>
       </PageHeader>
 
@@ -65,7 +64,7 @@ export function ServiceDetail({ service, title, scope, planning, faqHeading, pro
           <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Inför ett platsbesök</h2>
           <p className="mt-4 leading-relaxed text-white/85">{planning}</p>
           <p className="mt-4 leading-relaxed text-white/85"><AudienceGuide part="advice" /></p>
-          <QuoteLink className="text-link mt-5">Boka ett kostnadsfritt besök <ArrowUpRight /></QuoteLink>
+          <QuoteLink className="text-link mt-5">Be om ett kostnadsfritt besök</QuoteLink>
         </div>
       </section>
 

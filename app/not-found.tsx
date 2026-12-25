@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 
 export default function NotFound() {
   return (
@@ -9,8 +8,8 @@ export default function NotFound() {
         <h1 className="page-title">Vi hittar inte sidan</h1>
         <p className="lead mx-auto mt-5">Länken kan vara gammal. Gå till startsidan eller se vilka arbeten vi utför.</p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
-          <Link className="action-link" href="/">Till startsidan <ArrowUpRight /></Link>
-          <Link className="text-link" href="/tjanster">Våra tjänster <ArrowUpRight /></Link>
+          <Link className="action-link" href="/">Till startsidan</Link>
+          <Link className="text-link" href="/tjanster">Våra tjänster</Link>
         </div>
       </div>
     </main>

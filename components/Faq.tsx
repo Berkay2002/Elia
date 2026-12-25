@@ -39,7 +39,7 @@ export function FaqList({ items }: { items: FaqItem[] }) {
           </summary>
           <div className="min-h-0 overflow-hidden">
             <p className="px-4 pb-6 leading-relaxed text-stone-700">{item.answer}</p>
-            {item.link && <Link className="text-link -mt-4 mb-4 ml-4 underline" href={item.link.href}>{item.link.label}</Link>}
+            {item.link && <Link className="text-link -mt-4 mb-4 ml-4" href={item.link.href}>{item.link.label}</Link>}
           </div>
         </details>
       ))}

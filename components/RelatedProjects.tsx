@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Images } from "@phosphor-icons/react/ssr";
+import { Images } from "@phosphor-icons/react/ssr";
 import type { Project } from "@/data/projects";
 
 type ProjectPreview = Pick<Project, "gallery" | "imageAlt" | "slug" | "title" | "location" | "year">;
@@ -42,8 +42,8 @@ export function ProjectGrid({ projects, avoidImage, listing = false }: {
             </span>
           </div>
           <p className="mt-4 text-sm text-stone-600">{project.location} · {project.year}</p>
-          <Heading className="mt-1 flex justify-between gap-4 font-display text-[1.4rem] leading-tight font-bold tracking-tight [overflow-wrap:anywhere]">
-            {project.title}<ArrowUpRight className="mt-1 size-5 shrink-0 transition-transform motion-safe:group-hover:translate-x-1" />
+          <Heading className="mt-1 font-display text-[1.4rem] leading-tight font-bold tracking-tight name-link [overflow-wrap:anywhere]">
+            {project.title}
           </Heading>
         </Link>
       ))}
@@ -61,7 +61,7 @@ export function RelatedProjects({ projects, heading, avoidImage }: {
     <section className="site-width section-pad border-t border-stone-200">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
         <h2 className="section-title">{heading}</h2>
-        <Link href="/projekt" className="text-link">Alla projekt <ArrowUpRight /></Link>
+        <Link href="/projekt" className="text-link">Alla projekt</Link>
       </div>
       <ProjectGrid projects={projects} avoidImage={avoidImage} />
     </section>

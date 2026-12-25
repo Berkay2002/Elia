@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, MagnifyingGlass, X } from "@phosphor-icons/react";
+import { MagnifyingGlass, X } from "@phosphor-icons/react";
 
 function searchable(value: string) {
   return value.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
@@ -27,8 +27,8 @@ export function AreaDirectory({ places }: { places: { name: string; slug: string
       <ul className="grid gap-x-4 min-[360px]:grid-cols-2 sm:gap-x-9 sm:grid-cols-2 lg:grid-cols-3">
         {matches.map(({ name, slug }) => (
           <li key={slug}>
-            <Link href={`/omraden/${slug}`} className="group flex items-center justify-between border-t border-stone-300 py-4 font-display text-base wrap-anywhere sm:py-5 sm:text-xl font-semibold tracking-tight hover:text-[#886039]">
-              {name}<ArrowUpRight size={20} className="transition-transform motion-safe:group-hover:translate-x-1" />
+            <Link href={`/omraden/${slug}`} className="name-link block border-t border-stone-300 py-4 font-display text-base wrap-anywhere sm:py-5 sm:text-xl font-semibold tracking-tight">
+              {name}
             </Link>
           </li>
         ))}

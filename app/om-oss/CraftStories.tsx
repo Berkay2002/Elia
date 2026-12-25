@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, ArrowRight } from "@phosphor-icons/react";
 
 const stories = [
   {
@@ -69,8 +68,8 @@ export function CraftStories() {
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-x-7">
-            <Link href={`/projekt/${story.slug}`} className="text-link">Se projektet <ArrowUpRight /></Link>
-            <Link href="/projekt" className="text-link text-white/80">Alla projekt <ArrowRight /></Link>
+            <Link href={`/projekt/${story.slug}`} className="text-link">Se projektet</Link>
+            <Link href="/projekt" className="text-link text-white/80">Alla projekt</Link>
           </div>
         </div>
       </div>

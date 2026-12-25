@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { QuoteLink } from "@/components/QuoteLink";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, EnvelopeSimple, Phone } from "@phosphor-icons/react";
+import { EnvelopeSimple, Phone } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -161,7 +161,6 @@ export function Header() {
             {careers ? careerAction : <QuoteLink>
               <span className="sm:hidden">Offert</span>
               <span className="hidden sm:inline">Begär offert</span>
-              <ArrowUpRight weight="bold" className="hidden sm:block" />
             </QuoteLink>}
           </Button>
 
@@ -218,7 +217,7 @@ export function Header() {
                             aria-current={active ? "page" : undefined}
                             style={{ animationDelay: `${i * 22}ms` }}
                             className={cn(
-                              "relative flex min-h-12 items-center justify-between rounded-lg px-4 py-2 text-lg font-medium transition-colors",
+                              "relative flex min-h-12 items-center rounded-lg px-4 py-2 text-lg font-medium transition-colors",
                               "duration-300 animate-in fade-in slide-in-from-right-3 fill-mode-both motion-reduce:animate-none",
                               "before:absolute before:left-0 before:top-1/2 before:h-5 before:w-1 before:-translate-y-1/2 before:rounded-full before:bg-brand before:transition-opacity",
                               active
@@ -227,7 +226,6 @@ export function Header() {
                             )}
                           >
                             {item.label}
-                            <ArrowUpRight aria-hidden size={18} className="opacity-50" />
                           </Link>
                         </SheetClose>
                       );

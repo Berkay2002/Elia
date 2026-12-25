@@ -32,8 +32,8 @@ export function Footer() {
             ["/omraden", "Områden"],
             ["/om-oss", "Om oss"],
           ].map(([href, label]) => (
-            <Link key={href} href={href} className="flex min-h-11 items-center justify-between text-sm font-medium">
-              {label} <ArrowUpRight className="size-4 text-ink-muted" />
+            <Link key={href} href={href} className="flex min-h-11 items-center text-sm font-medium">
+              {label}
             </Link>
           ))}
         </nav>

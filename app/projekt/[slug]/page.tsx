@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { RelatedProjects } from "@/components/RelatedProjects";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, MapPin } from "@phosphor-icons/react/ssr";
+import { MapPin } from "@phosphor-icons/react/ssr";
 import { StarRow } from "@/components/Testimonials";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ProjectGallery } from "@/components/ProjectGallery";
@@ -84,7 +84,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             <div className="lg:col-start-2 lg:row-start-2 lg:self-start">
               <p className="lead lg:mt-5">{project.summary}</p>
               <Link href={service ? `/kontakt?tjanst=${service.slug}` : "/kontakt"} className="action-link mt-5 max-sm:w-full sm:mt-7">
-                Offert på liknande jobb <ArrowUpRight />
+                Offert på liknande jobb
               </Link>
             </div>
           </div>
@@ -93,7 +93,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       <section className="site-width section-pad grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
         <div>
           <h2 className="section-title">Så gick arbetet till</h2>
-          {service && <Link className="text-link mt-3" href={`/tjanster/${service.slug}`}>{service.title} <ArrowUpRight /></Link>}
+          {service && <Link className="text-link mt-3" href={`/tjanster/${service.slug}`}>{service.title}</Link>}
         </div>
         <div className="max-w-2xl space-y-5 leading-relaxed text-stone-700 sm:text-lg">
           {project.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

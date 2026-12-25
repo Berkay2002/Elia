@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, X } from "@phosphor-icons/react";
+import { X } from "@phosphor-icons/react";
 import { StarRow } from "@/components/Testimonials";
 import {
   Dialog,
@@ -17,8 +17,8 @@ export function FullReviews({ current }: { current: number }) {
 
   return (
     <Dialog>
-      <DialogTrigger className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm text-sm font-medium whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 max-[360px]:gap-1 max-[360px]:text-xs">
-        Läs omdömen <ArrowUpRight size={17} weight="bold" />
+      <DialogTrigger className="text-link cursor-pointer whitespace-nowrap max-[360px]:text-xs">
+        Läs omdömen
       </DialogTrigger>
       <DialogContent
         showCloseButton={false}

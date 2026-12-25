@@ -1,5 +1,5 @@
 import { QuoteLink } from "@/components/QuoteLink";
-import { ArrowUpRight, Phone } from "@phosphor-icons/react/ssr";
+import { Phone } from "@phosphor-icons/react/ssr";
 import { company } from "@/data/company";
 
 export function CtaBand({ title = "Ska vi prata om ditt projekt?" }: { title?: string }) {
@@ -13,7 +13,7 @@ export function CtaBand({ title = "Ska vi prata om ditt projekt?" }: { title?: s
           </p>
         </div>
         <div className="flex shrink-0 flex-col items-center gap-3 sm:flex-row sm:gap-7">
-          <QuoteLink className="action-link w-full sm:w-auto">Begär offert <ArrowUpRight /></QuoteLink>
+          <QuoteLink className="action-link w-full sm:w-auto">Begär offert</QuoteLink>
           <a className="text-link" href={company.phoneHref}><Phone />{company.phone}</a>
         </div>
       </div>

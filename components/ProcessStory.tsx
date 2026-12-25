@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 
 const steps = [
   {
@@ -63,10 +62,9 @@ export function ProcessStory() {
           </ol>
           <Link
             href="/kontakt"
-            className="group mt-5 inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+            className="text-link mt-5"
           >
-            Boka ett platsbesök
-            <ArrowUpRight weight="bold" className="size-5 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+            Be om ett platsbesök
           </Link>
         </div>
       </div>

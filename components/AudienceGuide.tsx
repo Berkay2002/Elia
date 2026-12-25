@@ -3,7 +3,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowUpRight } from "@phosphor-icons/react";
 import { audiences, forAudience, getAudience } from "@/data/audiences";
 import { getService, services } from "@/data/services";
 import Image from "next/image";
@@ -35,7 +34,7 @@ function Guide({ part, audience }: { part: Part; audience: Audience }) {
         <h2 className="font-display text-xl font-bold tracking-tight sm:text-2xl">{audience.heading}</h2>
         <p className="mt-2 leading-relaxed text-pretty text-stone-700">{audience.intro}</p>
         <Link href={forAudience("/kontakt", audience.key)} className="text-link mt-2">
-          {audience.action} <ArrowUpRight />
+          {audience.action}
         </Link>
       </div>
     </>
@@ -50,9 +49,7 @@ function Guide({ part, audience }: { part: Part; audience: Audience }) {
           <div className="relative aspect-[3/2] overflow-hidden bg-stone-100">
             <Image src={service.image} alt={service.imageAlt} fill loading={index === 0 ? "eager" : "lazy"} sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 90vw" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
           </div>
-          <h2 className="mt-3 flex items-start sm:mt-5 justify-between gap-3 font-display text-2xl leading-tight font-bold tracking-tight">
-            {service.title} <ArrowUpRight className="mt-1 size-5 shrink-0" />
-          </h2>
+          <h2 className="mt-3 font-display text-2xl leading-tight font-bold tracking-tight sm:mt-5"><span className="name-link">{service.title}</span></h2>
           <p className="mt-2 leading-relaxed text-stone-600">{service.summary}</p>
         </Link>
       ))}
