@@ -14,14 +14,15 @@ export function PhotoCredit({ slug }: { slug: string }) {
   );
 }
 
-/** One photo from a job, for the top of a page. */
-export function ProjectPhoto({ slug, src, alt }: { slug: string; src: string; alt: string }) {
+/** One photo for the top of a page. A photo from a job, /images/projects/<slug>/, is named. */
+export function ProjectPhoto({ src, alt }: { src: string; alt: string }) {
+  const [, , folder, slug] = src.split("/");
   return (
     <>
       <div className="relative aspect-[5/4] bg-stone-200">
         <Image src={src} alt={alt} fill preload sizes="(min-width: 1440px) 610px, (min-width: 1024px) 45vw, 90vw" className="object-cover" />
       </div>
-      <PhotoCredit slug={slug} />
+      {folder === "projects" && <PhotoCredit slug={slug} />}
     </>
   );
 }

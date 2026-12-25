@@ -83,7 +83,7 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
         ]}
         title={area.heading ?? `Byggföretag ${areaPhrase(area)}`}
         lead={area.intro}
-        visual={<ProjectPhoto slug={shown.slug} src={photo} alt={shown.imageAlt} />}
+        visual={<ProjectPhoto src={photo} alt={shown.imageAlt} />}
       >
         <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-7 sm:gap-x-6">
           <Link className="action-link max-sm:px-3" href="/kontakt">Begär offert</Link>

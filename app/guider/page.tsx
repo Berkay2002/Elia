@@ -21,11 +21,11 @@ export default function GuidesPage() {
         title="Guider inför bygget"
         lead="Bygglov, tillstånd och annat som är bra att reda ut innan du ber om en offert."
       />
-      <ul className="site-width divide-y divide-stone-200 py-4 sm:py-8">
+      <ul className="site-width divide-y divide-stone-200 pb-4 sm:pb-8">
         {guides.map((guide, index) => (
-          <li key={guide.slug}>
-            <Link href={`/guider/${guide.slug}`} className="group grid items-center gap-5 py-7 sm:grid-cols-[1fr_1.4fr] sm:gap-10 sm:py-10 lg:gap-16">
-              <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-stone-200">
+          <li key={guide.slug} className="py-7 first:pt-0 sm:py-10 sm:first:pt-0">
+            <Link href={`/guider/${guide.slug}`} className="group grid items-center gap-5 sm:grid-cols-[1fr_1.4fr] sm:gap-10 lg:gap-16">
+              <div className="relative aspect-[3/2] bg-stone-200">
                 <Image src={guide.image.src} alt="" fill loading={index === 0 ? "eager" : "lazy"} sizes="(min-width: 640px) 40vw, 90vw" className="object-cover" />
               </div>
               <div>

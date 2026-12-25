@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
+import { ProjectPhoto } from "@/components/PhotoCredit";
 import { RelatedProjects } from "@/components/RelatedProjects";
 import { getGuide, guides } from "@/data/guides";
 import { getProject } from "@/data/projects";
@@ -46,11 +46,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
         ]}
         title={guide.h1}
         lead={guide.lead}
-        visual={
-          <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-stone-200 lg:aspect-[5/4]">
-            <Image src={guide.image.src} alt={guide.image.alt} fill priority sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover" />
-          </div>
-        }
+        visual={<ProjectPhoto {...guide.image} />}
       />
 
       <article className="site-width divide-y divide-stone-200">

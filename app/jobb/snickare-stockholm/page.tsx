@@ -49,7 +49,7 @@ export default function CarpenterJobPage() {
         ]}
         title={title}
         lead="Vi söker dig som vill arbeta med allt från köksmontage och altanbyggen till ombyggnad av lägenheter och kontor. Du har kontakt med kunden och samarbetar med andra hantverkare."
-        visual={<ProjectPhoto slug="tillbyggnad-ingaro" src="/images/projects/tillbyggnad-ingaro/05.jpg" alt="Trästomme med tak till en tillbyggnad på Ingarö" />}
+        visual={<ProjectPhoto src="/images/projects/tillbyggnad-ingaro/05.jpg" alt="Trästomme med tak till en tillbyggnad på Ingarö" />}
       >
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
           <a className="action-link" href={applicationHref}><EnvelopeSimple />Ansök via mejl</a>
