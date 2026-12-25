@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Phone, SealCheck } from "@phosphor-icons/react/ssr";
+import { FaqList } from "@/components/Faq";
 import { FullReviews } from "@/components/FullReviews";
 import { PageHeader } from "@/components/PageHeader";
 import { PhotoCredit } from "@/components/PhotoCredit";
 import { GoogleRatingBadge } from "@/components/Testimonials";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { about } from "@/data/about";
 import { company } from "@/data/company";
 import { reviews } from "@/data/reviews";
@@ -22,26 +22,22 @@ const questions = [
   {
     question: "Vad behöver jag ordna innan bygget startar?",
     answer: "Du ansvarar för att söka bygglov om det behövs. Kräver renoveringen godkännande från föreningens styrelse eller fastighetsägaren ordnar du även det. Vi går igenom arbetet, materialen och tidsplanen med dig inför offerten.",
-    link: "/kontakt",
-    action: "Be om en offert",
+    link: { href: "/kontakt", label: "Be om en offert" },
   },
   {
     question: "Vad behöver vår BRF förbereda inför första mötet?",
     answer: "Berätta vilka delar av fastigheten ni vill renovera och när styrelsen behöver ett beslutsunderlag. På plats går vi igenom hur vi får tillträde, hur de boende påverkas och om vi kan dela upp arbetet i etapper.",
-    link: "/kontakt?kund=brf",
-    action: "Begär offert för er BRF",
+    link: { href: "/kontakt?kund=brf", label: "Begär offert för er BRF" },
   },
   {
     question: "Kan vi hålla verksamheten öppen under bygget?",
     answer: "Det beror på vad vi ska bygga om och hur ni använder lokalen. Visa oss vilka ytor ni behöver ha tillgång till och under vilka tider. Då kan vi bedöma vad vi kan göra i etapper och när ni kan behöva stänga.",
-    link: "/kontakt?kund=foretag",
-    action: "Prata med oss om lokalen",
+    link: { href: "/kontakt?kund=foretag", label: "Prata med oss om lokalen" },
   },
   {
     question: "Kan ni hålla ihop hela bygget?",
     answer: "Ja, vid en totalentreprenad har du en kontaktperson som samordnar alla yrkesgrupper. Vi håller byggmöten och gör förbesiktningar under arbetets gång. Vid slutbesiktningen går vi tillsammans igenom hela bygget och stämmer av resultatet mot avtalet.",
-    link: "/tjanster/totalentreprenad",
-    action: "Läs om totalentreprenad",
+    link: { href: "/tjanster/totalentreprenad", label: "Läs om totalentreprenad" },
   },
 ];
 
@@ -91,19 +87,9 @@ function CustomerQuestions() {
         <a href={company.certificationUrl} target="_blank" rel="noopener noreferrer" className="text-link mt-5">
           <SealCheck /> Se certifiering hos Kvalitetspartner <ArrowUpRight />
         </a>
-        <p className="mt-2 text-sm text-stone-600">{company.legalName} · <span className="whitespace-nowrap">Org.nr {company.orgNumber}</span></p>
+        <p className="mt-2 text-sm text-stone-600">{company.legalName}, <span className="whitespace-nowrap">org.nr {company.orgNumber}</span></p>
       </div>
-      <Accordion type="single" collapsible defaultValue="0" className="rounded-none border-x-0 border-stone-300">
-        {questions.map(({ question, answer, link, action }, index) => (
-          <AccordionItem key={question} value={String(index)} className="data-open:bg-transparent">
-            <AccordionTrigger className="min-w-0 cursor-pointer gap-3 px-4 py-5 text-left [overflow-wrap:anywhere] text-base font-semibold sm:text-lg">{question}</AccordionTrigger>
-            <AccordionContent className="h-auto text-base leading-relaxed text-stone-700">
-              <p>{answer}</p>
-              <Link href={link} className="text-link text-ink">{action}</Link>
-            </AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
+      <FaqList items={questions} />
     </section>
   );
 }
