@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
 test.beforeEach(async ({ context, baseURL }, info) => {
   if (!info.title.startsWith("cookie choices")) {
@@ -157,6 +157,95 @@ test("mobile menu to company quote, validation, photos, retry and receipt", asyn
   await expect(page.locator("#receipt-message")).toHaveText(message);
   await page.getByRole("button", {name:"Ny förfrågan"}).tap();
   await expect(page.locator("#message")).toHaveValue("");
+});
+
+async function holdScripts(page: Page) {
+  let release = () => {};
+  const ready = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/_next/static/**/*.js", async route => { await ready; await route.continue(); });
+  return release;
+}
+
+test("photos and repeated taps before the page is ready give one complete quote", async ({page}) => {
+  const release = await holdScripts(page);
+  const sent: string[] = [];
+  await page.route("**/api/contact", async route => {
+    sent.push(route.request().postDataBuffer()?.toString("latin1") ?? "");
+    await new Promise(resolve => setTimeout(resolve, 500));
+    return route.fulfill({json:{id:"early-photo", confirmationSent:true}});
+  });
+  const submit = page.getByRole("button", {name:"Skicka förfrågan"});
+  const fill = async () => {
+    await page.goto("/kontakt", {waitUntil:"commit"});
+    await page.locator("#message").fill("Vi vill bygga en altan i Tyresö.");
+    await page.locator("#name").fill("Test Testsson");
+    await page.locator("#email").fill("test@example.com");
+  };
+  await fill();
+  await page.locator('input[type="file"]').setInputFiles("public/images/projects/altan-arbete/04.jpg");
+  await submit.tap();
+  release();
+  await expect(page.getByRole("button", {name:"Ta bort bild 1"})).toBeVisible();
+  expect(sent).toHaveLength(0);
+  await submit.tap();
+  await expect(page.locator("#receipt-title")).toBeVisible();
+  expect(sent).toHaveLength(1);
+  expect(sent[0]).toContain('filename="bild-1.jpg"');
+
+  await page.unroute("**/_next/static/**/*.js");
+  const releaseAgain = await holdScripts(page);
+  await fill();
+  for (let i = 0; i < 3; i++) await submit.tap();
+  releaseAgain();
+  await expect(page.locator("#receipt-title")).toBeVisible();
+  expect(sent).toHaveLength(2);
+});
+
+test.describe("first visit", () => {
+  test.use({serviceWorkers:"allow"});
+  test("offline support does not reload the page while a quote is written", async ({page}) => {
+    let loads = 0;
+    page.on("load", () => loads++);
+    await page.goto("/kontakt", {waitUntil:"commit"});
+    await page.locator("#message").fill("Vi vill byta golv i Nacka.");
+    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller).catch(() => false), {timeout:20_000}).toBe(true);
+    await page.waitForTimeout(1500);
+    expect(loads).toBe(1);
+    await expect(page.locator("#message")).toHaveValue("Vi vill byta golv i Nacka.");
+  });
+});
+
+test("quote filled in and sent before the page is ready is kept", async ({page}) => {
+  const release = await holdScripts(page);
+  let sent = "";
+  await page.route("**/api/contact", route => {
+    sent = route.request().postDataBuffer()?.toString() ?? "";
+    return route.fulfill({json:{id:"early-test", confirmationSent:true}});
+  });
+  await page.goto("/kontakt?tjanst=badrumsrenovering&kund=brf", {waitUntil:"commit"});
+  const form = page.locator("form#offert");
+  const message = "Vi vill renovera badrummen i föreningen.";
+  await form.getByText("Golv", {exact:true}).tap();
+  await page.locator("#message").fill(message);
+  await page.locator("#name").fill("Test Testsson");
+  await page.locator("#email").fill("fel adress");
+  await form.getByRole("button", {name:"Skicka förfrågan"}).tap();
+  release();
+  await expect(page.locator("#email")).toBeFocused();
+  await expect(page.locator("#email-error")).toBeVisible();
+  expect(sent).toBe("");
+  await expect(page).toHaveURL("/kontakt?tjanst=badrumsrenovering&kund=brf");
+  await expect(page.locator("#message")).toHaveValue(message);
+  await expect(form.getByRole("button", {name:"BRF"})).toHaveAttribute("aria-pressed","true");
+  await expect(form.getByRole("checkbox", {name:"Golv"})).toBeChecked();
+  await expect(form.getByRole("checkbox", {name:"Badrum"})).toBeChecked();
+  await page.getByRole("button", {name:"Läs omdömen"}).tap();
+  await page.getByRole("dialog").getByRole("button", {name:"Stäng omdömen"}).tap();
+  await expect(page.locator("#message")).toHaveValue(message);
+  await page.locator("#email").fill("test@example.com");
+  await form.getByRole("button", {name:"Skicka förfrågan"}).tap();
+  await expect(page.locator("#receipt-message")).toHaveText(message);
+  expect(sent).toContain("Projekt: Badrum, Golv");
 });
 
 test("project image opens, navigates and returns to selected slide", async ({page}) => {
