@@ -3,15 +3,20 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, MagnifyingGlass, X } from "@phosphor-icons/react";
+import type { Area } from "@/data/areas";
 
 function searchable(value: string) {
   return value.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 }
 
-export function AreaDirectory({ places }: { places: { name: string; slug: string }[] }) {
+export function AreaDirectory({ places }: { places: Pick<Area, "name" | "slug" | "parts">[] }) {
   const [query, setQuery] = useState("");
   const term = searchable(query);
-  const matches = places.filter(({ name }) => searchable(name).includes(term));
+  const matches = places.flatMap(({ name, slug, parts = [] }) => {
+    if (searchable(name).includes(term)) return { name, slug, part: undefined };
+    const part = parts.find((item) => searchable(item).includes(term));
+    return part ? { name, slug, part } : [];
+  });
   return (
     <section className="site-width pt-3 pb-12 md:pb-18 xl:pb-22">
       <div className="mb-7 flex flex-wrap items-center justify-between gap-5">
@@ -25,10 +30,11 @@ export function AreaDirectory({ places }: { places: { name: string; slug: string
       </div>
       <p className="sr-only" role="status">{matches.length} {matches.length === 1 ? "område" : "områden"}</p>
       <ul className="grid gap-x-4 min-[360px]:grid-cols-2 sm:gap-x-9 sm:grid-cols-2 lg:grid-cols-3">
-        {matches.map(({ name, slug }) => (
+        {matches.map(({ name, slug, part }) => (
           <li key={slug}>
             <Link href={`/omraden/${slug}`} className="group flex items-center justify-between border-t border-stone-300 py-4 font-display text-base wrap-anywhere sm:py-5 sm:text-xl font-semibold tracking-tight hover:text-[#886039]">
-              {name}<ArrowUpRight size={20} className="transition-transform motion-safe:group-hover:translate-x-1" />
+              <span>{name}{part && <span className="block font-sans text-sm font-normal tracking-normal text-stone-600">{part}</span>}</span>
+              <ArrowUpRight size={20} className="transition-transform motion-safe:group-hover:translate-x-1" />
             </Link>
           </li>
         ))}

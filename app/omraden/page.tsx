@@ -13,7 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function OmradenPage() {
-  const places = areas.map(({ slug, name }) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name, "sv"));
+  const places = areas.map(({ slug, name, parts }) => ({ slug, name, parts })).sort((a, b) => a.name.localeCompare(b.name, "sv"));
   return (
     <main>
       <PageHeader
