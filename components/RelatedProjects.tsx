@@ -45,7 +45,7 @@ export function ProjectGrid({ projects, avoidImage, listing = false }: {
               </span>
             </div>
           </ViewTransition>
-          <p className="mt-4 text-sm text-stone-600">{project.location} · {project.year}</p>
+          <p className="mt-4 text-sm text-stone-600">{project.location} <span className="ml-2 inline-block">{project.year}</span></p>
           <Heading className="mt-1 font-display text-[1.4rem] leading-tight font-bold tracking-tight name-link [overflow-wrap:anywhere]">
             {project.title}
           </Heading>

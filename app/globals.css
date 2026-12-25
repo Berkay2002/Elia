@@ -191,9 +191,6 @@ img {
     @apply underline decoration-current/35 decoration-1 underline-offset-[0.2em] transition-colors hover:decoration-current group-hover:decoration-current;
   }
   .action-link svg, .text-link svg { @apply size-5 shrink-0; }
-  .filter-button {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-stone-300 px-4 text-sm font-medium transition-[scale] duration-150 ease-(--ease-press) press hover:border-stone-700 aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white;
-  }
 }
 
 /* A pressed button shrinks. The invisible edge keeps its full size clickable. */

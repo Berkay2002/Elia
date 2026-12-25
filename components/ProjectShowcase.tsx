@@ -41,7 +41,7 @@ export function ProjectShowcase() {
                     />
                   </div>
                 </ViewTransition>
-                <p className="mt-3 text-sm text-ink-muted max-[360px]:text-xs sm:mt-4">{project.location} · {project.year}</p>
+                <p className="mt-3 text-sm text-ink-muted max-[360px]:text-xs sm:mt-4">{project.location} <span className="ml-2 inline-block">{project.year}</span></p>
                 <h3 className={`mt-1 font-display leading-tight font-bold tracking-tight name-link [overflow-wrap:anywhere] ${lead ? "text-[1.4rem]" : "text-[1.0625rem] sm:text-[1.4rem]"}`}>
                   {project.title}
                 </h3>
