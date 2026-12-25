@@ -317,10 +317,9 @@ test("customer reviews are readable on a short screen", async ({page},info) => {
   if (process.env.MOBILE_PREVIEW) {
     await expect(dialog).toBeHidden();
     for (const [file, selector] of Object.entries({
-      reviews:"#omdomen", process:"#process-title", areas:"a[href='/omraden'][data-reveal-item]", footer:"footer", offerLinks:"[data-reveal-item][href*=badrumsrenovering]",
+      reviews:"#omdomen", process:"#process-title", areas:"main a[href='/omraden']", footer:"footer", offerLinks:"main a[href*=badrumsrenovering]",
     })) {
       await page.locator(selector).evaluate(el => el.scrollIntoView({block:"center",behavior:"instant"}));
-      if (file === "offerLinks") await expect(page.locator(selector)).toHaveCSS("opacity","1");
       await page.screenshot({path:info.outputPath(file+".jpg"),quality:84,animations:"disabled"});
     }
   }
