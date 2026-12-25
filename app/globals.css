@@ -127,12 +127,6 @@ img {
     color: inherit;
     text-decoration: none;
   }
-  .maplibregl-popup-content {
-    @apply bg-transparent! shadow-none! p-0! rounded-none!;
-  }
-  .maplibregl-popup-tip {
-    @apply hidden!;
-  }
 }
 
 @media (min-width: 64rem) {
