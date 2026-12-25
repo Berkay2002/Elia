@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Check } from "@phosphor-icons/react/ssr";
+import { ArrowDown, ArrowUpRight, Check } from "@phosphor-icons/react/ssr";
 import { AreaLinks } from "@/components/AreaLinks";
 import { AudienceGuide } from "@/components/AudienceGuide";
 import { CtaBand } from "@/components/CtaBand";
@@ -26,6 +26,7 @@ type Props = {
 
 export function ServiceDetail({ service, title, scope, planning, faqHeading, projectsHeading }: Props) {
   const projects = getProjectsByService(service.slug);
+  const photos = [{ src: service.image, alt: service.imageAlt }, ...(service.gallery ?? [])];
   return (
     <main>
       <JsonLd data={buildServiceJsonLd(service)} />
@@ -37,10 +38,7 @@ export function ServiceDetail({ service, title, scope, planning, faqHeading, pro
         ]}
         title={title}
         lead={service.summary}
-        visual={
-          <ImageCarousel label={service.title}
-            images={[{ src: service.image, alt: service.imageAlt }, ...(service.gallery ?? [])]} />
-        }
+        visual={<ImageCarousel images={photos} label={service.title} />}
       >
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 sm:mt-7 sm:gap-x-6">
           <QuoteLink className="action-link max-sm:px-4">
@@ -48,7 +46,7 @@ export function ServiceDetail({ service, title, scope, planning, faqHeading, pro
             <span className="hidden sm:inline">Begär kostnadsfri offert</span>
             <ArrowUpRight />
           </QuoteLink>
-          <Link className="text-link max-sm:text-sm" href={projects.length ? "#projekt" : "/projekt"}>Se projekt <ArrowUpRight /></Link>
+          <Link className="text-link max-sm:text-sm" href={projects.length ? "#projekt" : "/projekt"}>Se projekt {projects.length ? <ArrowDown /> : <ArrowUpRight />}</Link>
         </div>
       </PageHeader>
 

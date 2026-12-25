@@ -26,9 +26,9 @@ const stories = [
     label: "Vinden",
     title: "Plats för förvaring under snedtaket",
     src: "/images/projects/vind-till-sovrum-lidingo/02.jpg",
-    alt: "Trästomme och takfönster under ombyggnaden av en vind på Lidingö",
+    alt: "Byråstommar inbyggda under takfönstren på en vind på Lidingö",
     slug: "vind-till-sovrum-lidingo",
-    text: "När vinden på Lidingö skulle bli sovrum behövde kunden fortfarande plats för förvaring. Vi byggde därför byråer på plats under snedtaket. Här syns stommen innan byråerna kom på plats.",
+    text: "När vinden på Lidingö skulle bli sovrum behövdes också förvaring. Vi byggde byråer på plats under snedtaket. På bilden står stommarna klara, men lådorna saknas än.",
   },
 ];
 
@@ -55,16 +55,18 @@ export function CraftStories() {
             ))}
           </div>
         </div>
-        <div className="relative aspect-[5/4] overflow-hidden rounded-xl bg-black/15 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-          <Image key={story.src} src={story.src} alt={story.alt} fill sizes="(min-width:1024px) 48vw, 90vw" className="object-cover" />
-          <span className="absolute right-4 bottom-4 rounded-md bg-black/65 px-3 py-1.5 font-mono text-xs">
-            0{active + 1} / 0{stories.length}
-          </span>
+        <div className="relative aspect-[5/4] bg-black/15 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+          {stories.map(({ src, alt }, index) => (
+            <Image key={src} src={src} alt={alt} aria-hidden={index !== active} fill sizes="(min-width:1024px) 48vw, 90vw"
+              className={`object-cover transition-opacity duration-300 ease-out motion-reduce:transition-none ${index === active ? "" : "opacity-0"}`} />
+          ))}
         </div>
         <div className="lg:col-start-2 lg:self-start">
           <div aria-live="polite" aria-atomic="true">
-            <h3 className="font-display text-2xl leading-tight font-bold tracking-tight sm:text-3xl">{story.title}</h3>
-            <p className="mt-4 max-w-lg leading-relaxed text-pretty text-white/85 sm:text-lg">{story.text}</p>
+            <div key={active} className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
+              <h3 className="font-display text-2xl leading-tight font-bold tracking-tight sm:text-3xl">{story.title}</h3>
+              <p className="mt-4 max-w-lg leading-relaxed text-pretty text-white/85 sm:text-lg">{story.text}</p>
+            </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-x-7">
             <Link href={`/projekt/${story.slug}`} className="text-link">Se projektet <ArrowUpRight /></Link>

@@ -8,7 +8,7 @@ export const about = {
       "Vi vill förtjäna ditt förtroende genom hela bygget. Du vet vem du kan ringa och vi håller dig uppdaterad. Behöver vi ändra något går vi igenom hur det påverkar priset och tidsplanen. Först när vi är överens gör vi ändringen.",
     ],
     photo: "/images/projects/tillbyggnad-ingaro/02.jpg",
-    href: "/projekt/tillbyggnad-ingaro",
+    project: "tillbyggnad-ingaro",
   },
   closing: "Berätta vad du vill förändra och var. Det går bra att höra av dig redan på idéstadiet, även om du saknar mått och ritningar.",
 };
