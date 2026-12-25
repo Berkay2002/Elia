@@ -19,6 +19,11 @@ export type Area = {
   faqs: Array<{ question: string; answer: string; link?: { label: string; href: string } }>;
 };
 
+const haningeAdvice = {
+  label: "Haninge kommun: råd för hus från olika tider (pdf)",
+  href: "https://www.haninge.se/contentassets/44e92cc3b6374ed186a0e26c7b1c1509/haninges-karaktarsmiljoer.pdf",
+};
+
 // Local examples describe possible jobs. Only refer to completed work from the portfolio.
 export const areas: Area[] = [
   {
@@ -133,9 +138,10 @@ export const areas: Area[] = [
       "Vid en tillbyggnad börjar vi med övergången mellan huset och den nya delen. Var ska öppningen sitta? Hur ska golven mötas? De svaren hjälper oss att planera arbetet innan vi börjar bygga.",
     faqs: [
       {
-        question: "Kan ni ta hand om hela tillbyggnaden?",
+        question: "Var på tomten passar en tillbyggnad bäst?",
         answer:
-          "Ja. Vi går igenom ritningarna, planerar arbetet och samordnar hantverkarna. På byggmötena stämmer vi av hur långt vi har kommit.",
+          "Haninge kommun råder till att inte bygga till mot gatan när huset är från 1940- till 1980-talet. Ett uterum eller ett extra rum får ofta plats åt trädgården i stället. Vi tittar på tomten och huset tillsammans med dig vid besöket.",
+        link: haningeAdvice,
       },
       {
         question: "Vem söker bygglov i Västerhaninge?",
@@ -149,7 +155,7 @@ export const areas: Area[] = [
     name: "Jordbro",
     title: "Byggföretag i Jordbro | Renovering av lägenhet och radhus",
     intro:
-      "I Jordbro renoverar vi lägenheter och radhus åt boende, föreningar och fastighetsägare. Vi tar ett enskilt rum eller hela ombyggnaden.",
+      "I Jordbro renoverar vi lägenheter, radhus och kedjehus åt boende, föreningar och fastighetsägare. Vi tar ett enskilt rum eller hela ombyggnaden.",
     highlights: [
       "Badrum och våtrum",
       "Köksrenovering i lägenheter och radhus",
@@ -157,7 +163,7 @@ export const areas: Area[] = [
     ],
     projects: ["lagenhetsrenovering-sickla", "parkett-och-golvsockling", "aterstallning-fuktskada"],
     context:
-      "Om kök och badrum ska renoveras samtidigt behöver vi veta när bostaden ska användas. Vi planerar i vilken ordning rummen ska bli klara och går igenom när vatten och el behöver stängas av.",
+      "Radhusen och kedjehusen i norra Jordbro är från 1980-talet. Ska både kök och badrum renoveras i ett sådant hus behöver vi veta om ni bor kvar under tiden. Vi planerar i vilken ordning rummen blir klara och när vatten och el behöver stängas av.",
     faqs: [
       {
         question: "Kan ni renovera badrummet i min lägenhet?",
@@ -167,7 +173,7 @@ export const areas: Area[] = [
       {
         question: "Vad behöver jag ordna om jag hyr bostaden?",
         answer:
-          "Stäm av dina planer med fastighetsägaren. Du ansvarar för att ha de godkännanden som behövs innan vi börjar.",
+          "De flesta lägenheter i centrala Jordbro är hyresrätter. Hyr du behöver du fastighetsägarens godkännande innan vi börjar. Fråga också vem som betalar, och om du måste återställa bostaden när du flyttar.",
       },
     ],
   },
@@ -184,12 +190,13 @@ export const areas: Area[] = [
     ],
     projects: ["lagenhetsrenovering-sickla", "nytt-golv", "golvlaggning-tragolv"],
     context:
-      "I ett mindre kök kan en flyttad skåprad ge mer arbetsyta utan att väggarna behöver flyttas. Vi tittar på hur dörrar och lådor öppnas och var det behövs fri passage när flera använder köket.",
+      "Bostäderna i Brandbergen byggdes till stor del mellan 1969 och 1976. Är köket kvar från den tiden kan en flyttad skåprad ge mer arbetsyta utan att väggarna behöver rivas. Vi tittar på hur dörrar och lådor öppnas och var ni behöver kunna gå förbi varandra.",
     faqs: [
       {
-        question: "Hur länge behöver jag vara utan badrum?",
+        question: "Kan det finnas asbest i lägenheten?",
         answer:
-          "Det beror på vad som ska rivas och vilka installationer som ska flyttas. Vi går igenom tidsplanen med dig innan arbetet börjar.",
+          "Ja, det är möjligt. Om huset byggdes eller renoverades mellan 1940 och 1980 kan det finnas asbest i till exempel kakelfix, fog och lim under mattor. Fråga föreningen eller fastighetsägaren vad de vet om huset. Bara ett prov ger säkert svar, och det ska tas innan något rivs.",
+        link: { label: "Boverket: asbest i byggnader", href: "https://www.boverket.se/sv/byggande/forebygg-fel-brister-skador/risker-byggande/asbest/" },
       },
       {
         question: "Kan ni hjälpa mig att välja material?",
@@ -211,7 +218,7 @@ export const areas: Area[] = [
     ],
     projects: ["tillbyggnad-ingaro", "takrenovering-lidingo", "altan-arbete"],
     context:
-      "Om du vill bygga både ett uterum och en altan är det bra att planera dem tillsammans. Då kan vi anpassa trappan, golvhöjden och dörröppningen efter hur du vill röra dig mellan huset och trädgården.",
+      "I Tungelsta finns villor från 1910- till 1940-talet, ofta med träpanel, spröjsade fönster och tegeltak. Ska ett sådant hus byggas till tittar vi först på takets lutning, panelen och golvhöjden, så att den nya delen passar ihop med huset.",
     faqs: [
       {
         question: "Kan ni samordna ett nybygge i Tungelsta?",
@@ -219,9 +226,10 @@ export const areas: Area[] = [
           "Ja, vi tar oss an nybyggen och tillbyggnader som totalentreprenör. Du ordnar eventuellt bygglov. Vi håller byggmöten och följer upp arbetet med besiktningar.",
       },
       {
-        question: "Behöver jag färdiga ritningar för att höra av mig?",
+        question: "Vad ska jag tänka på om jag bygger till ett äldre hus?",
         answer:
-          "Nej. För ett första samtal räcker det att beskriva tomten, ungefär hur stort du vill bygga och vad du vill använda ytan till.",
+          "Haninge kommun råder till att tillbyggnaden är mindre än huset och följer dess stil. Kommunen vill också helst slippa garage vid gatan och plank som stänger av tomten. Fråga bygglovsavdelningen tidigt om vad som gäller för ditt hus.",
+        link: haningeAdvice,
       },
     ],
   },
