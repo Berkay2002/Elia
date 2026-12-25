@@ -13,7 +13,6 @@ export const company = {
     locality: "Stockholm",
     country: "SE",
   },
-  serviceAreas: ["Vega", "Haninge", "Stockholm söderort", "södra Stockholm", "Stockholms län"],
   instagram: "https://www.instagram.com/eabyggdetalj/",
   certificationUrl: "https://www.kvalitetspartner.se/certifierad/ea-bygg-detalj/",
   assets: {
