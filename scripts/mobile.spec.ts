@@ -154,11 +154,48 @@ test("mobile menu to company quote, validation, photos, retry and receipt", asyn
   const mail = await form.getByRole("link", {name:"Mejla förfrågan"}).getAttribute("href");
   expect(decodeURIComponent(mail!)).toContain(message);
   await expect(page.locator("#message")).toHaveValue(message);
+  await page.getByRole("button", {name:"Öppna meny"}).tap();
+  await page.getByRole("dialog").getByRole("link", {name:"Projekt"}).tap();
+  await expect(page).toHaveURL("/projekt");
+  await page.getByRole("link", {name:"Offert"}).first().tap();
+  await expect(page.locator("#message")).toHaveValue(message);
+  await expect(form.getByRole("button", {name:"BRF"})).toHaveAttribute("aria-pressed","true");
   await submit.tap();
   await expect(page.locator("#receipt-title")).toBeVisible();
   await expect(page.locator("#receipt-message")).toHaveText(message);
   await page.getByRole("button", {name:"Ny förfrågan"}).tap();
   await expect(page.locator("#message")).toHaveValue("");
+});
+
+test("a started quote keeps the visitor's own choices, not those of links they only looked at", async ({page}) => {
+  const form = page.locator("form#offert");
+  const chosen = () => form.getByRole("checkbox", {checked:true});
+  await page.goto("/tjanster?kund=brf", {waitUntil:"networkidle"});
+  await page.getByRole("link", {name:"Offert för er BRF"}).tap();
+  await expect(form.getByRole("button", {name:"BRF"})).toHaveAttribute("aria-pressed","true");
+  await page.goBack();
+  await page.locator('a[href="/tjanster/koksrenovering?kund=brf"]').first().tap();
+  await page.locator('main a[href="/kontakt?tjanst=koksrenovering&kund=brf"]').first().tap();
+  await expect(form.getByRole("checkbox", {name:"Kök"})).toBeChecked();
+  await page.goBack();
+  await expect(page).toHaveURL("/tjanster/koksrenovering?kund=brf");
+  await page.goBack();
+  await page.getByRole("navigation", {name:"Välj kundtyp"}).getByText("Privatperson").tap();
+  await page.getByRole("link", {name:"Begär kostnadsfri offert"}).first().tap();
+  await expect(form.getByRole("button", {name:"Privatperson"})).toHaveAttribute("aria-pressed","true");
+  await expect(chosen()).toHaveCount(0);
+
+  await page.goto("/tjanster/koksrenovering?kund=brf", {waitUntil:"networkidle"});
+  await page.locator('main a[href="/kontakt?tjanst=koksrenovering&kund=brf"]').first().tap();
+  await form.getByText("Kök", {exact:true}).tap();
+  await form.getByText("Golv", {exact:true}).tap();
+  await form.getByRole("button", {name:"Företag"}).tap();
+  await page.getByRole("link", {name:"EA Bygg & Detalj startsida"}).tap();
+  await expect(page).toHaveURL("/");
+  await page.goBack();
+  await expect(form.getByRole("button", {name:"Företag"})).toHaveAttribute("aria-pressed","true");
+  await expect(chosen()).toHaveCount(1);
+  await expect(form.getByRole("checkbox", {name:"Golv"})).toBeChecked();
 });
 
 async function holdScripts(page: Page) {

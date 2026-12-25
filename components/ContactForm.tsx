@@ -35,6 +35,18 @@ const emptyForm = { name: "", email: "", phone: "", message: "", website: "" };
 const fieldStyle = "scroll-mt-32 rounded-lg border-stone-300 bg-white px-3.5 text-base placeholder:text-stone-500 focus-visible:border-ink focus-visible:ring-ink/10 md:text-base";
 const panelStyle = "min-w-0 scroll-mt-[calc(var(--header-height)+1rem)] lg:col-start-1 lg:row-start-2";
 
+type Draft = {
+  audience: ReturnType<typeof getAudience>;
+  selected: string[];
+  links: string[];
+  form: typeof emptyForm;
+  photos: Blob[];
+  attempt: { id: string; content: string; photos: Blob[] } | null;
+};
+
+// What the visitor has filled in, kept while they look at other pages. It is gone when the tab closes or reloads.
+let draft: Draft | null = null;
+
 type OnSent = (receipt: SubmittedQuote) => void;
 
 export function ContactForm({ header, aside }: { header: React.ReactNode; aside: React.ReactNode }) {
@@ -57,8 +69,9 @@ export function ContactForm({ header, aside }: { header: React.ReactNode; aside:
 }
 
 // Reads the address on its own, so that the prerendered form is never replaced while someone is typing in it.
-function LinkedChoices({ setSelected, setAudience }: {
+function LinkedChoices({ setSelected, setAudience, setLinks }: {
   setSelected: React.Dispatch<React.SetStateAction<string[]>>;
+  setLinks: React.Dispatch<React.SetStateAction<string[]>>;
   setAudience: (audience: ReturnType<typeof getAudience>) => void;
 }) {
   const params = useSearchParams();
@@ -66,22 +79,28 @@ function LinkedChoices({ setSelected, setAudience }: {
   const customer = params.get("kund");
 
   useLayoutEffect(() => {
+    const link = `${service} ${customer}`;
+    // Going back in the browser must not undo what the visitor has changed since.
+    if (draft?.links.includes(link)) return;
+    setLinks((prev) => [...prev, link]);
     if (service) setSelected((prev) => [...new Set([...prev, service])]);
     if (customer) setAudience(getAudience(customer));
-  }, [service, customer, setSelected, setAudience]);
+  }, [service, customer, setSelected, setAudience, setLinks]);
 
   return null;
 }
 
 function EnquiryForm({ onSent }: { onSent: OnSent }) {
-  const [audience, setAudience] = useState(() => getAudience(null));
-  const [selected, setSelected] = useState<string[]>([]);
-  const [form, setForm] = useState(emptyForm);
-  const [photos, setPhotos] = useState<Blob[]>([]);
+  const [audience, setAudience] = useState(() => draft?.audience ?? getAudience(null));
+  const [selected, setSelected] = useState(() => draft?.selected ?? []);
+  const [links, setLinks] = useState(() => draft?.links ?? []);
+  const [form, setForm] = useState(() => draft?.form ?? emptyForm);
+  const [photos, setPhotos] = useState(() => draft?.photos ?? []);
   const [preparing, setPreparing] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "error" | "offline" | "photoError">("idle");
   const [showErrors, setShowErrors] = useState(false);
-  const submissionId = useRef("");
+  const touched = useRef(draft !== null);
+  const attempt = useRef(draft?.attempt ?? null);
   const inFlight = useRef(false);
   const formElement = useRef<HTMLFormElement>(null);
   const failure = useRef<HTMLDivElement>(null);
@@ -108,15 +127,19 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
       return next;
     });
     if (services.length) setSelected((prev) => [...new Set([...prev, ...services])]);
+    if (services.length || Object.keys(emptyForm).some((name) => early.get(name))) touched.current = true;
   }, []);
+
+  useEffect(() => {
+    if (touched.current) draft = { audience, selected, links, form, photos, attempt: attempt.current };
+  });
 
   useEffect(() => {
     if (status !== "idle" && status !== "sending") failure.current?.focus();
   }, [status]);
 
   function edited() {
-    // Retries of the same request keep their idempotency key.
-    submissionId.current = "";
+    touched.current = true;
     if (status !== "idle") setStatus("idle");
   }
 
@@ -146,9 +169,14 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
 
     inFlight.current = true;
     setStatus("sending");
-    submissionId.current ||= crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     try {
-      const fields = { ...form, message: prefix + form.message.trim(), submissionId: submissionId.current };
+      const content = JSON.stringify([prefix, form]);
+      // A retry of the same request keeps its idempotency key.
+      if (attempt.current?.content !== content || attempt.current.photos !== photos) {
+        const id = crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        attempt.current = { id, content, photos };
+      }
+      const fields = { ...form, message: prefix + form.message.trim(), submissionId: attempt.current.id };
       const body = new FormData();
       for (const [key, value] of Object.entries(fields)) body.append(key, value);
       photos.forEach((photo, i) => body.append("photos", photo, `bild-${i + 1}.jpg`));
@@ -167,6 +195,7 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
         return;
       }
 
+      draft = null;
       onSent({
         name: form.name.trim(),
         email: form.email.trim(),
@@ -196,7 +225,7 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
     // Send it the usual way instead, and keep the choices.
     <form ref={formElement} id="offert" action={() => formElement.current?.requestSubmit()}
       onReset={(event) => event.preventDefault()} onSubmit={handleSubmit} noValidate aria-busy={sending} className={panelStyle}>
-      <Suspense><LinkedChoices setSelected={setSelected} setAudience={setAudience} /></Suspense>
+      <Suspense><LinkedChoices setSelected={setSelected} setAudience={setAudience} setLinks={setLinks} /></Suspense>
       <noscript>
         <p className="mb-5 border-l-4 border-ink pl-4">
           Formuläret fungerar inte utan JavaScript. Mejla <a className="font-semibold underline underline-offset-4" href={company.emailHref}>{company.email}</a>{" "}
