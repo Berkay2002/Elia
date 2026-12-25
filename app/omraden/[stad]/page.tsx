@@ -18,7 +18,7 @@ import { buildAreaServiceJsonLd, buildPageMetadata } from "@/lib/seo";
 type Params = { stad: string };
 
 function areaPhrase(area: { slug: string; name: string }) {
-  return `${area.slug === "lidingo" ? "på" : "i"} ${area.name}`;
+  return `${["lidingo", "varmdo"].includes(area.slug) ? "på" : "i"} ${area.name}`;
 }
 
 export function generateStaticParams() {

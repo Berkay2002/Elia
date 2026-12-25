@@ -512,6 +512,68 @@ export const areas: Area[] = [
       },
     ],
   },
+  {
+    slug: "vaxholm",
+    name: "Vaxholm",
+    title: "Byggföretag i Vaxholm | Altan, staket och renovering",
+    intro:
+      "I Vaxholm har vi byggt altan, staket och grindar. Vi renoverar och bygger också till villor och fritidshus.",
+    highlights: [
+      "Altan och trädäck",
+      "Staket och grindar",
+      "Renovering och tillbyggnad",
+    ],
+    context:
+      "Längs ett hus i Vaxholm byggde vi en altan med ett vitt staket intill. Marken var ojämn, så vi anpassade stommen för att trädäcket skulle bli plant. Vi har också byggt ett spjälstaket med dubbla grindar vid en infart. Du ser bilder från båda längre ner.",
+    faqs: [
+      {
+        question: "Kan ni bygga altan och staket samtidigt?",
+        answer:
+          "Ja. Då planerar vi höjden på trädäcket och staketet tillsammans och bestämmer var trappor och grindar ska sitta innan vi börjar.",
+      },
+      {
+        question: "Vad behöver ni veta om tomten?",
+        answer:
+          "Skicka gärna bilder och berätta hur marken lutar. Beskriv också hur man tar sig fram till huset och var det går att lasta av virke. Det påverkar hur vi planerar arbetet.",
+      },
+      {
+        question: "Behöver jag bygglov för ett staket i Vaxholm?",
+        answer:
+          "Ett vanligt staket kräver inte bygglov. Ett plank är högre och tätare och kan göra det, beroende på höjd och placering. Fråga Vaxholms stad vad som gäller på din tomt. Behövs bygglov ordnar du det innan vi börjar.",
+      },
+    ],
+  },
+  {
+    slug: "varmdo",
+    name: "Värmdö",
+    title: "Byggföretag på Värmdö | Tillbyggnad, altan och renovering",
+    intro:
+      "På Värmdö bygger vi till och renoverar hus och fritidshus och bygger altaner. På Ingarö har vi varit med och byggt till ett hus, från grund och stomme till tak och fasad.",
+    highlights: [
+      "Tillbyggnad av hus och fritidshus",
+      "Altan, trappor och staket",
+      "Köks- och badrumsrenovering",
+    ],
+    context:
+      "Tillbyggnaden på Ingarö står på plintar intill det befintliga huset. Först kom golvbjälklaget på plats, sedan väggarna och taket. På bilderna längre ner ser du hur den nya delen möter den gamla fasaden. Den övergången behöver vara genomtänkt innan bygget börjar.",
+    faqs: [
+      {
+        question: "Var på Värmdö arbetar ni?",
+        answer:
+          "Vi tar uppdrag i hela kommunen, bland annat i Gustavsberg och på Ingarö.",
+      },
+      {
+        question: "Kan ni bygga till ett fritidshus?",
+        answer:
+          "Ja. Vi tittar på hur huset är grundlagt, vilken höjd golvet har och var den nya delen kan ansluta. Du ordnar bygglov om det behövs.",
+      },
+      {
+        question: "Vad ska jag skicka med i min förfrågan?",
+        answer:
+          "Bilder på huset från flera håll räcker långt, och gärna en ritning om du har en. Berätta också hur man tar sig till tomten och var det går att lasta av material.",
+      },
+    ],
+  },
 ];
 
 export function getArea(slug: string) {

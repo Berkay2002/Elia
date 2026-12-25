@@ -175,6 +175,7 @@ export const projects: Project[] = [
     title: "Staket i Vaxholm",
     category: "staket",
     location: "Vaxholm",
+    areaSlug: "vaxholm",
     serviceSlug: "altan-staket-uteplats",
     summary:
       "Vi byggde ett vitt trästaket med grindar vid infarten till en tomt i Vaxholm. På bilderna ser du hur grindarna ser ut från båda sidor.",
@@ -214,6 +215,7 @@ export const projects: Project[] = [
     title: "Altan och staket i Vaxholm",
     category: "altan",
     location: "Vaxholm",
+    areaSlug: "vaxholm",
     serviceSlug: "altan-staket-uteplats",
     summary:
       "På en tomt i Vaxholm byggde vi en altan med ett staket längs sidan. Vi anpassade stommen efter markens lutning och lät staketet följa trädäcket.",
@@ -253,6 +255,7 @@ export const projects: Project[] = [
     title: "Tillbyggnad på Ingarö",
     category: "tillbyggnad",
     location: "Ingarö, Värmdö",
+    areaSlug: "varmdo",
     serviceSlug: "totalentreprenad",
     summary:
       "På Ingarö byggde vi till ett hus tillsammans med Asbb AB. Bilderna visar hur trästommen växte fram intill den befintliga fasaden.",
