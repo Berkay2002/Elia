@@ -65,6 +65,8 @@
 ## Guider
 - [Bygglov för altan, plank och tillbyggnad](https://www.eabyggdetalj.se/guider/bygglov-altan-plank-tillbyggnad): Mått och avstånd för det som får byggas utan bygglov vid ett småhus, enligt Boverket.
 - [Renovera i bostadsrätt](https://www.eabyggdetalj.se/guider/renovera-bostadsratt): Vad styrelsen måste godkänna enligt bostadsrättslagen och vad som är bra att ha klart före byggstart.
+- [Ta bort en vägg](https://www.eabyggdetalj.se/guider/ta-bort-vagg): Hur man tar reda på om en vägg är bärande och när arbetet kräver anmälan eller styrelsens tillstånd.
+- [Inreda vinden](https://www.eabyggdetalj.se/guider/inreda-vind): Ståhöjd, takstolar, fukt, takfönster och anmälan, med ett vindsprojekt på Lidingö som exempel.
 
 ## Övrigt
 - [Om oss](https://www.eabyggdetalj.se/om-oss): Hur företaget tar vara på kundens önskemål och följer upp arbetet med byggmöten och besiktningar.

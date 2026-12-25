@@ -15,6 +15,7 @@ export type Service = {
 };
 
 const permitGuide = { label: "Bygglov för altan, plank och tillbyggnad", href: "/guider/bygglov-altan-plank-tillbyggnad" };
+const wallGuide = { label: "Ta bort en vägg", href: "/guider/ta-bort-vagg" };
 const cooperativeGuide = { label: "Renovera i bostadsrätt", href: "/guider/renovera-bostadsratt" };
 
 export const services: Service[] = [
@@ -44,7 +45,7 @@ export const services: Service[] = [
         question: "Kan ni ta bort en vägg?",
         answer:
           "Först behöver vi veta om väggen är bärande och om det finns el eller rör i den. Är den bärande krävs styrelsens tillstånd i en bostadsrätt, och arbetet kan behöva anmälas till kommunen.",
-        link: cooperativeGuide,
+        link: wallGuide,
       },
       {
         question: "Kan ni bygga om ett kontor medan vi arbetar där?",
