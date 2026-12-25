@@ -292,7 +292,7 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
                     <Icon className="size-5 shrink-0" />
                     {slug === "altan-staket-uteplats" ? <><span className="sm:hidden">Altan/staket</span><span className="hidden sm:inline">{label}</span></> : label}
                   </span>
-                  {checked && <Check weight="bold" className="absolute top-1 right-1 size-3 text-white" />}
+                  {checked && <Check weight="bold" className="absolute top-1 right-1 size-3 text-white forced-colors:text-[CanvasText]" />}
                 </label>
               );
             })}
