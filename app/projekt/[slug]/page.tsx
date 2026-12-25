@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { RelatedProjects } from "@/components/RelatedProjects";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MapPin } from "@phosphor-icons/react/ssr";
 import { StarRow } from "@/components/Testimonials";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CtaBand } from "@/components/CtaBand";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { getArea } from "@/data/areas";
 import { getProject, getProjectCategoryLabel, projects } from "@/data/projects";
@@ -71,12 +71,12 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           ]} />
           <div className="mt-2 grid grid-cols-1 gap-4 sm:mt-6 sm:gap-6 lg:mt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-x-[5vw] lg:gap-y-0">
             <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:self-end">
-              <p className="flex flex-wrap items-center gap-1.5 text-xs text-stone-700 sm:gap-2 sm:text-sm">
-                <MapPin size={18} />
+              <p className="flex flex-wrap items-center gap-x-4 text-sm text-stone-700">
                 {area ? <Link className="underline underline-offset-4" href={`/omraden/${area.slug}`}>{project.location}</Link> : project.location}
-                <span>·</span> {categoryLabel} <span>·</span> {project.year}
+                <span>{categoryLabel}</span>
+                <span>{project.year}</span>
               </p>
-              <h1 className="page-title mt-3 sm:mt-5 lg:text-[min(3.65vw,3.8rem)]">{project.title}</h1>
+              <h1 className="page-title mt-3 hyphens-none sm:mt-5 max-sm:text-[clamp(1.5rem,7.5vw,2.5rem)] lg:text-[min(3.2vw,3.4rem)]">{project.title}</h1>
             </div>
             <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center">
               <ProjectGallery images={project.gallery} alt={project.imageAlt} />
@@ -100,16 +100,17 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           {project.testimonial && (
             <figure className="mt-8 border-t border-stone-200 pt-8">
               <StarRow />
-              <blockquote className="mt-4 font-serif text-2xl text-ink">”{project.testimonial.quote}”</blockquote>
+              <blockquote className="mt-4 text-xl leading-relaxed text-ink sm:text-2xl">”{project.testimonial.quote}”</blockquote>
               <figcaption className="mt-4 text-sm">
                 {project.testimonial.author}
-                {project.testimonial.context && ` · ${project.testimonial.context}`}
+                {project.testimonial.context && `, ${project.testimonial.context}`}
               </figcaption>
             </figure>
           )}
         </div>
       </section>
       <RelatedProjects projects={siblings} heading="Fler projekt" />
+      <CtaBand title="Vill du göra något liknande?" service={project.serviceSlug} />
     </main>
   );
 }

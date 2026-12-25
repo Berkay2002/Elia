@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EnvelopeSimple, MapPin, Phone } from "@phosphor-icons/react/ssr";
+import { EnvelopeSimple, Phone } from "@phosphor-icons/react/ssr";
 import { PageHeader } from "@/components/PageHeader";
 import { ProjectPhoto } from "@/components/PhotoCredit";
 import { company } from "@/data/company";
@@ -51,7 +51,6 @@ export default function CarpenterJobPage() {
         lead="Vi söker dig som vill arbeta med allt från köksmontage och altanbyggen till ombyggnad av lägenheter och kontor. Du har kontakt med kunden och samarbetar med andra hantverkare."
         visual={<ProjectPhoto slug="tillbyggnad-ingaro" src="/images/projects/tillbyggnad-ingaro/05.jpg" alt="Trästomme med tak till en tillbyggnad på Ingarö" />}
       >
-        <p className="mt-5 flex items-center gap-2 text-sm"><MapPin size={18} />Storstockholm · Bygg och renovering</p>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
           <a className="action-link" href={applicationHref}><EnvelopeSimple />Ansök via mejl</a>
           <a className="text-link" href={company.phoneHref}><Phone />{company.phone}</a>
@@ -69,9 +68,9 @@ export default function CarpenterJobPage() {
             ))}
           </ul>
         </section>
-        <aside id="ansokan" className="scroll-mt-28 rounded-2xl bg-[#1d302d] p-7 text-white sm:p-10">
-          <h2 className="font-display text-3xl font-bold tracking-tight">Så söker du</h2>
-          <p className="mt-4 leading-relaxed">Mejla några rader om ett jobb du har gjort och vad du ansvarade för. Bifoga gärna ditt cv eller bilder på tidigare arbeten.</p>
+        <aside id="ansokan" className="scroll-mt-28 max-lg:border-t max-lg:border-stone-300 max-lg:pt-8">
+          <h2 className="section-title">Så söker du</h2>
+          <p className="lead mt-4">Mejla några rader om ett jobb du har gjort och vad du ansvarade för. Bifoga gärna ditt cv eller bilder på tidigare arbeten.</p>
           <a className="text-link mt-5" href={applicationHref}><EnvelopeSimple />{company.email}</a>
         </aside>
       </div>

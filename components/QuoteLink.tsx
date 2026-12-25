@@ -12,9 +12,10 @@ function AudienceLink({ href, ...props }: LinkProps & { href: string }) {
   return <Link {...props} href={forAudience(href, getAudience(params.get("kund")).key)} />;
 }
 
-export function QuoteLink(props: Omit<LinkProps, "href">) {
+/** Leads to the quote form, with the service of the page or the given one filled in. */
+export function QuoteLink({ service: given, ...props }: Omit<LinkProps, "href"> & { service?: string }) {
   const pathname = usePathname();
-  const service = pathname.match(/^\/tjanster\/([^/]+)$/)?.[1];
+  const service = given ?? pathname.match(/^\/tjanster\/([^/]+)$/)?.[1];
   if (pathname === "/kontakt") return <Link {...props} href="#offert" />;
 
   const href = service ? `/kontakt?tjanst=${service}` : "/kontakt";

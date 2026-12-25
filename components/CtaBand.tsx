@@ -2,7 +2,7 @@ import { QuoteLink } from "@/components/QuoteLink";
 import { Phone } from "@phosphor-icons/react/ssr";
 import { company } from "@/data/company";
 
-export function CtaBand({ title = "Ska vi prata om ditt projekt?" }: { title?: string }) {
+export function CtaBand({ title = "Ska vi prata om ditt projekt?", service }: { title?: string; service?: string }) {
   return (
     <section className="border-t border-stone-200">
       <div className="site-width flex flex-col gap-7 py-12 md:py-16 lg:flex-row lg:items-center lg:justify-between">
@@ -13,7 +13,7 @@ export function CtaBand({ title = "Ska vi prata om ditt projekt?" }: { title?: s
           </p>
         </div>
         <div className="flex shrink-0 flex-col items-center gap-3 sm:flex-row sm:gap-7">
-          <QuoteLink className="action-link w-full sm:w-auto">Begär offert</QuoteLink>
+          <QuoteLink service={service} className="action-link w-full sm:w-auto">Begär offert</QuoteLink>
           <a className="text-link" href={company.phoneHref}><Phone />{company.phone}</a>
         </div>
       </div>
