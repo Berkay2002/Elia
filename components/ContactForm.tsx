@@ -156,7 +156,8 @@ function EnquiryForm({ onSent }: { onSent: OnSent }) {
     const services = early.getAll("services").map(String);
     setForm((prev) => {
       const next = { ...prev };
-      for (const name of Object.keys(prev) as (keyof typeof prev)[]) next[name] = String(early.get(name) ?? "");
+      // The fields are locked, and have no value to read, while a request is being sent.
+      for (const name of Object.keys(prev) as (keyof typeof prev)[]) next[name] = String(early.get(name) ?? prev[name]);
       return next;
     });
     if (services.length) setSelected((prev) => [...new Set([...prev, ...services])]);

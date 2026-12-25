@@ -237,6 +237,8 @@ test("leaving while a quote is sent still ends with a receipt", async ({page}) =
   await expect(page.getByRole("button", {name:"Skickar"})).toBeDisabled();
   answer();
   await expect(page.locator("form#offert").getByRole("alert")).toBeFocused();
+  await expect(page.locator("#message")).toHaveValue("Vi vill byta golv i hallen i Nacka.");
+  await expect(page.locator("#name")).toHaveValue("Test Testsson");
   status = 200;
   await send();
   const answered = page.waitForResponse("**/api/contact");
