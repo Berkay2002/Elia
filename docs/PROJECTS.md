@@ -56,8 +56,8 @@ datafilen.
 - Inga långa tankstreck (em dash) i texter. Använd kommatecken eller punkt.
 - All text på svenska.
 - `areaSlug` måste finnas i `data/areas.ts` och `serviceSlugs` i
-  `data/services.ts`. `areaSlug` är valfri, men varje projekt måste ha minst
-  en tjänst i `serviceSlugs`.
+  `data/services.ts`. `areaSlug` är valfri. `serviceSlugs` måste finnas men
+  får vara tom, om ingen tjänst passar.
 - Kategori måste vara ett av värdena i `projectCategories`.
 
 ## Källmaterial

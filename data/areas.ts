@@ -20,7 +20,7 @@ export type Area = {
 };
 
 const haningeAdvice = {
-  label: "Haninge kommun: råd för hus från olika tider (pdf)",
+  label: "Haninge kommun: råd för äldre hus (pdf)",
   href: "https://www.haninge.se/contentassets/44e92cc3b6374ed186a0e26c7b1c1509/haninges-karaktarsmiljoer.pdf",
 };
 
