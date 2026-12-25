@@ -29,7 +29,7 @@ export default function GuidesPage() {
                 <Image src={guide.image.src} alt="" fill loading={index === 0 ? "eager" : "lazy"} sizes="(min-width: 640px) 40vw, 90vw" className="object-cover" />
               </div>
               <div>
-                <h2 className="section-title underline-offset-4 group-hover:underline">{guide.h1}</h2>
+                <h2 className="section-title underline decoration-stone-400 decoration-1 underline-offset-[0.2em] group-hover:decoration-ink">{guide.h1}</h2>
                 <p className="lead mt-3">{guide.lead}</p>
               </div>
             </Link>
