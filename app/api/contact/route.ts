@@ -9,8 +9,9 @@ import { readContactSubmission } from "@/lib/contact-submission";
 export const runtime = "nodejs";
 
 // Nobody has verified the address, so the form must not become a way to flood someone else's
-// inbox. The mail service sends each key only once, which gives one confirmation per address and
-// hour. The photo count is in the text, and the same key with another text would be an error.
+// inbox. The mail service sends each key only once, which gives one confirmation per hour for an
+// address and number of photos. The number is in the text, and the same key with another text
+// would be an error.
 function confirmationKey(email: string, photoCount: number) {
   const address = createHash("sha256").update(email).digest("hex");
   const hour = Math.floor(Date.now() / 3_600_000);

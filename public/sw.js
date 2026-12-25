@@ -1,111 +1,84 @@
-// EA Bygg & Detalj — service worker.
-// Bump CACHE_VERSION to invalidate old caches on deploy.
-const CACHE_VERSION = "ea-v1";
-const STATIC_CACHE = `${CACHE_VERSION}-static`;
-const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
+// EA Bygg & Detalj service worker: the site opens without a connection, with the pages already seen.
+// Raise VERSION when the caches below change meaning. The old ones are then deleted.
+const VERSION = "ea-v2";
+const SHELL = `${VERSION}-shell`;
+const PAGES = `${VERSION}-pages`;
+const FILES = `${VERSION}-files`;
 const OFFLINE_URL = "/offline";
-
-// App shell precached on install so the site opens offline.
-const PRECACHE_URLS = [
-  "/",
-  OFFLINE_URL,
-  "/manifest.webmanifest",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches
-      .open(STATIC_CACHE)
-      // addAll is atomic — keep it tolerant so one 404 can't block install.
-      .then((cache) => Promise.allSettled(PRECACHE_URLS.map((url) => cache.add(url))))
-      .then(() => self.skipWaiting()),
+    // One missing file must not stop the installation.
+    Promise.allSettled([savePage("/", PAGES), savePage(OFFLINE_URL, SHELL)]).then(() => self.skipWaiting()),
   );
 });
+
+// Saves a page together with its styles and fonts, so that it looks right without a connection.
+async function savePage(url, name) {
+  const response = await fetch(url, { cache: "no-cache" });
+  if (!response.ok) return;
+  const html = await response.clone().text();
+  const files = new Set(html.match(/\/_next\/static\/[^"'\\ ]+\.(?:css|woff2)/g));
+  await (await caches.open(name)).put(url, response);
+  await (await caches.open(SHELL)).addAll([...files]);
+}
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => !key.startsWith(CACHE_VERSION))
-            .map((key) => caches.delete(key)),
-        ),
-      )
+      .then((keys) => Promise.all(
+        keys.filter((key) => !key.startsWith(VERSION)).map((key) => caches.delete(key)),
+      ))
       .then(() => self.clients.claim()),
   );
 });
 
-// Allow the page to trigger an immediate activation after an update.
-self.addEventListener("message", (event) => {
-  if (event.data === "SKIP_WAITING") self.skipWaiting();
-});
-
 self.addEventListener("fetch", (event) => {
   const { request } = event;
-
-  // Only handle GET; never interfere with POST (forms) or cross-origin.
-  if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  // Page navigations — network first, fall back to cache, then offline page.
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy));
-          return response;
-        })
-        .catch(async () => {
-          const cached = await caches.match(request);
-          return cached || caches.match(OFFLINE_URL);
-        }),
-    );
-    return;
-  }
-
-  // Hashed build assets (immutable) — cache first.
-  if (url.pathname.startsWith("/_next/static/")) {
-    event.respondWith(cacheFirst(request));
-    return;
-  }
-
-  // Images & fonts — stale-while-revalidate.
-  if (
-    request.destination === "image" ||
-    request.destination === "font" ||
-    url.pathname.startsWith("/icons/") ||
-    url.pathname.startsWith("/images/")
-  ) {
-    event.respondWith(staleWhileRevalidate(request));
-    return;
+    event.respondWith(page(event));
+  } else if (url.pathname.startsWith("/_next/static/")) {
+    // The name changes with the content, so a saved copy is always right.
+    event.respondWith(caches.match(request).then((saved) => saved || fetchAndSave(event, FILES, 150)));
+  } else if (request.destination === "image" || request.destination === "font") {
+    event.respondWith(savedThenFresh(event));
   }
 });
 
-async function cacheFirst(request) {
-  const cached = await caches.match(request);
-  if (cached) return cached;
-  const response = await fetch(request);
-  if (response.ok) {
-    const cache = await caches.open(RUNTIME_CACHE);
-    cache.put(request, response.clone());
+// Network first, then the saved copy, then the offline page.
+async function page(event) {
+  try {
+    return await fetchAndSave(event, PAGES, 30);
+  } catch {
+    return (await caches.match(event.request)) || (await caches.match(OFFLINE_URL)) || Response.error();
   }
-  return response;
 }
 
-async function staleWhileRevalidate(request) {
-  const cache = await caches.open(RUNTIME_CACHE);
-  const cached = await cache.match(request);
-  const network = fetch(request)
-    .then((response) => {
-      if (response.ok) cache.put(request, response.clone());
-      return response;
-    })
-    .catch(() => cached);
-  return cached || network;
+// Shows the saved image at once and fetches a new one for the next visit.
+async function savedThenFresh(event) {
+  const saved = await caches.match(event.request);
+  const fresh = fetchAndSave(event, FILES, 150);
+  if (!saved) return fresh;
+  event.waitUntil(fresh.catch(() => {}));
+  return saved;
+}
+
+// Never saves an error page. The oldest copies go when there are more than `limit`, because every
+// new version of the site brings files with new names.
+async function fetchAndSave(event, name, limit) {
+  const response = await fetch(event.request);
+  if (response.ok) {
+    const copy = response.clone();
+    event.waitUntil((async () => {
+      const cache = await caches.open(name);
+      await cache.put(event.request, copy);
+      const keys = await cache.keys();
+      await Promise.all(keys.slice(0, -limit).map((key) => cache.delete(key)));
+    })().catch(() => {}));
+  }
+  return response;
 }

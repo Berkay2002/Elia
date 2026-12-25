@@ -27,7 +27,8 @@ for (const file of sourceFiles) {
       throw new Error(`Design preflight failed in ${file}: ${pattern}`);
     }
   }
-  if (text.includes("—")) {
+  // Customers may write as they like: this file holds their reviews word for word.
+  if (file !== "data/reviews.ts" && text.includes("—")) {
     throw new Error(`Em dash found in ${file}`);
   }
 }

@@ -8,7 +8,7 @@ const google = "https://www.googletagmanager.com https://*.google-analytics.com"
 // the ones it lists for Analytics without advertising.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' blob: data: ${google}`,
   `connect-src 'self' ${google} https://*.google.com`,
