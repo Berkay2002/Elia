@@ -62,7 +62,7 @@ export async function buildContactEmailPayload(
 ) {
   const { project, description } = projectDetails(request.message);
   const subject = project
-    ? `${project} – offertförfrågan från ${request.name}`
+    ? `${project}: offertförfrågan från ${request.name}`
     : `Ny offertförfrågan från ${request.name}`;
   const count = photos.length;
   const photoLabel = count === 1 ? "1 bifogad bild" : `${count} bifogade bilder`;
@@ -70,7 +70,7 @@ export async function buildContactEmailPayload(
     + "?subject=" + encodeURIComponent("Din offertförfrågan hos EA Bygg & Detalj");
   const tel = request.phone.replace(/[ ().-]/g, "");
   const phone = /^\+?\d{5,15}$/.test(tel)
-    ? `<a href="tel:${tel}" style="color:#343b3c;text-decoration:underline;">${escapeHtml(request.phone)}</a>`
+    ? `<a href="tel:${tel}" style="color:#171b1d;text-decoration:underline;">${escapeHtml(request.phone)}</a>`
     : escapeHtml(request.phone);
 
   const template = await (design ??= loadDesign());
@@ -78,8 +78,7 @@ export async function buildContactEmailPayload(
   if (count) attachments.push(await photoStrip(photos));
 
   const html = render(template.html, {
-    PREVIEW: escapeHtml([request.name, count ? photoLabel : "", description.slice(0, 110)].filter(Boolean).join(" · ")),
-    EYEBROW: project ? '<p style="margin:0 0 7px;font:700 12px/16px Arial,Helvetica,sans-serif;letter-spacing:1.55px;color:#846035;">NY OFFERTFÖRFRÅGAN</p>' : "",
+    PREVIEW: escapeHtml([request.name, count ? photoLabel : "", description.slice(0, 110)].filter(Boolean).join(", ")),
     TITLE: escapeHtml(project || "Ny offertförfrågan"),
     NAME: escapeHtml(request.name),
     EMAIL: escapeHtml(request.email),
@@ -87,9 +86,9 @@ export async function buildContactEmailPayload(
     PHONE: phone ? `<br>${phone}` : "",
     MESSAGE: escapeHtml(description).replaceAll("\n", "<br>"),
     PHOTOS: count ? `
-      <div style="margin-top:24px;padding-top:21px;border-top:1px solid #e6e3da;">
+      <div style="margin-bottom:28px;">
         <h2 style="margin:0 0 12px;font-size:17px;line-height:22px;letter-spacing:-0.4px;">${photoLabel}</h2>
-        <img src="cid:project-preview" alt="Förhandsvisning av kundens bilder" width="566" style="display:block;width:100%;height:auto;border-radius:8px;">
+        <img src="cid:project-preview" alt="Förhandsvisning av kundens bilder" width="600" style="display:block;width:100%;height:auto;">
       </div>` : "",
   });
 
@@ -100,7 +99,7 @@ export async function buildContactEmailPayload(
     replyTo: request.email,
     html,
     text: render(template.text, {
-      SUBJECT: project ? `Ny offertförfrågan · ${project}` : "Ny offertförfrågan",
+      SUBJECT: project ? `Ny offertförfrågan: ${project}` : "Ny offertförfrågan",
       NAME: request.name,
       EMAIL: request.email,
       PHONE: request.phone ? "\n" + request.phone : "",
