@@ -9,7 +9,7 @@
 - Namn: EA Bygg & Detalj AB
 - Org.nr: 559542-1792
 - Ort: Stockholm, Sverige
-- Områden: Vega, Haninge, Stockholms söderort, Västerhaninge, Jordbro, Brandbergen, Tungelsta, Tyresö, Huddinge, Nacka, Farsta, Botkyrka, Nynäshamn, Solna, Sundbyberg, Täby, Sollentuna, Lidingö, Järfälla
+- Områden: Vega, Haninge, Stockholms söderort, Västerhaninge, Jordbro, Brandbergen, Tungelsta, Tyresö, Huddinge, Nacka, Farsta, Botkyrka, Nynäshamn, Solna, Sundbyberg, Täby, Sollentuna, Lidingö, Järfälla, Vaxholm, Värmdö
 - Telefon: 073 425 25 75
 - E-post: info@eabyggdetalj.se
 - Adress: Storgatan 60, 115 23 Stockholm
@@ -45,6 +45,8 @@
 - [Sollentuna](https://www.eabyggdetalj.se/omraden/sollentuna)
 - [Lidingö](https://www.eabyggdetalj.se/omraden/lidingo)
 - [Järfälla](https://www.eabyggdetalj.se/omraden/jarfalla)
+- [Vaxholm](https://www.eabyggdetalj.se/omraden/vaxholm)
+- [Värmdö](https://www.eabyggdetalj.se/omraden/varmdo)
 
 ## Projekt
 - [Alla projekt](https://www.eabyggdetalj.se/projekt): Genomförda projekt med bilder från golv, altan, staket, tak, tillbyggnad och renovering.

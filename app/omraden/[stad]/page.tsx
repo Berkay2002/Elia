@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { RelatedProjects } from "@/components/RelatedProjects";
 import { areas, getArea } from "@/data/areas";
-import { getProjectsByArea } from "@/data/projects";
+import { getProject, getProjectsByArea } from "@/data/projects";
 import { company } from "@/data/company";
 import { services } from "@/data/services";
 import { buildAreaServiceJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -18,7 +18,7 @@ import { buildAreaServiceJsonLd, buildPageMetadata } from "@/lib/seo";
 type Params = { stad: string };
 
 function areaPhrase(area: { slug: string; name: string }) {
-  return `${area.slug === "lidingo" ? "på" : "i"} ${area.name}`;
+  return `${["lidingo", "varmdo"].includes(area.slug) ? "på" : "i"} ${area.name}`;
 }
 
 export function generateStaticParams() {
@@ -52,6 +52,11 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
   const { stad } = await params;
   const area = getArea(stad);
   if (!area) notFound();
+  const local = getProjectsByArea(area.slug);
+  const projects = [...local, ...(area.projects ?? []).map((slug) => getProject(slug)!)];
+  const projectsHeading = local.length === 0 ? "Några av våra projekt"
+    : local.length === projects.length ? `Projekt vi genomfört ${areaPhrase(area)}`
+    : `Projekt ${areaPhrase(area)} och i närheten`;
 
   return (
     <main>
@@ -108,7 +113,7 @@ export default async function AreaPage({ params }: { params: Promise<Params> }) 
           ))}
         </div>
       </section>
-      <RelatedProjects projects={getProjectsByArea(area.slug)} heading={`Projekt vi genomfört ${areaPhrase(area)}`} avoidImage={services[0].image} />
+      <RelatedProjects projects={projects} heading={projectsHeading} avoidImage={services[0].image} />
       <Faq items={area.faqs} heading={`Frågor om renovering ${areaPhrase(area)}`} />
       <AreaLinks heading="Fler områden där vi bygger" exclude={area.slug} />
       <CtaBand title={`Planerar du ett projekt ${areaPhrase(area)}?`} />

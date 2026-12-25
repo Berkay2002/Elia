@@ -2,19 +2,12 @@
 
 import { useEffect } from "react";
 
-// Registers the service worker after load and reloads once when a new
-// version takes control, so visitors always get fresh content on next visit.
+// Registers the service worker after load. Pages are fetched from the network first, so a new
+// version needs no reload, which would empty a form that someone is filling in.
 export function ServiceWorkerRegister() {
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
     if (process.env.NODE_ENV !== "production") return;
-
-    let refreshing = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (refreshing) return;
-      refreshing = true;
-      window.location.reload();
-    });
 
     const register = async () => {
       try {
@@ -39,7 +32,8 @@ export function ServiceWorkerRegister() {
       }
     };
 
-    window.addEventListener("load", register);
+    if (document.readyState === "complete") void register();
+    else window.addEventListener("load", register);
     return () => window.removeEventListener("load", register);
   }, []);
 

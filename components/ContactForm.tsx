@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   ArrowRight, Bathtub, Check, SealCheck, CookingPot, GridFour,
@@ -53,33 +53,40 @@ export function ContactForm({ children }: { children: React.ReactNode }) {
   return (
     <>
       {children}
-      <Suspense fallback={<EnquiryForm onSent={setReceipt} />}>
-        <ServiceEnquiry onSent={setReceipt} />
-      </Suspense>
+      <EnquiryForm onSent={setReceipt} />
     </>
   );
 }
 
-function ServiceEnquiry({ onSent }: { onSent: OnSent }) {
+// Reads the address on its own, so that the prerendered form is never replaced while someone is typing in it.
+function LinkedChoices({ setSelected, setAudience }: {
+  setSelected: React.Dispatch<React.SetStateAction<string[]>>;
+  setAudience: (audience: ReturnType<typeof getAudience>) => void;
+}) {
   const params = useSearchParams();
-  const service = categories.find(({ slug }) => slug === params.get("tjanst"));
-  return <EnquiryForm key={service?.slug} initialService={service?.slug} audienceKey={params.get("kund")} onSent={onSent} />;
+  const service = categories.find(({ slug }) => slug === params.get("tjanst"))?.slug;
+  const customer = params.get("kund");
+
+  useLayoutEffect(() => {
+    if (service) setSelected((prev) => [...new Set([...prev, service])]);
+    if (customer) setAudience(getAudience(customer));
+  }, [service, customer, setSelected, setAudience]);
+
+  return null;
 }
 
-function EnquiryForm({ initialService, audienceKey, onSent }: {
-  initialService?: string;
-  audienceKey?: string | null;
-  onSent: OnSent;
-}) {
-  const [audience, setAudience] = useState(() => getAudience(audienceKey));
+function EnquiryForm({ onSent }: { onSent: OnSent }) {
+  const [audience, setAudience] = useState(() => getAudience(null));
   const AudienceIcon = audienceIcons[audience.key];
-  const [selected, setSelected] = useState(initialService ? [initialService] : []);
+  const [selected, setSelected] = useState<string[]>([]);
   const [form, setForm] = useState(emptyForm);
   const [photos, setPhotos] = useState<Blob[]>([]);
   const [preparing, setPreparing] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "error" | "photoError">("idle");
   const [showErrors, setShowErrors] = useState(false);
   const submissionId = useRef("");
+  const inFlight = useRef(false);
+  const formElement = useRef<HTMLFormElement>(null);
   const failure = useRef<HTMLParagraphElement>(null);
   const sending = status === "sending";
 
@@ -93,6 +100,18 @@ function EnquiryForm({ initialService, audienceKey, onSent }: {
   const example = audience.key === "privat" && choices.length === 1
     ? choices[0].example
     : audience.example;
+
+  // Keep what was filled in before the page's JavaScript had loaded.
+  useLayoutEffect(() => {
+    const early = new FormData(formElement.current!);
+    const services = early.getAll("services").map(String);
+    setForm((prev) => {
+      const next = { ...prev };
+      for (const name of Object.keys(prev) as (keyof typeof prev)[]) next[name] = String(early.get(name) ?? "");
+      return next;
+    });
+    if (services.length) setSelected((prev) => [...new Set([...prev, ...services])]);
+  }, []);
 
   useEffect(() => {
     if (status === "error" || status === "photoError") failure.current?.focus();
@@ -117,7 +136,7 @@ function EnquiryForm({ initialService, audienceKey, onSent }: {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (sending || preparing) return;
+    if (inFlight.current || preparing) return;
 
     const firstError = Object.keys(errors)[0];
     if (firstError) {
@@ -128,6 +147,7 @@ function EnquiryForm({ initialService, audienceKey, onSent }: {
       return;
     }
 
+    inFlight.current = true;
     setStatus("sending");
     submissionId.current ||= crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     try {
@@ -163,11 +183,17 @@ function EnquiryForm({ initialService, audienceKey, onSent }: {
       });
     } catch {
       setStatus("error");
+    } finally {
+      inFlight.current = false;
     }
   }
 
   return (
-    <form id="offert" onSubmit={handleSubmit} noValidate aria-busy={sending} className={panelStyle}>
+    // React holds a submit made before the page is ready, then runs the action and resets the form.
+    // Send it the usual way instead, and keep the choices.
+    <form ref={formElement} id="offert" action={() => formElement.current?.requestSubmit()}
+      onReset={(event) => event.preventDefault()} onSubmit={handleSubmit} noValidate aria-busy={sending} className={panelStyle}>
+      <Suspense><LinkedChoices setSelected={setSelected} setAudience={setAudience} /></Suspense>
       <fieldset disabled={sending} className="grid min-w-0 gap-4 sm:gap-5 lg:gap-[clamp(0.875rem,calc(5vh-1.5rem),1.375rem)]">
         <div className="@container">
           <div className="flex flex-col-reverse items-start justify-between gap-4 sm:@min-[26rem]:flex-row sm:@min-[26rem]:items-center">
@@ -187,7 +213,8 @@ function EnquiryForm({ initialService, audienceKey, onSent }: {
             <Select
               disabled={sending}
               value={audience.key}
-              onValueChange={chooseAudience}
+              // Radix reports an empty value when a linked customer type is set before its options exist.
+              onValueChange={(key) => key && chooseAudience(key)}
             >
               <SelectTrigger
                 aria-label="Jag gör förfrågan som"
@@ -330,7 +357,7 @@ function EnquiryForm({ initialService, audienceKey, onSent }: {
           </a>
         </p>
         <Button type="submit" disabled={preparing || sending} className="h-13 w-full cursor-pointer gap-3 rounded-lg text-base font-semibold">
-          {sending ? <>Skickar… <SpinnerGap className="size-5 motion-safe:animate-spin" /></> : <>Skicka förfrågan <ArrowRight className="size-5" /></>}
+          {sending ? <>Skickar… <SpinnerGap className="size-5 motion-safe:animate-spin" /></> : preparing ? "Förbereder bilder…" : <>Skicka förfrågan <ArrowRight className="size-5" /></>}
         </Button>
       </fieldset>
       {status === "photoError" ? (
