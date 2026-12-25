@@ -293,10 +293,10 @@ test("project filter, area search and FAQ work at 320px", async ({page}) => {
   await page.goto("/omraden",{waitUntil:"networkidle"});
   const search = page.getByLabel("Sök på ort eller kommun");
   await search.fill("lidingo");
-  await expect(page.locator("main a[href='/omraden/lidingo']")).toBeVisible();
+  await expect(page.locator("main li a[href='/omraden/lidingo']")).toBeVisible();
   await page.getByRole("button",{name:"Rensa sökning"}).tap();
   await search.fill("nacka");
-  await page.locator("main a[href='/omraden/nacka']").tap();
+  await page.locator("main li a[href='/omraden/nacka']").tap();
   const question = page.locator("main details").first();
   await question.locator("summary").tap();
   await expect(question.locator("p")).toBeInViewport();

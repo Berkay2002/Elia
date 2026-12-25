@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { MagnifyingGlass, X } from "@phosphor-icons/react";
+import { AreaMap } from "@/components/AreaMap";
 
 function searchable(value: string) {
   return value.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
@@ -10,6 +11,7 @@ function searchable(value: string) {
 
 export function AreaDirectory({ places }: { places: { name: string; slug: string }[] }) {
   const [query, setQuery] = useState("");
+  const [marked, setMarked] = useState<string | null>(null);
   const term = searchable(query);
   const matches = places.filter(({ name }) => searchable(name).includes(term));
   return (
@@ -24,19 +26,25 @@ export function AreaDirectory({ places }: { places: { name: string; slug: string
         </div>
       </div>
       <p className="sr-only" role="status">{matches.length} {matches.length === 1 ? "område" : "områden"}</p>
-      <ul className="grid gap-x-4 min-[360px]:grid-cols-2 sm:gap-x-9 sm:grid-cols-2 lg:grid-cols-3">
-        {matches.map(({ name, slug }) => (
-          <li key={slug}>
-            <Link href={`/omraden/${slug}`} className="name-link block border-t border-stone-300 py-4 font-display text-base wrap-anywhere sm:py-5 sm:text-xl font-semibold tracking-tight">
-              {name}
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-7 text-stone-600">
-        {matches.length === 0 ? "Vi hittar ingen ort med det namnet." : "Saknas din ort?"}{" "}
-        <Link href="/kontakt" className="font-medium text-ink underline underline-offset-4">Fråga oss om vi kan ta oss an projektet.</Link>
-      </p>
+      <div className="grid items-start gap-x-[5vw] gap-y-10 lg:grid-cols-[1fr_1.1fr]">
+        <div>
+          <ul className="grid gap-x-4 min-[360px]:grid-cols-2 sm:gap-x-9">
+            {matches.map(({ name, slug }) => (
+              <li key={slug} onMouseEnter={() => setMarked(slug)} onMouseLeave={() => setMarked(null)}>
+                <Link href={`/omraden/${slug}`} data-marked={slug === marked || undefined}
+                  className="name-link block border-t border-stone-300 py-4 font-display text-base font-semibold tracking-tight wrap-anywhere data-marked:text-[#886039] sm:py-5 sm:text-xl">
+                  {name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-7 text-stone-600">
+            {matches.length === 0 ? "Vi hittar ingen ort med det namnet." : "Saknas din ort?"}{" "}
+            <Link href="/kontakt" className="font-medium text-ink underline underline-offset-4">Fråga oss om vi kan ta oss an projektet.</Link>
+          </p>
+        </div>
+        <AreaMap places={matches} marked={marked} onPoint={setMarked} />
+      </div>
     </section>
   );
 }
