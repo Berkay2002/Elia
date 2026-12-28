@@ -37,14 +37,14 @@ export const reviews: Review[] = [
     author: "Juliette Alonso Mrsic",
     rating: 5,
     text: "Super bra kommunikation med deras snickare. Resultatet blev över förväntan, så rekommenderar verkligen EA Bygg & Detalj om ni är ute efter att få garanterat perfekt resultat.",
-    context: "för 12 månader sedan",
+    context: "för ett år sedan",
     source: "google",
   },
   {
     author: "Matilda",
     rating: 5,
     text: "Stort tack till EA Bygg & Detalj som kunde utföra ett lite \"mindre\" jobb hos oss för vissa, men för oss gjorde det en otroligt stor skillnad! Vi är så nöjda med vårt val och kommer definitivt att anlita EA Bygg & Detalj för fler projekt inom en snar framtid! Vi rekommenderar dem till alla!",
-    context: "för 12 månader sedan",
+    context: "för ett år sedan",
     source: "google",
   },
 ];
